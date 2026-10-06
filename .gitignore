@@ -29,6 +29,3 @@ Thumbs.db
 # Workshop scratch
 scratch/
 *.local.md
-
-# Private workshop drafts (keep local-only)
-workshop/_private/

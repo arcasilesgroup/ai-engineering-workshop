@@ -1,31 +1,24 @@
 # Changelog
 
-All notable changes to this workshop will be documented here.
+All notable changes to this workshop are documented here.
 
 ## [Unreleased]
 
 ### Changed
 
-- Reframed the public repository as **pre-event only** until 25 May 2026.
-- Moved the original 45-minute walkthrough from `workshop/` to `pre-event/playground/` as optional practice material.
-- Replaced `workshop/` with an embargo placeholder and publishing checklist for the real event materials.
-- Refreshed install docs and version checks against `ai-engineering` `0.8.1` / current `main`.
-- Added a central official tooling links page with README/install guide references for base tools, supported IDEs, and optional helpers.
-- Clarified that attendees should run `ai-eng install` inside whatever folder/project they want to use for practice, then open their AI agent in that same folder.
-- Removed stale `Gemini CLI` and `state.db` references from the active pre-event guide to match current upstream surfaces and files-only persistence.
+- Deleted the obsolete material of the previous edition, with no alias or redirect left behind.
+- Rewrote `README.md` as the repository's front door, with the commands that work today.
+- Governed the repository with ai-eng 2.6.0 and recorded in `AGENTS.md` that it holds documentation only.
 
 ### Added
 
-- Private, gitignored staging area under `workshop/_private/` for real-project workshop planning and the **La Batalla de las IAs** final challenge.
-- Generic pre-event playground flow that does not depend on bundled exercise files.
+- `scripts/check.mjs` and `npm run check`: the floor fails on a broken internal link, an em dash or a forbidden string.
+- `scripts/e2e.sh`: governs a throwaway repository with `ai-eng init` and fails when `ai-eng doctor` reports a FAIL.
+- markdownlint-cli2 as the Markdown linter behind `npm run check`.
 
 ## [1.0.0] - 2026-05-15
-
-### Added
 
 - Pre-event setup guides (ai-engineering, Engram, RTK, Context7, AgentsView).
 - 45-minute workshop walkthrough across the canonical chain.
 
-### Notes
-
-- Targets ai-engineering `framework_version: 0.4.0` and Claude Code as the primary IDE. Copilot, Codex, Gemini, OpenCode, and Cursor are all supported by the framework; commands shown here use the universal `/ai-<skill>` slash syntax.
+Targets ai-engineering 0.4.0 and Claude Code as the primary IDE. Copilot, Codex, Gemini, OpenCode, and Cursor are all supported by the framework; commands shown here use the universal `/ai-<skill>` slash syntax.

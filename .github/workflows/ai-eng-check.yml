@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  AI_ENG_VERSION: v2.0.0-rc.1
+  AI_ENG_VERSION: v2.6.0
 
 jobs:
   check:
@@ -58,6 +58,15 @@ jobs:
           if [ -f bun.lock ] || [ -f bun.lockb ]; then bun install --frozen-lockfile
           elif [ -f package.json ]; then echo "package.json without a bun lockfile — install with your own package manager step"
           else echo "no package.json — the project brings its own runtime"; fi
+
+      # This repository's own floor (scripts/check.mjs + markdownlint-cli2). The
+      # generic loop below only knows typecheck/lint/test/arch, so the floor needs
+      # its own step to run on push and pull_request.
+      - name: Project floor — npm run check
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run check
 
       # One step, one rule: run only what the project declares. `bun run --if-present`
       # skips an undeclared script and propagates a declared one's failure — but with

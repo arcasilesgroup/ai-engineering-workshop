@@ -10,7 +10,6 @@
     "FILEMAP.md",
     "LEARNINGS.md",
     "PERMISSIONS.md",
-    "CHANGELOG.md",
     ".github/**",
     "node_modules/**"
   ]

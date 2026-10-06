@@ -21,7 +21,7 @@ Guidance for AI coding agents working in this repository. Human teammates should
   - Write less code: rethink requirements, use stdlib, prune unused code.
 
 ## Build and test commands
-typecheck: tsc --noEmit · lint: oxlint · test: bun test · arch: bun test arch.spec.ts
+install: npm install · check: npm run check · e2e: bash scripts/e2e.sh · doctor: ai-eng doctor
 
 ## Project config
 - Domain: n/a
@@ -31,7 +31,7 @@ typecheck: tsc --noEmit · lint: oxlint · test: bun test · arch: bun test arch
 - URLs: n/a
 - Sign-in: n/a
 - Do not touch: n/a
-- Context: n/a
+- Context: documentation only. No application code and no `src/`, so `tsc`, `oxlint` and `bun test` do not apply; `npm install`, `npm run check`, `bash scripts/e2e.sh` and `ai-eng doctor` are the real commands. The `arch · bootstrap mode` WARN from `ai-eng doctor` is expected here.
 
 ## Architecture rules
 Lines the critic treats as blockers. Fill in project-specific rules here; leave empty when none apply yet.
@@ -67,7 +67,7 @@ Lines the critic treats as blockers. Fill in project-specific rules here; leave 
 - Approvals are spoken: the human says approve, ok, go or close, and **you** run `ai-eng spec approve` or `ai-eng spec close` underneath. Never ask the human to type a command; never run an approval on your own initiative.
 
 ## Architecture layers
-You may edit `src/**` freely; the arch-test reads `.ai-engineering/arch.rules.json` — propose layer changes there via PR, never by editing the test in silence.
+There are no layers to declare: this repository holds documentation, not application code, so `src/` stays absent and `.ai-engineering/arch.rules.json` keeps its installed content. The `arch · bootstrap mode` WARN from `ai-eng doctor` is the expected state.
 
 ## Voice
 Replies to a person, and handoffs to another agent, follow the voice standard in the `ai-write` skill (`references/voice.md`). The file ships in the binary and is installed with the skill canon; this section is the part that has to be in context:
@@ -81,9 +81,9 @@ Replies to a person, and handoffs to another agent, follow the voice standard in
 `/clear` between tasks · `/compact` before stopping, not after · batch prompting · check `/usage` when the context inflates.
 
 ## Pull requests
-- Run lint and the full test suite before committing; the commit must pass everything it will face in CI.
+- Run `npm run check` before committing; the commit must pass everything it will face in CI.
 - Add or update tests for the code you change, even if nobody asked.
-- After moving files or changing imports, re-run lint and typecheck.
+- After moving files or changing links, re-run `npm run check`.
 - Title format: `<area>: <imperative summary>` (e.g. `chain: cache verdicts per tool_use_id`).
 - Commit messages: subject ≤ 50 chars; body explains WHY when it is not obvious.
 

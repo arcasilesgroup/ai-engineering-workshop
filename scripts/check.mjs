@@ -1,6 +1,16 @@
 // Verification floor for the workshop repository.
 // Zero external dependencies: runnable with `node scripts/check.mjs`.
-// It only inspects author-written Markdown, never the files ai-eng writes.
+//
+// It scans the author-written Markdown, not the files ai-eng writes: the
+// governor owns AGENTS.md, DECISIONS.md, FILEMAP.md, LEARNINGS.md,
+// PERMISSIONS.md, .ai-engineering/** and .github/**, and it already uses em
+// dashes. CHANGELOG.md is edited by hand here, so it stays inside the scan.
+//
+// Which checks ignore code: fenced blocks and inline code are stripped before
+// resolving links and looking for em/en dashes, because a documented example
+// link or a dash inside a command line is not live content. The forbidden-string
+// check reads the raw text on purpose, fences included: that is exactly where
+// stale commands survive.
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -12,6 +22,18 @@ const EM_DASH = "\u2014";
 const EN_DASH = "\u2013";
 const FORBIDDEN_STRINGS = ["ai-eng install", "uv tool install", "0.8.1"];
 
+const MACHINE_WRITTEN = new Set([
+  "AGENTS.md",
+  "DECISIONS.md",
+  "FILEMAP.md",
+  "LEARNINGS.md",
+  "PERMISSIONS.md",
+  ".ai-engineering",
+  ".github",
+  ".git",
+  "node_modules",
+]);
+
 function collectMarkdownFiles(relativeDir) {
   const absolute = join(repoRoot, relativeDir);
   if (!existsSync(absolute) || !statSync(absolute).isDirectory()) {
@@ -19,10 +41,13 @@ function collectMarkdownFiles(relativeDir) {
   }
   const found = [];
   for (const entry of readdirSync(absolute, { withFileTypes: true })) {
+    if (MACHINE_WRITTEN.has(entry.name)) {
+      continue;
+    }
     const relative = join(relativeDir, entry.name);
     if (entry.isDirectory()) {
       found.push(...collectMarkdownFiles(relative));
-    } else if (entry.isFile() && entry.name.endsWith(".md")) {
+    } else if (entry.isFile() && entry.name.toLowerCase().endsWith(".md")) {
       found.push(relative);
     }
   }
@@ -30,22 +55,64 @@ function collectMarkdownFiles(relativeDir) {
 }
 
 function scannedFiles() {
-  const files = [];
-  if (existsSync(join(repoRoot, "README.md"))) {
-    files.push("README.md");
-  }
-  files.push(...collectMarkdownFiles("guia"));
-  files.push(...collectMarkdownFiles("sessionize"));
-  return files;
+  return collectMarkdownFiles(".").sort();
 }
 
+const OPEN_FENCE = /^\s{0,3}(`{3,}|~{3,})/;
+
+// Fenced code is documentation, not live content: a link written inside a
+// ````markdown example is shown, not followed.
+function stripFencedBlocks(text) {
+  const keptLines = [];
+  let openFence = null;
+  for (const line of text.split("\n")) {
+    const fence = line.match(OPEN_FENCE);
+    if (openFence === null) {
+      if (fence) {
+        openFence = fence[1];
+      } else {
+        keptLines.push(line);
+      }
+      continue;
+    }
+    if (fence && fence[1][0] === openFence[0] && fence[1].length >= openFence.length) {
+      openFence = null;
+    }
+  }
+  return keptLines.join("\n");
+}
+
+function stripInlineCode(text) {
+  return text.replace(/`[^`\n]+`/g, "");
+}
+
+// `[e](<a file.md>)` and `[e](target "title")` both point at the file.
+function parseDestination(rawDestination) {
+  const candidate = rawDestination.trim();
+  if (candidate.startsWith("<")) {
+    const closing = candidate.indexOf(">");
+    return closing === -1 ? candidate.slice(1) : candidate.slice(1, closing);
+  }
+  return candidate.split(/\s+/)[0];
+}
+
+// Three Markdown forms can point at a file: inline `](target)`, a reference
+// definition `[ref]: target`, and raw HTML `href` / `src`. Missing any of them
+// leaves a hole the floor cannot see.
 function linkTargets(text) {
   const targets = [];
-  const pattern = /\]\(([^)]+)\)/g;
-  let match;
-  while ((match = pattern.exec(text)) !== null) {
-    targets.push(match[1].trim());
-  }
+  const collect = (pattern) => {
+    let match;
+    while ((match = pattern.exec(text)) !== null) {
+      const destination = parseDestination(match[1]);
+      if (destination !== "") {
+        targets.push(destination);
+      }
+    }
+  };
+  collect(/\]\(([^)]*)\)/g);
+  collect(/^ {0,3}\[(?!\^)[^\]]+\]:\s*(<[^>]*>|\S+)/gm);
+  collect(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi);
   return targets;
 }
 
@@ -58,8 +125,7 @@ function isExternalTarget(target) {
 }
 
 function resolveLink(relativeFile, rawTarget) {
-  const withoutTitle = rawTarget.split(/\s+/)[0];
-  const withoutAnchor = withoutTitle.split("#")[0].split("?")[0];
+  const withoutAnchor = rawTarget.split("#")[0].split("?")[0];
   if (withoutAnchor === "") {
     return null;
   }
@@ -71,19 +137,20 @@ function main() {
   const problems = [];
 
   for (const relativeFile of files) {
-    const text = readFileSync(join(repoRoot, relativeFile), "utf8");
+    const rawText = readFileSync(join(repoRoot, relativeFile), "utf8");
+    const prose = stripInlineCode(stripFencedBlocks(rawText));
 
-    if (text.includes(EM_DASH) || text.includes(EN_DASH)) {
+    if (prose.includes(EM_DASH) || prose.includes(EN_DASH)) {
       problems.push(`${relativeFile}: contains an em dash or en dash`);
     }
 
     for (const forbidden of FORBIDDEN_STRINGS) {
-      if (text.includes(forbidden)) {
+      if (rawText.includes(forbidden)) {
         problems.push(`${relativeFile}: contains forbidden string "${forbidden}"`);
       }
     }
 
-    for (const rawTarget of linkTargets(text)) {
+    for (const rawTarget of linkTargets(prose)) {
       if (isExternalTarget(rawTarget)) {
         continue;
       }
