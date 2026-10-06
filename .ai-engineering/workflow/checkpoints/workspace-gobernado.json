@@ -55,12 +55,14 @@
         "test ! -e .ai && test ! -e pre-event && test ! -e workshop"
       ],
       "ui": null,
+      "changed_files": ["package.json", "package-lock.json", "scripts/check.mjs", ".markdownlint-cli2.jsonc", "README.md", ".gitignore", "AGENTS.md", "DECISIONS.md", "FILEMAP.md", "LEARNINGS.md", "PERMISSIONS.md", ".ai-engineering/config.toml", ".ai-engineering/overrides.toml", ".ai-engineering/arch.rules.json", ".ai-engineering/ai-eng.lock", ".ai-engineering/workflow/checkpoints/viewer.html", ".github/workflows/ai-eng-check.yml"],
+      "deleted": ["pre-event/**", "workshop/**", ".ai/**"],
       "gates": {
-        "behavior": { "status": "pending", "attempts": 0, "findings": [] },
+        "behavior": { "status": "passed", "attempts": 0, "findings": [] },
         "ui": { "status": "n/a", "attempts": 0, "findings": [] },
-        "review": { "status": "pending", "attempts": 0, "findings": [] }
+        "review": { "status": "passed", "attempts": 1, "findings": [] }
       },
-      "status": "pending"
+      "status": "passed"
     },
     {
       "id": 2,
@@ -268,6 +270,9 @@
     "El guion de verificación `scripts/check.mjs` no añade dependencias propias; markdownlint-cli2 es la única dependencia nueva del repositorio.",
     "Deferido y fuera de alcance del PRD: traducir el taller a otros idiomas, enseñar las 30 skills una por una, enseñar a programar o prompt engineering, y construir un producto de ejemplo o cualquier cosa con login.",
     "El nombre del abstract en el repositorio es un borrador local; el envío a la plataforma y el enlace desde soydachi.com son el seguimiento aparte.",
-    "El detonante del rediseño es que las charlas actuales son escaparate y el repositorio está obsoleto; el listón es que alguien salga con su propio repositorio gobernado."
+    "El detonante del rediseño es que las charlas actuales son escaparate y el repositorio está obsoleto; el listón es que alguien salga con su propio repositorio gobernado.",
+    "MINOR diferido (checkpoint 1, revisión adversarial): scripts/check.mjs no descarta el código indentado con 4 espacios, así que una raya o un enlace dentro de él da falso positivo. Se acepta la limitación de fences por ahora.",
+    "MINOR diferido (checkpoint 1, revisión adversarial): el patrón HTML href/src exige comillas, así que `<a href=./no.md>` sin comillas no se ve.",
+    "MINOR diferido (checkpoint 1, revisión adversarial): el destino entre ángulos con paréntesis `[x](<./a(b).md>)` se corta en el primer paréntesis. Misma clase que F8, sitio nuevo."
   ]
 }
