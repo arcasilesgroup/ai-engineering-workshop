@@ -22,7 +22,6 @@ Thumbs.db
 *.swp
 
 # ai-engineering runtime (gitignored per upstream defaults)
-.ai-engineering/runtime/
 
 # Workshop scratch
 scratch/
