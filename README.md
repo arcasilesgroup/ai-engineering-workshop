@@ -1,62 +1,35 @@
 # ai-engineering Workshop
 
-> Material público del evento de **ai-engineering**: pre-evento, playground y workshop completo.
+> Taller autoservicio para convertir cualquier repositorio en un workspace gobernado con [ai-eng](https://github.com/arcasilesgroup/ai-engineering) 2.6.0.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![ai-engineering](https://img.shields.io/badge/built%20on-ai--engineering-7c3aed.svg)](https://github.com/arcasilesgroup/ai-engineering)
 
-## Estado de publicación
+## Qué es
 
-| Fecha | Qué está publicado | Qué no está publicado todavía |
-|---|---|---|
-| Ahora → 24 mayo 2026 | Pre-evento + playground de práctica | Casos reales del workshop |
-| 25 mayo 2026 | Workshop completo con proyectos reales | — |
+Material público para aprender, paso a paso, a poner tu repositorio bajo reglas que se comprueban solas: políticas, skills, agentes y runbooks versionados junto al código.
 
-El directorio [`workshop/`](workshop/) ya está en vivo con el contenido completo del workshop.
+## Requisitos
 
-## Qué tienes que hacer antes del evento
+- Git.
+- Bun 1.4 o superior (o npm).
+- ai-eng 2.6.0.
 
-Completa [`pre-event/`](pre-event/) en orden:
-
-| # | Paso | Tiempo | Obligatorio |
-|---|---|---:|---|
-| 0 | [Enlaces oficiales de herramientas](pre-event/00-official-tooling-links.md) | 5 min | Recomendado |
-| 1 | [Instalar y verificar ai-engineering](pre-event/01-install-ai-engineering.md) | 15 min | **Sí** |
-| 2 | [Engram: memoria entre sesiones](pre-event/02-engram-optional.md) | 5 min | Opcional |
-| 3 | [RTK: ahorro de tokens en comandos](pre-event/03-rtk-optional.md) | 5 min | Opcional |
-| 4 | [Context7: documentación actualizada](pre-event/04-context7-optional.md) | 3 min | Opcional |
-| 5 | [AgentsView: visor local de sesiones](pre-event/05-agentsview-optional.md) | 5–10 min | Opcional |
-| 6 | [Playground pre-evento](pre-event/playground/) | 45 min | Opcional |
-| ★ | [Troubleshooting](pre-event/99-troubleshooting.md) | según necesidad | Referencia |
-
-### Finish line del pre-evento
-
-Desde la carpeta/proyecto donde hayas ejecutado `ai-eng install`, esto tiene que funcionar antes del evento:
+## Cómo empezar
 
 ```bash
-ai-eng version
+npm install
+npm run check
+bash scripts/e2e.sh
 ai-eng doctor
 ```
 
-Y en tu IDE de IA, abierto con esa misma carpeta como raíz, el comando:
+`npm run check` revisa enlaces, rayas y cadenas prohibidas en el Markdown de autor.
+`bash scripts/e2e.sh` prueba la instalación de ai-eng en un repositorio temporal.
+`ai-eng doctor` es la línea de meta: está en verde cuando no hay ningún FAIL.
 
-```text
-/ai-start
-```
+## Índice
 
-Tiene que mostrar el dashboard de ai-engineering sin errores.
-
-## Playground opcional
-
-[`pre-event/playground/`](pre-event/playground/) es una práctica corta para comprobar que tu entorno y tu agente funcionan antes del evento o antes de entrar al bloque principal del workshop.
-
-## Qué es ai-engineering
-
-[`ai-engineering`](https://github.com/arcasilesgroup/ai-engineering) convierte un repositorio en un workspace gobernado para trabajar con agentes de IA: políticas, skills, agentes, runbooks y specs versionados junto al código. No hay panel SaaS ni lock-in de proveedor. La misma cadena funciona sobre Claude Code, GitHub Copilot, OpenAI Codex, OpenCode, Cursor y Antigravity.
-
-## Quién organiza
-
-[Arcasiles Group](https://github.com/arcasilesgroup) — diseñamos experiencias que conectan tecnología, cultura y comunidad. Este workshop es para equipos que quieren usar IA para construir software sin perder control técnico.
+- [Licencia](LICENSE)
 
 ## Licencia
 

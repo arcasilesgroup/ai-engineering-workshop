@@ -1,0 +1,10 @@
+{
+  "name": "ai-engineering-workshop",
+  "private": true,
+  "scripts": {
+    "check": "node scripts/check.mjs && markdownlint-cli2"
+  },
+  "devDependencies": {
+    "markdownlint-cli2": "^0.23.3"
+  }
+}

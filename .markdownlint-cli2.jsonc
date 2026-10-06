@@ -1,0 +1,17 @@
+{
+  "globs": ["**/*.md"],
+  "config": {
+    "MD013": false
+  },
+  "ignores": [
+    ".ai-engineering/**",
+    "AGENTS.md",
+    "DECISIONS.md",
+    "FILEMAP.md",
+    "LEARNINGS.md",
+    "PERMISSIONS.md",
+    "CHANGELOG.md",
+    ".github/**",
+    "node_modules/**"
+  ]
+}
