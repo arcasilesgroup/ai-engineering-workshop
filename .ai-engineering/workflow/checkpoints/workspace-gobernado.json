@@ -1,0 +1,273 @@
+{
+  "feature": "Convierte cualquier repo en un workspace gobernado",
+  "slug": "workspace-gobernado",
+  "summary": "Reescribir arcasilesgroup/ai-engineering-workshop en castellano como taller autoservicio de ai-eng 2.6.0: borrado duro del material viejo, un suelo de verificación propio para el repositorio, la ruta real de instalación y gobierno hasta `ai-eng doctor` en verde, los conceptos explicados en lenguaje llano, el camino corto de skills, el formato de sesión de 4 h más la versión de 45 min, y el abstract de Sessionize escrito dentro del repositorio.",
+  "plain_summary": "Convertimos el repositorio del taller en una guía en español que cualquiera puede seguir solo, desde cero hasta tener su propio proyecto bajo reglas que se comprueban solas, con explicaciones sencillas y pasos con resultado claro.",
+  "gating": "Work checkpoints in order. Within a checkpoint, the gates run in order: behavior, then ui, then review. A checkpoint is \"passed\" only when every gate is \"passed\" or \"n/a\". Do not start checkpoint N+1 until checkpoint N has passed.",
+  "checkpoints": [
+    {
+      "id": 1,
+      "title": "Suelo de verificación, gobierno propio y borrado duro",
+      "simple": "Suelo de comprobaciones y limpieza",
+      "size": "xs",
+      "goal": "Crear el suelo de verificación del repositorio (`npm run check` sobre `scripts/check.mjs` más markdownlint), gobernarlo con `ai-eng init` (es su propia demostración) y borrar de golpe el material obsoleto: `.ai/`, `pre-event/` y `workshop/`.",
+      "plain": {
+        "what": "Dejar en el proyecto una comprobación automática que avisa cuando algo se rompe.",
+        "why": "Sin esa comprobación nadie sabe si el material sigue bien después de cambiarlo.",
+        "check": "La comprobación se ejecuta y avisa si hay un enlace roto, una raya o texto prohibido."
+      },
+      "builds_on": [],
+      "tasks": [
+        "Crear `package.json` con `markdownlint-cli2` como devDependency y el script `check` que ejecuta `node scripts/check.mjs` y luego `markdownlint-cli2`.",
+        "Escribir `scripts/check.mjs` sin dependencias propias: falla si un enlace interno relativo no existe, si aparece el carácter raya (—) o si aparece una cadena prohibida (`ai-eng install`, `uv tool install`, `0.8.1`).",
+        "Crear `.markdownlint-cli2.jsonc` con las reglas y los `ignores` de los archivos que escribe ai-eng.",
+        "Ejecutar `ai-eng init` en el repositorio para gobernarlo con ai-eng 2.6.0; escribe `AGENTS.md`, `DECISIONS.md`, `FILEMAP.md`, `LEARNINGS.md`, `PERMISSIONS.md`, `CHANGELOG.md`, `.ai-engineering/config.toml` y `.github/workflows/ai-eng-check.yml`.",
+        "Borrado duro: eliminar `.ai/`, `pre-event/` y `workshop/` completos, sin alias ni redirecciones.",
+        "Reescribir `README.md` como portada mínima e índice, sin enlaces a rutas borradas, para que el check pase.",
+        "Anotar en `AGENTS.md` que este repo es solo documentación (sin `src/`), para explicar el aviso de arranque de doctor."
+      ],
+      "files": [
+        "package.json",
+        "scripts/check.mjs",
+        ".markdownlint-cli2.jsonc",
+        "README.md",
+        "AGENTS.md",
+        "DECISIONS.md",
+        "FILEMAP.md",
+        "LEARNINGS.md",
+        "PERMISSIONS.md",
+        "CHANGELOG.md",
+        ".ai-engineering/config.toml",
+        ".github/workflows/ai-eng-check.yml"
+      ],
+      "acceptance": [
+        "`npm run check` pasa en un clon limpio del repositorio.",
+        "`ai-eng doctor` termina con salida 0 y 0 FAIL; el WARN de arranque por no haber `src/` es esperado en un repo de documentación.",
+        "`.ai/`, `pre-event/` y `workshop/` no existen y no queda ningún alias ni enlace hacia ellos.",
+        "El check falla de verdad: al introducir un enlace roto, una raya (—) o una cadena prohibida, `npm run check` sale distinto de cero."
+      ],
+      "verify": [
+        "bash -c 'cp README.md README.md.bak; echo \"[enlace roto](./no-existe.md)\" >> README.md; if npm run check; then mv README.md.bak README.md; echo \"FALLO: el check no detectó el enlace roto\"; exit 1; fi; mv README.md.bak README.md'",
+        "bash -c 'cp README.md README.md.bak; echo \"texto con raya —\" >> README.md; if npm run check; then mv README.md.bak README.md; echo \"FALLO: el check no detectó la raya\"; exit 1; fi; mv README.md.bak README.md'",
+        "bash -c 'cp README.md README.md.bak; echo \"ai-eng install\" >> README.md; if npm run check; then mv README.md.bak README.md; echo \"FALLO: el check no detectó la cadena prohibida\"; exit 1; fi; mv README.md.bak README.md'",
+        "npx markdownlint-cli2 \"README.md\" \"guia/**/*.md\" \"sessionize/**/*.md\"",
+        "bash -c 'set -e; out=$(ai-eng doctor); echo \"$out\"; echo \"$out\" | grep -q \"0 FAIL\"'",
+        "test ! -e .ai && test ! -e pre-event && test ! -e workshop"
+      ],
+      "ui": null,
+      "gates": {
+        "behavior": { "status": "pending", "attempts": 0, "findings": [] },
+        "ui": { "status": "n/a", "attempts": 0, "findings": [] },
+        "review": { "status": "pending", "attempts": 0, "findings": [] }
+      },
+      "status": "pending"
+    },
+    {
+      "id": 2,
+      "title": "Ruta real de instalación y gobierno hasta doctor en verde",
+      "simple": "Instalar y gobernar tu proyecto",
+      "size": "s",
+      "goal": "Escribir la ruta copy-paste y real de cero a `ai-eng doctor` en verde con ai-eng 2.6.0: Bun o npm, `ai-eng init`, confiar el workspace, en macOS, Linux y Windows, con el resultado esperado de cada paso.",
+      "plain": {
+        "what": "Enseñar paso a paso cómo instalar la herramienta y gobernar tu propio proyecto.",
+        "why": "Es lo primero que hace falta y hoy las instrucciones no funcionan.",
+        "check": "Siguiendo los pasos en una carpeta temporal, todo termina funcionando sin errores."
+      },
+      "builds_on": [1],
+      "tasks": [
+        "Escribir `guia/01-instalar-ai-eng.md`: instalar Bun una vez, `bun add -g ai-engineering@latest` (o `npm install -g ai-engineering@latest`), `ai-eng --version` que responde `2.6.0`, con bloques para macOS, Linux y Windows.",
+        "Escribir `guia/02-gobernar-tu-repo.md`: entrar en tu repositorio, ejecutar `ai-eng init`, qué escribe, y la confianza del workspace en tu superficie (el paso que ai-eng no puede hacer por ti).",
+        "Escribir `guia/03-doctor-en-verde.md`: ejecutar `ai-eng doctor`, cómo leer 0 FAIL y qué significa el WARN de arranque cuando todavía no hay código.",
+        "Añadir `scripts/e2e.sh`: en un directorio temporal hace `git init`, `ai-eng init --yes` y `ai-eng doctor`, y falla si doctor reporta algún FAIL; borra el temporal al terminar.",
+        "Enganchar el guion al `package.json` como script `e2e`, separado de `check` porque necesita ai-eng y Bun globales.",
+        "Actualizar `README.md` con la línea de meta (`ai-eng doctor` en verde) y el índice de la guía."
+      ],
+      "files": [
+        "guia/01-instalar-ai-eng.md",
+        "guia/02-gobernar-tu-repo.md",
+        "guia/03-doctor-en-verde.md",
+        "scripts/e2e.sh",
+        "package.json",
+        "README.md"
+      ],
+      "acceptance": [
+        "La secuencia funciona de principio a fin en un directorio temporal de esta máquina: `bash scripts/e2e.sh` termina con salida 0 y `ai-eng doctor` reporta 0 FAIL dentro del repositorio temporal.",
+        "Cada paso de la guía lleva un comando copiable y pegado, y un resultado esperado que dice si salió bien.",
+        "Las tres plataformas (macOS, Linux y Windows) están cubiertas sin rutas de máquina ni secretos.",
+        "`npm run check` sigue pasando."
+      ],
+      "verify": [
+        "bash scripts/e2e.sh"
+      ],
+      "ui": null,
+      "gates": {
+        "behavior": { "status": "pending", "attempts": 0, "findings": [] },
+        "ui": { "status": "n/a", "attempts": 0, "findings": [] },
+        "review": { "status": "pending", "attempts": 0, "findings": [] }
+      },
+      "status": "pending"
+    },
+    {
+      "id": 3,
+      "title": "Conceptos en lenguaje llano con ejemplo ejecutable",
+      "simple": "Explicar los conceptos en sencillo",
+      "size": "m",
+      "goal": "Explicar harness, hooks, skills, agentes, subagentes, contexto y memoria en lenguaje llano para quien sabe programar pero nunca oyó la palabra harness, cada uno con un ejemplo que se puede ejecutar y ver.",
+      "plain": {
+        "what": "Explicar con palabras sencillas las ideas que hacen posible el gobierno del proyecto.",
+        "why": "Si solo se repiten los nombres, el taller no ha enseñado nada.",
+        "check": "Cada idea lleva un ejemplo que se puede ejecutar y ver qué pasa."
+      },
+      "builds_on": [2],
+      "tasks": [
+        "Crear `guia/conceptos/` con un archivo por concepto: `harness.md`, `hooks.md`, `skills.md`, `agentes.md`, `subagentes.md`, `contexto.md` y `memoria.md`.",
+        "Explicar cada concepto con una analogía que aguanta preguntas, sin jerga, y decir en qué se diferencian entre sí (agente frente a subagente, contexto frente a memoria).",
+        "Terminar cada archivo con un ejemplo ejecutable y su resultado esperado.",
+        "Demostrar los hooks en vivo: una llamada real que la cadena deniega (por ejemplo `git commit -n`), con la salida esperada tal cual.",
+        "Ampliar `scripts/check.mjs`: cada archivo de `guia/conceptos/` debe contener al menos un bloque de código ejecutable; si falta, el check falla.",
+        "Enlazar los siete conceptos desde `README.md`."
+      ],
+      "files": [
+        "guia/conceptos/harness.md",
+        "guia/conceptos/hooks.md",
+        "guia/conceptos/skills.md",
+        "guia/conceptos/agentes.md",
+        "guia/conceptos/subagentes.md",
+        "guia/conceptos/contexto.md",
+        "guia/conceptos/memoria.md",
+        "scripts/check.mjs",
+        "README.md"
+      ],
+      "acceptance": [
+        "Los siete conceptos existen, cada uno con explicación llana y un ejemplo que se puede ejecutar.",
+        "Ningún archivo usa la palabra harness antes de explicarla.",
+        "`npm run check` pasa y falla si a un concepto le falta el bloque ejecutable.",
+        "La demostración de hooks enseña una denegación real, no una descripción."
+      ],
+      "verify": [
+        "for f in guia/conceptos/*.md; do grep -Eq '^```[a-z]' \"$f\" || { echo \"sin bloque ejecutable: $f\"; exit 1; }; done"
+      ],
+      "ui": null,
+      "gates": {
+        "behavior": { "status": "pending", "attempts": 0, "findings": [] },
+        "ui": { "status": "n/a", "attempts": 0, "findings": [] },
+        "review": { "status": "pending", "attempts": 0, "findings": [] }
+      },
+      "status": "pending"
+    },
+    {
+      "id": 4,
+      "title": "Camino corto de skills y mapa de las demás",
+      "simple": "Camino corto de prácticas",
+      "size": "l",
+      "goal": "Recorrer init, doctor, brainstorm, plan, build, verify y review como el único camino que se practica, y mostrar las otras 23 skills como mapa, nunca como ejercicio.",
+      "plain": {
+        "what": "Enseñar pocas prácticas de trabajo, de principio a fin, y el resto solo como mapa.",
+        "why": "Nadie aprende treinta cosas en una tarde.",
+        "check": "Se practican siete y las demás se ven en una lista."
+      },
+      "builds_on": [3],
+      "tasks": [
+        "Escribir `guia/skills/camino-corto.md`: para cada una de las 7 skills, cuándo se usa, el comando y el resultado esperado.",
+        "Escribir `guia/skills/mapa.md`: tabla de las 30 skills con una línea cada una y las 7 del camino corto marcadas.",
+        "Ampliar `scripts/check.mjs`: `camino-corto.md` nombra exactamente esas 7 skills y `mapa.md` lista las 30; si no, el check falla.",
+        "Añadir la nota de que Claude Code es la ruta de las capturas y que cualquier superficie soportada vale.",
+        "Enlazar ambas páginas desde `README.md`."
+      ],
+      "files": [
+        "guia/skills/camino-corto.md",
+        "guia/skills/mapa.md",
+        "scripts/check.mjs",
+        "README.md"
+      ],
+      "acceptance": [
+        "Nadie sale del taller habiendo tenido que hacer las 30: solo se practican las 7.",
+        "`npm run check` verifica el recuento de skills del camino corto y del mapa.",
+        "El mapa no convierte ninguna skill fuera del camino corto en ejercicio."
+      ],
+      "verify": [
+        "node scripts/check.mjs"
+      ],
+      "ui": null,
+      "gates": {
+        "behavior": { "status": "pending", "attempts": 0, "findings": [] },
+        "ui": { "status": "n/a", "attempts": 0, "findings": [] },
+        "review": { "status": "pending", "attempts": 0, "findings": [] }
+      },
+      "status": "pending"
+    },
+    {
+      "id": 5,
+      "title": "Sesión de 4 h, escaparate de 45 min, repo de práctica y abstract",
+      "simple": "Sesión, versión corta y resumen",
+      "size": "xl",
+      "goal": "Cerrar el taller como material autoservicio: agenda de 4 h, versión corta de 45 min, repositorio de práctica para quien llega sin el suyo, resolución de problemas por plataforma y el abstract de Sessionize escrito dentro del repositorio.",
+      "plain": {
+        "what": "Describir cómo se imparte el taller largo, su versión corta y el resumen del evento.",
+        "why": "Así el material se puede seguir solo y también en directo.",
+        "check": "El taller se puede hacer sin ayuda y el resumen se lee como algo que se hace."
+      },
+      "builds_on": [4],
+      "tasks": [
+        "Escribir `guia/sesion/workshop-4h.md`: agenda de 4 h con tiempos, ejercicios y resultado esperado de cada bloque.",
+        "Escribir `guia/sesion/showcase-45min.md`: guion de la versión corta de escaparate.",
+        "Escribir `guia/sesion/repo-de-practica.md`: repositorio de práctica para quien llega sin proyecto propio.",
+        "Escribir `guia/problemas.md`: problemas frecuentes por plataforma, con síntoma, causa y arreglo.",
+        "Escribir `sessionize/abstract.md`: abstract que sustituye a la propuesta anterior, sacado de las conclusiones del PRD y dentro del límite de caracteres de la plataforma.",
+        "Actualizar `README.md` con el modo autoservicio por defecto y la sesión en vivo como acelerador.",
+        "Actualizar `CHANGELOG.md` y `FILEMAP.md` con el estado final del repositorio.",
+        "Ampliar `scripts/check.mjs`: los archivos de sesión y el abstract existen y el abstract respeta el límite de caracteres; sin enlaces rotos."
+      ],
+      "files": [
+        "guia/sesion/workshop-4h.md",
+        "guia/sesion/showcase-45min.md",
+        "guia/sesion/repo-de-practica.md",
+        "guia/problemas.md",
+        "sessionize/abstract.md",
+        "README.md",
+        "CHANGELOG.md",
+        "FILEMAP.md",
+        "scripts/check.mjs"
+      ],
+      "acceptance": [
+        "Una persona sola, sin Dachi delante, sigue el repositorio de principio a fin y llega a `ai-eng doctor` en verde.",
+        "El abstract se lee como algo que se hace, no como escaparate, y enlaza al repositorio.",
+        "`npm run check` y `bash scripts/e2e.sh` pasan.",
+        "El repositorio documenta un lugar de práctica para quien llega sin el suyo."
+      ],
+      "verify": [
+        "bash scripts/e2e.sh",
+        "node scripts/check.mjs"
+      ],
+      "ui": null,
+      "gates": {
+        "behavior": { "status": "pending", "attempts": 0, "findings": [] },
+        "ui": { "status": "n/a", "attempts": 0, "findings": [] },
+        "review": { "status": "pending", "attempts": 0, "findings": [] }
+      },
+      "status": "pending"
+    }
+  ],
+  "assumptions": [
+    "Esta orquestación cubre solo el repositorio del taller. Escribir el texto del abstract de Sessionize dentro del repositorio está dentro de alcance; publicarlo en Sessionize y las superficies de soydachi.com (/speaking y /writing) es un seguimiento aparte en otro repositorio, así que ningún checkpoint toca soydachi.com.",
+    "El repositorio es de documentación: sin código de aplicación, base de datos, API, servidor, usuarios ni login. Por eso `ui` es null en todos los checkpoints y no hay prototipos.",
+    "`ai-eng doctor` en verde significa salida 0 con 0 FAIL. El WARN de arranque por no haber `src/` es esperado en un repositorio solo de documentación.",
+    "La herramienta real es ai-eng 2.6.0, instalada con Bun o npm, y el gobierno se aplica con `ai-eng init` dentro del repositorio. La instalación antigua con uv/PyPI y `ai-eng install` no se enseña en ningún sitio.",
+    "`pre-event/` y `workshop/` se borran de golpe, sin alias, redirecciones ni nombres antiguos que sigan importando.",
+    "El repositorio se gobierna con ai-eng además de explicarlo: es su propia demostración.",
+    "El taller es autoservicio por defecto; la sesión en vivo solo acelera. Claude Code es la ruta de las capturas y cualquier superficie soportada vale."
+  ],
+  "new_dependencies": [
+    "markdownlint-cli2 como devDependency para que `npm run check` revise el Markdown",
+    "Bun (global, requisito de ai-eng 2.6.0, no una dependencia del paquete del repositorio)"
+  ],
+  "notes": [
+    "El chequeo de raya (—), de enlaces rotos y de cadenas prohibidas se limita al Markdown de autor (README.md, guia/**, sessionize/**). Los archivos que escribe ai-eng (AGENTS.md, DECISIONS.md, FILEMAP.md, LEARNINGS.md, PERMISSIONS.md, CHANGELOG.md y .ai-engineering/**) quedan ignorados, porque son de la máquina y ya usan rayas.",
+    "Red y opt-in: `npm run check` es local y sin red. `npm run e2e` (o `bash scripts/e2e.sh`) necesita ai-eng y Bun globales y puede tocar la red por la comprobación diaria de versión de ai-eng; por eso va separado y nunca dentro de `check`.",
+    "`ai-eng init` crea un commit `chore(ai-eng): install governance`; es el comportamiento esperado. Los archivos que escribe se regeneran con `ai-eng update`, así que editarlos a mano se pierde.",
+    "El guion de verificación `scripts/check.mjs` no añade dependencias propias; markdownlint-cli2 es la única dependencia nueva del repositorio.",
+    "Deferido y fuera de alcance del PRD: traducir el taller a otros idiomas, enseñar las 30 skills una por una, enseñar a programar o prompt engineering, y construir un producto de ejemplo o cualquier cosa con login.",
+    "El nombre del abstract en el repositorio es un borrador local; el envío a la plataforma y el enlace desde soydachi.com son el seguimiento aparte.",
+    "El detonante del rediseño es que las charlas actuales son escaparate y el repositorio está obsoleto; el listón es que alguien salga con su propio repositorio gobernado."
+  ]
+}
