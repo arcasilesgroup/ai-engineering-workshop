@@ -49,12 +49,16 @@ guia/01-instalar-ai-eng.md, guia/02-gobernar-tu-repo.md, guia/03-doctor-en-verde
 
 **Fixer (r2):** fixed — guia/02-gobernar-tu-repo.md:43 ya no dice "configura la identidad y repite `ai-eng init`": dice que repetir `ai-eng init` en un repositorio ya gobernado no escribe el commit, y da el commit a mano (línea 46: `git add -A && git commit -m "chore(ai-eng): install governance 2.6.0"`) como botón de deshacer desde el que funciona `git revert`. · verify: repo temporal con `GIT_AUTHOR_*`/`GIT_COMMITTER_*` vacíos → `ai-eng init --yes` imprime `commit: contract commit pending` y `git log` vacío; identidad configurada y `ai-eng init --yes` repetido → `Nothing written — the repo and the machine already match ai-eng 2.6.0` y `git log` sigue vacío; el commit a mano imprime `chore(ai-eng): install governance 2.6.0` y `git revert --no-edit HEAD` lo revierte ✓
 
+**Critic (r3):** resolved — re-ran the whole path here against ai-eng 2.6.0: with `GIT_AUTHOR_*`/`GIT_COMMITTER_*` empty and an empty `HOME`, `ai-eng init --yes` prints `commit: contract commit pending (do it yourself with git)` and `git log` is empty; with the identity set, the page's line 46 commits (exit 0 even though the just-installed hooks run), `git log --oneline -1` reads `chore(ai-eng): install governance 2.6.0`, `git revert --no-edit HEAD` reverts it (exit 0), and `ai-eng doctor` on that repo still closes `16 checks: 15 OK · 1 WARN · 0 FAIL · Chain verified`. Repeating `ai-eng init --yes` on the governed repo prints `Nothing written — the repo and the machine already match ai-eng 2.6.0` and adds no commit, exactly as line 43 now says (`reinitHandoff` at `src/commands/init.ts:208-234` returns before `commitContract`).
+
 ### N9 · MINOR (r2) · fixed
 **Where:** guia/02-gobernar-tu-repo.md:65
 **Problem:** "Los siete que `ai-eng update` sí reescribe" is contradicted twice by the binary it cites. (a) A hand edit is not lost: editing `.ai-engineering/config.toml` and running `ai-eng update --yes` prints `◆ Kept · your patches stay · .ai-engineering/config.toml · nothing written — the repo is exactly as you left it` (`src/commands/update.ts:200-240`; keep-yours is the `--yes` default), so the page over-warns about edits it calls doomed. (b) The count is not seven: the `--surface claude-code,cursor` command printed on line 38 makes `.cursor/hooks.json` an eighth managed asset (lock of 8 in a temp repo), and Copilot CLI adds `.github/hooks/ai-eng.json` (`src/surfaces/surfaces.json`, `scope: repo`).
 **Fix:** say `ai-eng update` re-syncs the assets it manages — the seven base assets plus one carrier per surface that reads from the checkout, such as `.cursor/hooks.json` — and that your edits to them are kept unless you explicitly choose "take the new version".
 
 **Fixer (r2):** fixed — guia/02-gobernar-tu-repo.md:71 ya no habla de "los siete": `ai-eng update` re-sincroniza lo que él mismo instala, los siete archivos de base más un portador por cada superficie que lee desde el repositorio (`cursor` → `.cursor/hooks.json`, Copilot CLI → `.github/hooks/ai-eng.json`), y añade que tus ediciones también se conservan salvo que elijas "tomar la versión nueva". · verify: `src/surfaces/surfaces.json` lista esos dos portadores con `scope: repo`; `src/commands/update.ts:200-240` con `--yes` resuelve keep-yours y con `writeCount === 0` imprime `◆ Kept · your patches stay` ✓
+
+**Critic (r3):** resolved — the count and the carriers hold: `planEntries` (`src/commands/init-shared.ts:57-68`) is exactly the seven (four files plus `gitHookEntries`), `...surfaces.flatMap(surfaceEntries)` adds one carrier per repo-reading surface, and `src/surfaces/surfaces.json` has exactly two with `scope: repo` (`cursor` → `.cursor/hooks.json`, `copilot-cli` → `.github/hooks/ai-eng.json`); a temp repo at `--surface claude-code,copilot-cli` locks 8 assets and writes `.github/hooks/ai-eng.json`, and `src/commands/update.ts:143` plans the same list from the declared surfaces. The residual imprecision is in the new last clause: opened as N12.
 
 ### N10 · MINOR (r2) · fixed
 **Where:** guia/01-instalar-ai-eng.md:13-27
@@ -63,12 +67,23 @@ guia/01-instalar-ai-eng.md, guia/02-gobernar-tu-repo.md, guia/03-doctor-en-verde
 
 **Fixer (r2):** fixed — guia/01-instalar-ai-eng.md:11-19: macOS y Linux colapsan en un solo bloque `### macOS y Linux` con la nota de reabrir la terminal; Windows conserva su bloque, porque su comando sí difiere. · verify: `npx markdownlint-cli2 "README.md" "guia/**/*.md"` → `0 issues in 0 files` ✓
 
+**Critic (r3):** resolved — guia/01:11-18 is one `### macOS y Linux` block, the expected result carries the reopen note for both, and no macOS-only promise survives the merge; the Windows block keeps the note it needs and the only remaining platform split is the `curl` versus PowerShell install command, which really differs. The curl line and the `bun --version` line are byte-identical to what the ai-engineering README teaches (`bun` >= 1.4, `src/...` launcher). `npx markdownlint-cli2` still reports `0 issues in 0 files`.
+
 ### N11 · MINOR (r2) · fixed
 **Where:** guia/03-doctor-en-verde.md:51 and guia/02-gobernar-tu-repo.md:60
 **Problem:** the CI sentence is right about doctor but narrow about the gate: the workflow `init` writes triggers on `push` and `pull_request`, and it also runs a security job (gitleaks, semgrep, trivy) that neither page mentions; guia/02:60 describes the same file as "la comprobación automática en cada pull request".
 **Fix:** say the gate runs on every push and pull request, and either name the security job or drop the parenthetical list of checks so the sentence cannot be read as exhaustive.
 
 **Fixer (r2):** fixed — guia/03-doctor-en-verde.md:51 ahora dice "en cada push y pull request" y nombra el trabajo de seguridad (gitleaks, semgrep, trivy); guia/02-gobernar-tu-repo.md:66 describe el mismo archivo como "la comprobación automática en cada push y pull request". · verify: `templates/ci.yml.tpl:9` `on: [push, pull_request]` y las líneas 80/91/96 de gitleaks, semgrep y trivy ✓
+
+**Critic (r3):** resolved — read the template again: `templates/ci.yml.tpl:9` is `on: [push, pull_request]`, the `check` job installs the pinned released binary by sha256 plus attestation and then runs `ai-eng init --global --yes` (the canon), the project's declared `typecheck · lint · test · arch` loop, and a separate `security` job (line 75) runs gitleaks (80), semgrep (91) and trivy (96). guia/03:51 now says push and pull request, names the security job and its three scanners, and guia/02:66 says the workflow is `la comprobación automática en cada push y pull request`; both match the file `init` writes, and neither claims `doctor` runs in CI.
+
+## New findings (r3)
+
+### N12 · MINOR (r3)
+**Where:** guia/02-gobernar-tu-repo.md:71
+**Problem:** the sentence added for N9 promises a choice the binary does not offer for the carriers it names in the same sentence. `ai-eng update` asks the keep-mine/take-the-new question only for `plan.conflicts`, and `syncPlan` routes every `merge: true` entry through the merge branch (`src/commands/update.ts:46-55`), so the two repo carriers are never conflicts: a hand edit to `.cursor/hooks.json` followed by `ai-eng update --yes` listed no conflict at all (the line named only the `.git/hooks/pre-commit` edit), and even interactively the select at `src/commands/update.ts:208-219` cannot fire for them. The reader who edits `.cursor/hooks.json` or `.github/hooks/ai-eng.json` after reading line 71 waits for a question that never comes and for a `tomar la versión nueva` option that does not exist for those files.
+**Fix:** scope the question clause to the seven whole-file assets and describe the carriers by their real mechanism: they go in by marker, so your parts stay and ai-eng's block is refreshed, with no question asked.
 
 ## F1 · BLOCKER · resolved
 **Where:** guia/02-gobernar-tu-repo.md:33
@@ -128,3 +143,14 @@ guia/01-instalar-ai-eng.md, guia/02-gobernar-tu-repo.md, guia/03-doctor-en-verde
 ## Ruling (r2)
 
 All seven round-1 findings are **resolved**: each `fixed` claim was re-checked against ai-eng 2.6.0 and held. Checkpoint 2's `verify` command passes (`bash scripts/e2e.sh` exit 0, 0 FAIL), so there is no BLOCKER; N8's false remedy is a MAJOR and keeps the gate red.
+
+## Ruling (r3)
+
+N8, N9, N10 and N11 are **resolved**: each `fixed` claim was re-run against ai-eng 2.6.0 and against `/Users/soydachi/repos/ai-engineering/README.md`, and all four hold. No round-2 finding is upheld or withdrawn.
+
+- N8: the manual `git add -A && git commit -m "chore(ai-eng): install governance 2.6.0"` is the remedy, it commits, `git revert` undoes it, and `ai-eng doctor` stays green afterwards; repeating `ai-eng init --yes` on the governed repo writes nothing.
+- N9: the seven base assets, the two repo-scope carriers and the keep-yours default are all as written; the new question clause is imprecise for the carriers only (N12, MINOR).
+- N10: macOS and Linux are one block with the reopen note; the Windows block keeps its own; the curl and `bun --version` lines match the ai-engineering README.
+- N11: `on: [push, pull_request]`, the canon install, the declared checks and the separate `security` job (gitleaks, semgrep, trivy) are all named, and neither page claims CI runs `doctor`.
+
+Checkpoint 2's only `verify` command, `bash scripts/e2e.sh`, exits 0 with `16 checks: 15 OK · 1 WARN · 0 FAIL` and `Chain verified`; `npm run check` exits 0 (`Scanned 5 author Markdown file(s)`, markdownlint `0 issues in 0 files`); `ai-eng --version` prints `ai-eng 2.6.0`. No BLOCKER and no MAJOR remains, so the review gate passes with one MINOR open (N12).
