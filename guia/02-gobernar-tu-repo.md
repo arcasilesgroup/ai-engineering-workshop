@@ -40,7 +40,13 @@ ai-eng init --yes --surface claude-code,cursor
 
 Resultado esperado: verás la sección `Governance installed` con la línea `commit: chore(ai-eng): install governance 2.6.0 · git revert is the rollback`, y el comando cierra con `Three steps I can't do for you: …`. Ese commit es tu botón de deshacer: `git revert` lo revierte entero.
 
-Ese commit necesita una identidad de git configurada (`user.name` y `user.email`). Si no la tienes, la misma línea dice `commit: contract commit pending (do it yourself with git)`: configura la identidad y repite `ai-eng init`.
+Ese commit necesita una identidad de git configurada (`user.name` y `user.email`). Si no la tienes, la misma línea dice `commit: contract commit pending (do it yourself with git)` y tu repositorio se queda sin commit. Configura la identidad y crea ese commit a mano; repetir `ai-eng init` no lo escribe, porque un repositorio ya gobernado solo te ofrece reescribir sus archivos o cambiar las superficies (lo que explica el párrafo siguiente).
+
+```bash
+git add -A && git commit -m "chore(ai-eng): install governance 2.6.0"
+```
+
+Resultado esperado: `git log --oneline -1` muestra `chore(ai-eng): install governance 2.6.0`, y ese commit es tu botón de deshacer: `git revert` lo revierte entero.
 
 `init` es idempotente: si lo repites en un repositorio ya gobernado, te ofrece reescribir sus archivos o cambiar las superficies, y nunca toca el trabajo que ya estaba en tu proyecto.
 
@@ -57,12 +63,12 @@ Estos son los archivos que aparecen en tu repositorio y para qué sirve cada uno
 | `PERMISSIONS.md` | lo que el agente puede hacer sin preguntarte |
 | `CHANGELOG.md` | los cambios, en orden y con fecha |
 | `.ai-engineering/config.toml` | las superficies gobernadas y los umbrales del motor |
-| `.github/workflows/ai-eng-check.yml` | la comprobación automática en cada pull request |
+| `.github/workflows/ai-eng-check.yml` | la comprobación automática en cada push y pull request |
 | `.gitignore` | lo que queda fuera del control de versiones |
 
 Además instala los hooks de git en `.git/hooks/`: `pre-commit`, `commit-msg` y `pre-push`. Son la puerta por la que pasa cada acción, tuya o del agente.
 
-`AGENTS.md`, `DECISIONS.md`, `FILEMAP.md`, `LEARNINGS.md`, `PERMISSIONS.md` y `CHANGELOG.md` son tuyos: se escriben una sola vez y `ai-eng` no los vuelve a tocar, así que una edición a mano se queda. Los siete que `ai-eng update` sí reescribe son `.ai-engineering/overrides.toml`, `.ai-engineering/arch.rules.json`, `.ai-engineering/config.toml`, `.github/workflows/ai-eng-check.yml` y los hooks `.git/hooks/pre-commit`, `commit-msg` y `pre-push`.
+`AGENTS.md`, `DECISIONS.md`, `FILEMAP.md`, `LEARNINGS.md`, `PERMISSIONS.md` y `CHANGELOG.md` son tuyos: se escriben una sola vez y `ai-eng` no los vuelve a tocar, así que una edición a mano se queda. `ai-eng update` sí vuelve a sincronizar lo que él mismo instala: los siete archivos de base (`.ai-engineering/overrides.toml`, `.ai-engineering/arch.rules.json`, `.ai-engineering/config.toml`, `.github/workflows/ai-eng-check.yml` y los hooks `.git/hooks/pre-commit`, `commit-msg` y `pre-push`) y un portador por cada superficie que lee desde el repositorio, como `.cursor/hooks.json` con `cursor` o `.github/hooks/ai-eng.json` con Copilot CLI. Tus ediciones en ellos también se quedan: `ai-eng update` te pregunta si prefieres conservar la tuya (por defecto) o tomar la versión nueva.
 
 Resultado esperado: `git log --oneline -1` muestra el commit de instalación y `ls .ai-engineering` muestra `config.toml`.
 

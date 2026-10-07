@@ -8,16 +8,7 @@ Al final de cada paso tienes el resultado esperado: si lo que ves no coincide, e
 
 ## Paso 1: instalar Bun
 
-### macOS
-
-```bash
-curl -fsSL https://bun.sh/install | bash
-bun --version
-```
-
-Resultado esperado: el segundo comando responde con un número de versión, por ejemplo `1.4.2`. Vale cualquier número 1.4 o mayor.
-
-### Linux
+### macOS y Linux
 
 ```bash
 curl -fsSL https://bun.sh/install | bash
