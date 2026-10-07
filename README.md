@@ -18,6 +18,18 @@ Siguiendo la guía llegas a `ai-eng doctor` en verde sobre tu propio repositorio
 2. [Gobernar tu repositorio](guia/02-gobernar-tu-repo.md): `ai-eng init`, lo que escribe y el paso que no puede dar por ti.
 3. [Doctor en verde](guia/03-doctor-en-verde.md): leer el informe y llegar a 0 FAIL.
 
+## Conceptos
+
+Siete ideas que hacen posible el gobierno del repositorio, contadas en lenguaje llano y cada una con un ejemplo que puedes ejecutar:
+
+1. [Harness](guia/conceptos/harness.md): la pieza que decide antes de cada llamada.
+2. [Hooks](guia/conceptos/hooks.md): dónde se decide y las tres respuestas posibles.
+3. [Skills](guia/conceptos/skills.md): las recetas que el agente sigue.
+4. [Agentes](guia/conceptos/agentes.md): los papeles con su encargo escrito.
+5. [Subagentes](guia/conceptos/subagentes.md): los trabajadores que arrancan de cero.
+6. [Contexto](guia/conceptos/contexto.md): lo que el modelo tiene delante ahora.
+7. [Memoria](guia/conceptos/memoria.md): lo que queda cuando la sesión termina.
+
 ## Requisitos
 
 - Git.
@@ -31,7 +43,7 @@ npm run check
 npm run e2e
 ```
 
-`npm run check` revisa enlaces, rayas y cadenas prohibidas en el Markdown de autor. No usa la red.
+`npm run check` revisa enlaces, rayas y cadenas prohibidas en el Markdown de autor, y que cada página de conceptos lleve un ejemplo ejecutable. No usa la red.
 `npm run e2e` gobierna un repositorio temporal con ai-eng y comprueba que el doctor queda en verde. Necesita ai-eng y Bun globales.
 
 ## Licencia
