@@ -42,7 +42,7 @@ La marca es también el seguro contra el atajo: si el estado no cuadra, no hay t
 Lanza la puerta con un plan que no existe.
 
 ```bash
-printf '%s' '{"hook_event_name":"PreToolUse","tool_name":"Agent","tool_input":{"prompt":"[checkpoint taller#1 implement] escribe la guia"}}' | python3 ~/.ai-engineering/scripts/checkpoint-gate.py --surface claude-code; echo "exit=$?"
+printf '%s' '{"hook_event_name":"PreToolUse","tool_name":"Agent","tool_input":{"prompt":"[checkpoint taller#1 implement] escribe la portada"}}' | python3 ~/.ai-engineering/scripts/checkpoint-gate.py --surface claude-code; echo "exit=$?"
 ```
 
 Resultado esperado: un rechazo y `exit=2`. Se ve así, con la ruta acortada.

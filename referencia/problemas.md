@@ -1,6 +1,6 @@
 # Problemas frecuentes
 
-Estos son los fallos que aparecen de verdad al seguir la guía: lo que se ve en pantalla, por qué pasa y qué lo arregla. Si tu caso no está aquí, la página que falla suele nombrar el archivo o el comando que hay que mirar.
+Estos son los fallos que aparecen de verdad al seguir el taller: lo que se ve en pantalla, por qué pasa y qué lo arregla. Si tu caso no está aquí, la página que falla suele nombrar el archivo o el comando que hay que mirar.
 
 ## En macOS, Linux y Windows
 

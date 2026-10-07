@@ -4,7 +4,7 @@ Siete pasos que se practican de principio a fin. Las demás skills no se aprende
 
 Si todavía no sabes qué es una skill, la explicación está en [skills.md](../conceptos/skills.md). Aquí no se repite: aquí se usa.
 
-Las capturas de esta guía están hechas en Claude Code, que es la ruta que usamos en el taller. Las superficies no guardan igual; el detalle está en [04-abre-tu-ade.md](../../workshop/04-abre-tu-ade.md), y cuáles gobiernas se eligen al instalar, en [02-gobernar-tu-repo.md](../../workshop/02-gobernar-tu-repo.md).
+Las capturas de este taller están hechas en Claude Code, la ruta que seguimos. Las superficies no guardan igual; el detalle está en [04-abre-tu-ade.md](../../workshop/04-abre-tu-ade.md), y cuáles gobiernas se eligen al instalar, en [02-gobernar-tu-repo.md](../../workshop/02-gobernar-tu-repo.md).
 
 ## Los nombres viejos ya no existen
 

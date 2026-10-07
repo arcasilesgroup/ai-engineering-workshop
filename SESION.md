@@ -1,6 +1,6 @@
 # Cómo se imparte la sesión
 
-Esta página es para quien imparte el taller. El repositorio es autoservicio por defecto: la guía entera funciona sin nadie delante y la sesión en vivo solo acelera lo que ya está escrito. La agenda y el recorrido en solitario son el mismo camino, con reloj.
+Esta página es para quien imparte el taller. El repositorio es autoservicio por defecto: el taller entero funciona sin nadie delante y la sesión en vivo solo acelera lo que ya está escrito. La agenda y el recorrido en solitario son el mismo camino, con reloj.
 
 Aquí van la agenda de 4 horas y el escaparate de 45 minutos. Si algo se atasca en la sala, el síntoma, la causa y el arreglo están en [problemas frecuentes](referencia/problemas.md).
 

@@ -6,7 +6,7 @@ ADE es el sitio donde vive tu agente: el programa con el que ya programas cada d
 
 ## Paso 1: abrir el agente en la carpeta gobernada
 
-Abre tu agente en la carpeta donde ejecutaste `ai-eng init`. Vale cualquiera de las ocho superficies que `ai-eng` gobierna, pero no todas guardan igual: Claude Code, Oh My Pi, OpenCode, Cursor y Pi deciden antes de cada llamada; Codex CLI y Copilot CLI deciden con menos garantías; y Zed solo recibe las skills, porque `ai-eng` no intercepta nada ahí. Las capturas de esta guía están hechas en Claude Code, que es la ruta del taller. Cuáles gobiernas se elige al instalar, en [02-gobernar-tu-repo.md](./02-gobernar-tu-repo.md).
+Abre tu agente en la carpeta donde ejecutaste `ai-eng init`. Vale cualquiera de las ocho superficies que `ai-eng` gobierna, pero no todas guardan igual: Claude Code, Oh My Pi, OpenCode, Cursor y Pi deciden antes de cada llamada; Codex CLI y Copilot CLI deciden con menos garantías; y Zed solo recibe las skills, porque `ai-eng` no intercepta nada ahí. Las capturas de este taller están hechas en Claude Code, la ruta que seguimos. Cuáles gobiernas se elige al instalar, en [02-gobernar-tu-repo.md](./02-gobernar-tu-repo.md).
 
 Resultado esperado: el agente abre el repositorio y `git status` responde sin error.
 

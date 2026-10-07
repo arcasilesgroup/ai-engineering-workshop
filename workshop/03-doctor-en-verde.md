@@ -1,6 +1,6 @@
 # Doctor en verde
 
-`ai-eng doctor` es la línea de meta de esta guía: comprueba que el gobierno está instalado y que la cadena responde de verdad. Se ejecuta dentro de tu repositorio.
+`ai-eng doctor` es la línea de meta de este taller: comprueba que el gobierno está instalado y que la cadena responde de verdad. Se ejecuta dentro de tu repositorio.
 
 ## Paso 1: ejecutar el comando
 

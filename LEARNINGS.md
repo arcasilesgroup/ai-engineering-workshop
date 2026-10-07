@@ -96,3 +96,10 @@ Accumulated failures and lessons from building features, mostly written by `/ai-
 - **Fix:** checkpoint 8 renames `guia/` to `workshop/` and updates every reference, link and rule.
 - **Lesson:** name a folder after what the reader calls it; a synonym invented by the writer is a second name for the same thing and costs a rename.
 - **Tags:** docs, naming, workshop, human-review
+
+### L11 · 2026-10-07 · workspace-gobernado #8 · review
+- **Failure:** the adversarial review ruled FAIL with 1 MAJOR and 3 MINOR: the folder was renamed to `workshop/` but the prose still called it "la guía" on eleven lines, the check's own failure messages said "the guide", a runnable demo used the synonym, and a restored `guia/` folder left the check green.
+- **Root cause:** the rename moved the path but not the vocabulary, and the floor only knew the new path, so the retired name could return unopposed.
+- **Fix:** the prose says "el taller" (or the literal `workshop/`), the floor's messages and identifiers say workshop only, the demo task names no folder, and a new rule with a mutation fails a returning `guia` entry.
+- **Lesson:** a folder rename is a vocabulary change: grep the retired word across prose, failure messages, identifiers and fixtures in the same commit, not only links.
+- **Tags:** docs, naming, check, workshop

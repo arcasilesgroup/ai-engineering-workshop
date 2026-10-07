@@ -191,9 +191,12 @@ function conceptPages() {
   return collectMarkdownFiles(CONCEPT_DIRECTORY);
 }
 
-const GUIDE_DIRECTORY = "workshop";
-const GUIDE_PAGE_NAME = /^([0-9]+)-.+\.md$/;
-const EXPECTED_GUIDE_STEPS = 5;
+const WORKSHOP_DIRECTORY = "workshop";
+// The name this folder was renamed from: the five steps live under one name, so a
+// `guia` entry at the root is the rename reverting, not a second reading path.
+const RETIRED_WORKSHOP_DIRECTORY = "guia";
+const WORKSHOP_PAGE_NAME = /^([0-9]+)-.+\.md$/;
+const EXPECTED_WORKSHOP_STEPS = 5;
 const EXPECTED_RESULT_LINE = /^Resultado esperado\b/m;
 
 // workshop/ is the reader's path and nothing else, so its direct children are read:
@@ -202,8 +205,8 @@ const EXPECTED_RESULT_LINE = /^Resultado esperado\b/m;
 // same reason the Markdown scan skips them, and a symlink is a stray whatever its
 // name says: `readdirSync` reports it as neither the file nor the folder it points
 // at, so a rule that trusted `isDirectory()` alone would walk past it.
-function guideStrayEntries() {
-  const absolute = join(repoRoot, GUIDE_DIRECTORY);
+function workshopStrayEntries() {
+  const absolute = join(repoRoot, WORKSHOP_DIRECTORY);
   if (!existsSync(absolute) || !statSync(absolute).isDirectory()) {
     return [];
   }
@@ -212,7 +215,7 @@ function guideStrayEntries() {
       (entry) =>
         !MACHINE_WRITTEN.has(entry.name) && !OPERATING_SYSTEM_WRITTEN.has(entry.name),
     )
-    .filter((entry) => !entry.isFile() || !GUIDE_PAGE_NAME.test(entry.name))
+    .filter((entry) => !entry.isFile() || !WORKSHOP_PAGE_NAME.test(entry.name))
     .map((entry) => ({ name: entry.name, kind: strayKind(entry) }));
 }
 
@@ -234,14 +237,14 @@ function strayKind(entry) {
 // Only the direct children of workshop/ count: a reference page lives outside the
 // path, under referencia/. The digits are read whatever their width, so a page
 // numbered `1-` is reported instead of escaping the rule.
-function guidePages() {
+function workshopPages() {
   const pages = [];
-  for (const relativeFile of collectMarkdownFiles(GUIDE_DIRECTORY)) {
-    if (dirname(relativeFile) !== GUIDE_DIRECTORY) {
+  for (const relativeFile of collectMarkdownFiles(WORKSHOP_DIRECTORY)) {
+    if (dirname(relativeFile) !== WORKSHOP_DIRECTORY) {
       continue;
     }
     const name = basename(relativeFile);
-    const match = name.match(GUIDE_PAGE_NAME);
+    const match = name.match(WORKSHOP_PAGE_NAME);
     if (!match) {
       continue;
     }
@@ -526,18 +529,25 @@ function main() {
     );
   }
 
-  // The guide's reading path: workshop/ holds exactly the five numbered steps and
-  // nothing else, the numbers carry the order, and a page with no expected result
-  // leaves the reader without the line that says whether the step worked.
-  const pages = guidePages();
-  for (const stray of guideStrayEntries()) {
+  // The workshop's reading path: `workshop/` holds exactly the five numbered steps
+  // and nothing else, the numbers carry the order, and a page with no expected
+  // result leaves the reader without the line that says whether the step worked.
+  // The retired name is checked first, because a `guia` entry beside `workshop/`
+  // puts the same five steps under two names and no link, dash or stray rule sees it.
+  if (existsSync(join(repoRoot, RETIRED_WORKSHOP_DIRECTORY))) {
     problems.push(
-      `${GUIDE_DIRECTORY}/${stray.name}: workshop/ holds only the five numbered steps, not ${stray.kind}`,
+      `${RETIRED_WORKSHOP_DIRECTORY}: retired name; the five steps live in ${WORKSHOP_DIRECTORY}/`,
     );
   }
-  if (pages.length !== EXPECTED_GUIDE_STEPS) {
+  const pages = workshopPages();
+  for (const stray of workshopStrayEntries()) {
     problems.push(
-      `${GUIDE_DIRECTORY}: holds ${pages.length} numbered step(s) where the guide has ${EXPECTED_GUIDE_STEPS}`,
+      `${WORKSHOP_DIRECTORY}/${stray.name}: workshop/ holds only the five numbered steps, not ${stray.kind}`,
+    );
+  }
+  if (pages.length !== EXPECTED_WORKSHOP_STEPS) {
+    problems.push(
+      `${WORKSHOP_DIRECTORY}: holds ${pages.length} numbered step(s) where the path has ${EXPECTED_WORKSHOP_STEPS}`,
     );
   }
   const usedNumbers = new Map();
@@ -547,7 +557,7 @@ function main() {
     const expected = String(index + 1).padStart(2, "0");
     if (page.digits.length !== 2) {
       problems.push(
-        `${page.relative}: guide pages number with two digits; this one uses "${page.digits}"`,
+        `${page.relative}: workshop/ pages number with two digits; this one uses "${page.digits}"`,
       );
     }
     const alreadyUsedBy = usedNumbers.get(page.number);
@@ -617,9 +627,9 @@ function main() {
     process.exit(1);
   }
 
-  const guideRange = `01 to ${String(pages.length).padStart(2, "0")}`;
+  const workshopRange = `01 to ${String(pages.length).padStart(2, "0")}`;
   console.log(
-    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. workshop/ holds its ${pages.length} numbered steps ${guideRange} and no stray entry beside them, each with its expected result; referencia/conceptos/ keeps its ${EXPECTED_CONCEPT_PAGES} pages and referencia/skills/ its ${EXPECTED_SKILL_PAGES}, with "${SHORT_PATH_PAGE}" teaching its ${SHORT_PATH_ITEMS.length} steps and "${SKILL_MAP_PAGE}" listing its ${SKILL_NAMES.length} skills as table rows. ${SESION_PAGE} exists and ${README_PAGE} links it, the ${REQUIRED_PAGES.length} required pages exist, ${concepts.length} concept page(s) carry a shell code block, and both abstract blocks stay under 400 and 1000 characters.`,
+    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. workshop/ holds its ${pages.length} numbered steps ${workshopRange} and no stray entry beside them, each with its expected result; referencia/conceptos/ keeps its ${EXPECTED_CONCEPT_PAGES} pages and referencia/skills/ its ${EXPECTED_SKILL_PAGES}, with "${SHORT_PATH_PAGE}" teaching its ${SHORT_PATH_ITEMS.length} steps and "${SKILL_MAP_PAGE}" listing its ${SKILL_NAMES.length} skills as table rows. ${SESION_PAGE} exists and ${README_PAGE} links it, the ${REQUIRED_PAGES.length} required pages exist, ${concepts.length} concept page(s) carry a shell code block, and both abstract blocks stay under 400 and 1000 characters.`,
   );
 }
 

@@ -79,7 +79,7 @@ rewrite_with_sed() {
   cat "$backup_directory/rewritten" > "$mutated_file"
 }
 
-# A rename covers the guide's numbering: the pages are the sequence 01..N, so a page
+# A rename covers the workshop's numbering: the pages are the sequence 01..N, so a page
 # that loses its number or steals another's changes the reading order.
 rename_in_fixture() {
   local from="$fixture_root/$1" to="$fixture_root/$2"
@@ -183,15 +183,15 @@ expect_failure "skill map missing a row its prose still names" 'mapa.md: lists 2
 # opens a gap and a number used twice leaves two candidates for one step, so both
 # fail and name the page found where another was expected.
 rename_in_fixture workshop/03-doctor-en-verde.md workshop/doctor-en-verde.md
-expect_failure "guide number removed" 'workshop/04-abre-tu-ade.md: numbered 04 where the sequence expects 03'
+expect_failure "workshop number removed" 'workshop/04-abre-tu-ade.md: numbered 04 where the sequence expects 03'
 
 rename_in_fixture workshop/05-crea-el-proyecto.md workshop/04-crea-el-proyecto.md
-expect_failure "guide number duplicated" 'workshop/04-crea-el-proyecto.md: numbered 04, already used by workshop/04-abre-tu-ade.md'
+expect_failure "workshop number duplicated" 'workshop/04-crea-el-proyecto.md: numbered 04, already used by workshop/04-abre-tu-ade.md'
 
 # The same rule's other half: a numbered page owes the reader the line that says
 # whether the step worked.
 rewrite_with_sed workshop/03-doctor-en-verde.md 's/^Resultado esperado:.*$//'
-expect_failure "guide page stripped of its expected result" 'workshop/03-doctor-en-verde.md: no "Resultado esperado" line saying what success looks like'
+expect_failure "workshop page stripped of its expected result" 'workshop/03-doctor-en-verde.md: no "Resultado esperado" line saying what success looks like'
 
 # workshop/ is the reader's single path, so a sixth numbered step, a subdirectory
 # beside the five and an unnumbered page all mean the path became a shelf. The
@@ -199,7 +199,7 @@ expect_failure "guide page stripped of its expected result" 'workshop/03-doctor-
 # reports as neither the folder nor the file it points at, and a file that is not
 # Markdown is material the reader still has to walk past.
 cp "$fixture_root/workshop/01-instalar-ai-eng.md" "$fixture_root/workshop/06-algo-mas.md"
-expect_failure_named "guide grown to a sixth numbered step" 'workshop: holds 6 numbered step(s) where the guide has 5'
+expect_failure_named "workshop grown to a sixth numbered step" 'workshop: holds 6 numbered step(s) where the path has 5'
 rm -f "$fixture_root/workshop/06-algo-mas.md"
 
 mkdir -p "$fixture_root/workshop/notas"
@@ -218,6 +218,15 @@ rm -f "$fixture_root/workshop/notas.txt"
 cp "$fixture_root/workshop/01-instalar-ai-eng.md" "$fixture_root/workshop/apuntes.md"
 expect_failure_named "unnumbered page beside the five steps" 'workshop/apuntes.md: workshop/ holds only the five numbered steps, not an unnumbered page'
 rm -f "$fixture_root/workshop/apuntes.md"
+
+# The rename is one folder, not two. Copying the five steps into a fresh guia folder
+# leaves every link, dash and stray rule green, because only workshop/ is claimed as
+# a path: the retired name comes back silently unless the rule names it, so this
+# case pins the rule that would otherwise have no mutation to prove it.
+mkdir -p "$fixture_root/guia"
+cp "$fixture_root/workshop/"*.md "$fixture_root/guia"
+expect_failure_named "retired guia folder restored at the root" 'guia: retired name; the five steps live in workshop/'
+rm -rf "$fixture_root/guia"
 
 # The presenter's script and the problem page are deliverables, not optional
 # reading: an index that links to a page nobody wrote is a broken promise, and a
