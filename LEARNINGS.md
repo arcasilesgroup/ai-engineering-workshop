@@ -13,8 +13,7 @@ Accumulated failures and lessons from building features, mostly written by `/ai-
 - R4: A check's message is a claim: never announce a rule wider than the code enforces, and assert the property instead of a hand-counted number. (from L3, L5)
 - R5: Organise the guide by the reader's single path and end it in something the reader builds: the reference and the presenter material live outside the path, the last step is worth finishing, and the goal names that act, not the setup. (from L6, L8)
 - R6: Read the PRD's Goal and Out of scope before writing the example: what the scope excludes binds the copy as much as what it includes. (from L6, L7)
-- R7: A move or a delete is not finished until every page that named the material is re-read: the stale wording survives on the pages the change did not touch. (from L1, L9)
-- R8: Name things after the reader's vocabulary: a folder the reader calls the workshop is `workshop/`, not a synonym only the writer uses. (from L10)
+- R7: Name a thing after the reader's vocabulary and treat a move, a delete or a rename as a vocabulary sweep, not a redirect: the retired name leaves every prose page, link, failure message, identifier and fixture, because a synonym only the writer uses, or a stale name on a site the change did not touch, costs a second change. (from L1, L9, L10, L11)
 
 ## Log
 
