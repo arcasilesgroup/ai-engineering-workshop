@@ -36,7 +36,7 @@ Estos son los fallos que aparecen de verdad al seguir la guía: lo que se ve en 
 
 **Síntoma.** `ai-eng doctor` marca un `FAIL` con la línea `✗ git floor · marker hooks missing from .git/hooks/ — run ai-eng init`.
 
-**Causa.** Los hooks del suelo viven en `.git/hooks/`, y esa carpeta no se versiona: un clon nuevo no la trae, y un repositorio donde `ai-eng init` corrió antes de existir `.git` tampoco. Doctor busca tres marcadores (`pre-commit`, `commit-msg` y `pre-push`) y no los encuentra.
+**Causa.** Los hooks del suelo viven en `.git/hooks/`, y esa carpeta no se versiona, así que el clon no los hereda del repositorio. Arrancan sin suelo la máquina que nunca ejecutó `ai-eng init` (no tiene `init.templateDir`), el checkout de CI que no lo ejecuta y el repositorio cuyos hooks se borraron. Doctor busca tres marcadores (`pre-commit`, `commit-msg` y `pre-push`) y no los encuentra. Lo que sí heredan los clones es el `init.templateDir` global: cuando `ai-eng init` ha corrido en tu máquina, deja ahí los tres hooks, y todo repositorio que crees después nace ya con el suelo.
 
 **Arreglo.** Ejecuta `ai-eng init` otra vez dentro del repositorio: es idempotente sobre un repositorio ya gobernado y vuelve a escribir el suelo. Si tienes `core.hooksPath` apuntando a otra carpeta (husky, pre-commit), git ignora `.git/hooks`: recupera ese ajuste o llama a `ai-eng git pre-commit` desde tu propio hook, como avisa `init`.
 

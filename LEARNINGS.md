@@ -47,3 +47,10 @@ Accumulated failures and lessons from building features, mostly written by `/ai-
 - **Fix:** `check.mjs` now counts map table rows and `## Paso` headings; `check.test.sh` copies the tree to a temp dir and runs `node scripts/check.mjs --root`, so no mutation touches the working copy; the duplicate promises were removed and the README names every case.
 - **Lesson:** a count must be read from the structure it claims to count, never from a name search anywhere on the page; and a test that mutates the tree under test must run on a copy.
 - **Tags:** docs, check, tests, counts
+
+### L5 · 2026-10-07 · workspace-gobernado #5 · review
+- **Failure:** the adversarial review ruled FAIL with 1 MAJOR and 5 MINOR: the problems page named two git-floor causes that do not hold (a clone on a machine with `init.templateDir` is born guarded, and `ai-eng init` creates `.git` itself); the abstract never mentioned the 45 min version; the showcase contradicted its own agenda; a workshop index sentence promised links that did not exist; the abstract tests pinned hand-counted character numbers; and the teaser said "acción" where the repository says "llamada".
+- **Root cause:** the copy was written from expectation and the tests were pinned to hand-counted numbers, so the prose and the regression both promised things the binary and a legitimate edit do not hold.
+- **Fix:** rewrote the git-floor cause to the verified triggers and named `init.templateDir` as the clone guard; added the 45 min line and "antes de cada llamada"; gave 0:08 its own throwaway repository; linked the three rows; asserted the stable "over the 400/1000 limit" tail and added a label-only mutation.
+- **Lesson:** measure the mechanism before naming a cause, and assert the property, never a hand-counted number.
+- **Tags:** docs, problemas, abstract, tests, ai-eng

@@ -1,6 +1,6 @@
 # Escaparate de 45 minutos
 
-La versión corta del taller. No se instala nada en la sala: se muestra un repositorio ya gobernado y se enseña el camino que cualquiera puede repetir después, solo, con el material público.
+La versión corta del taller. Nadie de la sala instala nada: la instalación de ai-eng 2.6.0 corre en tu máquina, sobre un repositorio desechable, y desde 0:18 se muestra un repositorio ya gobernado. Se enseña el camino que cualquiera puede repetir después, solo, con el material público.
 
 La única idea que la sala se lleva: **tu agente puede trabajar bajo reglas que se comprueban antes de cada llamada, y eso se monta sobre el repositorio que ya tienes**. Si alguien sale creyendo eso, el escaparate hizo su trabajo.
 
@@ -12,7 +12,7 @@ El guion entero vive en el repositorio que se enlaza al final. Lo que se muestra
 | --- | --- | --- |
 | 0:00 | Qué van a ver y qué se llevan | Las tres piezas de la idea: el harness, los hooks y el suelo de git |
 | 0:03 | El problema en una llamada | Una llamada real que la cadena deniega antes de ejecutarse, con la salida a la vista |
-| 0:08 | Instalar y gobernar en directo | La instalación de ai-eng 2.6.0 y `ai-eng init` escribiendo el contrato dentro de un repositorio |
+| 0:08 | Instalar y gobernar en directo | La instalación de ai-eng 2.6.0 y un `ai-eng init --yes` escribiendo el contrato en un repositorio desechable, creado al momento en tu máquina; la sala no instala nada |
 | 0:18 | Doctor en verde | El informe con `0 FAIL` y la línea `chain test` que contesta `DENY` a un `git commit -n` |
 | 0:23 | Del harness al trabajo real | Una idea que se fija con `/ai-brainstorm` y el plan de checkpoints que para `/ai-orchestrator` antes de construir |
 | 0:33 | Cómo seguirlo solo | El repositorio público y el [repositorio de práctica](./repo-de-practica.md) para quien llegue sin el suyo |
@@ -26,7 +26,8 @@ Se cuenta el resto: los siete pasos del [camino corto](../skills/camino-corto.md
 
 ## Antes de empezar
 
-- Un repositorio ya gobernado, con `ai-eng doctor` en verde antes de entrar a la sala. Si falla en directo, el escaparate enseña lo contrario de lo que dice.
+- Un repositorio ya gobernado, con `ai-eng doctor` en verde antes de entrar a la sala, para los minutos 0:18 en adelante. Si falla en directo, el escaparate enseña lo contrario de lo que dice.
+- Una carpeta vacía para el `git init` del minuto 0:08: ahí corre la instalación en tu máquina, no en la de la sala.
 - La terminal con la letra grande y el agente abierto en la carpeta confiada.
 - El repositorio público a mano para pegar el enlace en el chat: <https://github.com/arcasilesgroup/ai-engineering-workshop>.
 
