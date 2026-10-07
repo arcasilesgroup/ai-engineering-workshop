@@ -2,11 +2,11 @@
 
 Tienes el repositorio gobernado y el agente abierto sobre él. Esta página recorre el bucle que construye algo dentro, con las skills que hacen el trabajo. El [camino corto](./skills/camino-corto.md) explica cada skill como referencia; aquí se aplican una vez, de principio a fin.
 
-Trabaja en tu propio repositorio. Si llegaste al taller sin proyecto, el de [práctica](./sesion/repo-de-practica.md) está hecho para esto.
+Trabaja en tu propio repositorio, en una rama de usar y tirar; si llegaste al taller sin proyecto, el de [práctica](./sesion/repo-de-practica.md) está hecho para esto.
 
-## El ejemplo
+## El ensayo
 
-La idea: un script que cuente las palabras de un archivo de texto y lo diga por pantalla. Cabe en la sesión y no necesita ninguna dependencia. El lenguaje no importa: el que ya use tu repositorio.
+El sujeto del taller es tu repositorio. La pieza que ensaya el bucle es una idea pequeña para quien llegó sin proyecto propio: un script que cuente las palabras de un archivo de texto y lo diga por pantalla. Cabe en la sesión y no necesita ninguna dependencia. El lenguaje no importa: el que ya use tu repositorio, y si ya tienes tu propia idea, usa esa.
 
 ## Paso 1: fijar la idea con `/ai-brainstorm`
 
@@ -16,9 +16,9 @@ Escríbela en el agente tal cual:
 /ai-brainstorm quiero un script que cuente las palabras de un archivo de texto y lo diga por pantalla
 ```
 
-La skill pregunta de una en una hasta que la idea se puede contar en lenguaje llano. Responde corto, sin irte por las ramas.
+Responde corto, sin irte por las ramas.
 
-Resultado esperado: la idea queda escrita y el agente espera tu aprobación. Responde `aprobar`, porque sin ese sí el paso 2 no arranca. Cómo funciona el paso está en el [camino corto](./skills/camino-corto.md), paso 3.
+Resultado esperado: la entrevista queda en `.ai-engineering/brainstorm.html` y el agente espera tu sí. Responde `adelante`, porque sin ese sí el paso 2 no arranca; la definición, en el [camino corto](./skills/camino-corto.md), paso 3.
 
 ## Paso 2: partirla y construirla con `/ai-orchestrator`
 
@@ -26,7 +26,7 @@ Resultado esperado: la idea queda escrita y el agente espera tu aprobación. Res
 /ai-orchestrator el contador de palabras
 ```
 
-Resultado esperado: primero para y te enseña el plan, la funcionalidad partida en checkpoints numerados, cada uno con sus puertas. El plan decide cuántos hacen falta y tú los apruebas. Al aprobarlo, construye el primero y lo pasa por sus pruebas y por la revisión hostil, y no abre el siguiente hasta que el anterior está en verde. Al terminar para otra vez, en la revisión de la app. Las dos paradas y el estado que permite retomarlo están en el [camino corto](./skills/camino-corto.md), paso 4.
+Resultado esperado: el plan con tus checkpoints numerados en `.ai-engineering/workflow/checkpoints/<slug>.json`, que apruebas para que arranque; el paso, en el [camino corto](./skills/camino-corto.md), paso 4.
 
 ## Paso 3: el veredicto con `/ai-verify`
 
@@ -34,12 +34,12 @@ Resultado esperado: primero para y te enseña el plan, la funcionalidad partida 
 /ai-verify el contador de palabras
 ```
 
-Resultado esperado: un veredicto sobre el contador, con la salida de sus pruebas al lado. Dice qué se cumple y qué falta, y lo que no se puede probar lo dice en voz alta en vez de rellenarlo con una opinión. El paso, en el [camino corto](./skills/camino-corto.md), paso 6.
+Resultado esperado: un veredicto con la salida de las pruebas del contador al lado; el paso, en el [camino corto](./skills/camino-corto.md), paso 6.
 
 ## Qué ves al final
 
-- El script y su prueba dentro del repositorio, con un commit por checkpoint.
+- El script y su prueba dentro del repositorio, con un commit por paso del checkpoint.
 - La idea aprobada, escrita en `.ai-engineering/brainstorm.html`.
 - Un veredicto con pruebas y la revisión sin hallazgos abiertos.
 
-No esperes un producto terminado. El script cuenta palabras y hace una cosa; lo que has practicado es el bucle, y ese mismo bucle vale para una funcionalidad grande. Repite los tres pasos con la primera idea de tu repositorio de verdad.
+No esperes un producto terminado: la pieza hace una cosa. Lo que queda es una puerta en verde y este resumen, no una aplicación que entregar. Ese mismo bucle vale para una funcionalidad grande, así que repítelo con la primera idea de tu repositorio cuando la tengas.

@@ -65,3 +65,10 @@ Accumulated failures and lessons from building features, mostly written by `/ai-
 - **Fix:** a new checkpoint 6 adds `guia/04-abre-tu-ade.md` (open the agent, trust the workspace, `/ai-config-to-project`, confirm the short-path skills) and `guia/05-crea-el-proyecto.md` (`/ai-brainstorm` then `/ai-orchestrator` then `/ai-verify` to create the workshop project), links them from the README and the 4 h agenda, and makes the check enforce that the guide numbers 01 to 05 consecutively.
 - **Lesson:** a product goal that stops at setup is a setup product; before calling a workshop done, ask what the reader builds with it, and make that the last step of the path.
 - **Tags:** docs, scope, workshop, human-review
+
+### L7 · 2026-10-07 · workspace-gobernado #6 · review
+- **Failure:** the adversarial review ruled FAIL with 2 MAJOR and 5 MINOR: `guia/05` promised a from-scratch example the PRD's Out of scope excluded; each "Resultado esperado" restated `camino-corto.md` almost verbatim; the pages told the reader to answer `aprobar`, a word no stop list has; Zed was listed among the surfaces that behave the same; and "un commit por checkpoint" missed the orchestrator's commit types.
+- **Root cause:** the new pages restated the PRD contract and `camino-corto`'s definitions instead of applying them, and named stop words and surface tiers the tools never said.
+- **Fix:** `05` now names the reader's own repository in a throwaway branch, the counter as the practice-repo rehearsal and a green gate as the end state; the expected results were trimmed to the applied outcome plus a link; `04`/`05` use the real stop words; the PRD's Goal and Out of scope were reconciled by the orchestrator.
+- **Lesson:** read the PRD's Goal and Out of scope before writing the example, and let a step's expected result be the outcome on disk, never a definition another page already owns.
+- **Tags:** docs, scope, workshop, prd

@@ -288,9 +288,9 @@
       ],
       "ui": null,
       "gates": {
-        "behavior": { "status": "pending", "attempts": 0, "findings": [] },
+        "behavior": { "status": "passed", "attempts": 0, "findings": [] },
         "ui": { "status": "n/a", "attempts": 0, "findings": [] },
-        "review": { "status": "pending", "attempts": 0, "findings": [] }
+        "review": { "status": "failed", "attempts": 1, "findings": ["MAJOR guia/05-crea-el-proyecto.md:7-9 — el lector construye un ejemplo desde cero, que el Out of scope del PRD aun excluye y cuyo Goal aun termina en doctor en verde; hay que registrar el paso nuevo en el PRD (Goal y Out of scope) o convertir el contador en un ensayo sobre el repo de practica", "MAJOR guia/05-crea-el-proyecto.md:19,29,37 — cada 'Resultado esperado' repite casi literal los pasos 3, 4 y 6 de camino-corto, y falla la propia aceptacion del checkpoint ('ninguna pagina repite un hecho que ya vive en otra: enlaza')", "MINOR guia/05-crea-el-proyecto.md:21 (y 04:23) — dice responder 'aprobar', que no es palabra de parada (approve, ok, go, adelante)", "MINOR guia/04-abre-tu-ade.md:9 — Zed se lista entre las superficies que 'sirven igual', pero el README la pone en el nivel skills-only sin intercepcion", "MINOR guia/04-abre-tu-ade.md:17 — 'la invocas tu, una vez' contradice la segunda pasada que la skill espera", "MINOR guia/05-crea-el-proyecto.md:5 vs 45 — 'Trabaja en tu propio repositorio' y luego 'tu repositorio de verdad' dejan al lector sin saber donde corre el ejemplo", "MINOR guia/05-crea-el-proyecto.md:41 — 'un commit por checkpoint' omite los commits test, feat, de gate y de fix del orquestador"] }
       },
       "status": "pending"
     }
