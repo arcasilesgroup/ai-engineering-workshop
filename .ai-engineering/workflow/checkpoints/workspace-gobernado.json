@@ -250,6 +250,49 @@
         "review": { "status": "passed", "attempts": 1, "findings": [] }
       },
       "status": "passed"
+    },
+    {
+      "id": 6,
+      "title": "Abrir el ADE y crear el proyecto del taller con las skills",
+      "simple": "Abrir el agente y crear tu proyecto",
+      "size": "m",
+      "goal": "Añadir los pasos 04 y 05 de la guía: abrir el agente (ADE) sobre el repositorio gobernado, cargar el workspace y usar las skills para crear el proyecto del taller de principio a fin.",
+      "plain": {
+        "what": "Enseñar a abrir el agente y a crear un proyecto con las skills.",
+        "why": "Hoy la guía deja al lector en doctor en verde y no le dice cómo empezar a construir.",
+        "check": "Siguiendo los pasos 04 y 05 se crea un proyecto con la cadena completa."
+      },
+      "builds_on": [5],
+      "tasks": [
+        "Escribir `guia/04-abre-tu-ade.md`: abrir el agente (Claude Code, Cursor, Codex, Copilot, OpenCode o Antigravity) en la misma carpeta gobernada, confiar el workspace si no se hizo, ejecutar `/ai-config-to-project` para adaptar las reglas al árbol, y comprobar que las skills del camino corto están disponibles.",
+        "Escribir `guia/05-crea-el-proyecto.md`: recorrer el bucle con las skills para crear el proyecto del taller: `/ai-brainstorm` para fijar la idea y aprobarla, `/ai-orchestrator` para partirla en checkpoints y construirlos por sus gates, y `/ai-verify` para el veredicto final, con un ejemplo trabajado sobre el repositorio de práctica.",
+        "Enlazar 04 y 05 desde `README.md` y desde las filas del camino corto en `guia/sesion/workshop-4h.md`.",
+        "Ampliar `scripts/check.mjs`: la guía numera 01 a 05 de forma consecutiva y cada página lleva resultado esperado; falla si falta un número o se sale de orden. Añadir el caso a `scripts/check.test.sh`."
+      ],
+      "files": [
+        "guia/04-abre-tu-ade.md",
+        "guia/05-crea-el-proyecto.md",
+        "README.md",
+        "guia/sesion/workshop-4h.md",
+        "scripts/check.mjs",
+        "scripts/check.test.sh"
+      ],
+      "acceptance": [
+        "El lector pasa de doctor en verde a tener un proyecto creado con las skills, sin huecos.",
+        "La guía numera 01 a 05 de forma consecutiva y el check lo verifica.",
+        "Ninguna página repite un hecho que ya vive en otra: enlaza."
+      ],
+      "verify": [
+        "npm run check",
+        "bash scripts/check.test.sh"
+      ],
+      "ui": null,
+      "gates": {
+        "behavior": { "status": "pending", "attempts": 0, "findings": [] },
+        "ui": { "status": "n/a", "attempts": 0, "findings": [] },
+        "review": { "status": "pending", "attempts": 0, "findings": [] }
+      },
+      "status": "pending"
     }
   ],
   "assumptions": [

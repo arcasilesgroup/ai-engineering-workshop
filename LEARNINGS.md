@@ -11,6 +11,7 @@ Accumulated failures and lessons from building features, mostly written by `/ai-
 - R2: Write from what you verified, and say each fact once: cut a sentence that survives deletion with nothing lost, and delete a definition or a promise another page already carries. (from L3, L4)
 - R3: Drive a check from the full Markdown universe and the page's own structure, never from a narrow allowlist or a name search anywhere on the page. (from L1, L4)
 - R4: A check's message is a claim: never announce a rule wider than the code enforces, and assert the property instead of a hand-counted number. (from L3, L5)
+- R5: A workshop is not done when the tooling is installed: the path must end in something the reader builds, and the goal must name that act, not the setup. (from L6)
 
 ## Log
 
@@ -57,3 +58,10 @@ Accumulated failures and lessons from building features, mostly written by `/ai-
 - **Fix:** rewrote the git-floor cause to the verified triggers and named `init.templateDir` as the clone guard; added the 45 min line and "antes de cada llamada"; gave 0:08 its own throwaway repository; linked the three rows; asserted the stable "over the 400/1000 limit" tail and added a label-only mutation.
 - **Lesson:** measure the mechanism before naming a cause, and assert the property, never a hand-counted number.
 - **Tags:** docs, problemas, abstract, tests, ai-eng
+
+### L6 · 2026-10-07 · workspace-gobernado · human
+- **Failure:** at the app review the human rejected the finished feature: the guide ends at `ai-eng doctor` in green and never shows the reader how to open the agent (ADE) on the governed repository and use the skills to create a project. The workshop promises hands-on work and delivered setup only.
+- **Root cause:** the PRD's Goal stopped at "from zero to doctor green", so every checkpoint, the test plan and the adversarial reviews optimised for a correct install path, and none of them asked whether the reader ever builds anything.
+- **Fix:** a new checkpoint 6 adds `guia/04-abre-tu-ade.md` (open the agent, trust the workspace, `/ai-config-to-project`, confirm the short-path skills) and `guia/05-crea-el-proyecto.md` (`/ai-brainstorm` then `/ai-orchestrator` then `/ai-verify` to create the workshop project), links them from the README and the 4 h agenda, and makes the check enforce that the guide numbers 01 to 05 consecutively.
+- **Lesson:** a product goal that stops at setup is a setup product; before calling a workshop done, ask what the reader builds with it, and make that the last step of the path.
+- **Tags:** docs, scope, workshop, human-review
