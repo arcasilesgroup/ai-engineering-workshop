@@ -23,6 +23,8 @@ guia/
   01-instalar-ai-eng.md        Install Bun, then ai-eng 2.6.0
   02-gobernar-tu-repo.md       ai-eng init, what it writes, and trusting the workspace
   03-doctor-en-verde.md        ai-eng doctor: reading the report and reaching 0 FAIL
+  04-abre-tu-ade.md            Opening the agent on the governed repo + /ai-config-to-project
+  05-crea-el-proyecto.md       Building the workshop project with the short-path skills
   problemas.md                 Frequent problems by platform: symptom, cause, fix
   conceptos/                   harness, hooks, skills, agentes, subagentes, contexto, memoria
   skills/

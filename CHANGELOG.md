@@ -9,6 +9,7 @@ All notable changes to this workshop are documented here.
 - Deleted the obsolete material of the previous edition, with no alias or redirect left behind.
 - Rewrote `README.md` as the repository's front door, with the commands that work today.
 - Governed the repository with ai-eng 2.6.0 and recorded in `AGENTS.md` that it holds documentation only.
+- The guide runs past `ai-eng doctor` in green into opening the agent on the governed repository and building the project with the skills, so the numbered path reaches 05.
 
 ### Added
 
@@ -16,6 +17,7 @@ All notable changes to this workshop are documented here.
 - `scripts/e2e.sh`: governs a throwaway repository with `ai-eng init` and fails when `ai-eng doctor` reports a FAIL.
 - markdownlint-cli2 as the Markdown linter behind `npm run check`.
 - `guia/01-instalar-ai-eng.md`, `guia/02-gobernar-tu-repo.md` and `guia/03-doctor-en-verde.md`: the copy-paste path from Bun to `ai-eng doctor` in green, on macOS, Linux and Windows.
+- `guia/04-abre-tu-ade.md` and `guia/05-crea-el-proyecto.md`: open the agent on the governed repository with `/ai-config-to-project`, then build the workshop project with `/ai-brainstorm`, `/ai-orchestrator` and `/ai-verify`.
 - `guia/conceptos/`: harness, hooks, skills, agents, subagents, context and memory, each explained in plain language with an example you can run.
 - `guia/skills/camino-corto.md` and `guia/skills/mapa.md`: the seven steps the workshop practises and the 30 skills as a map, never as an exercise.
 - `guia/sesion/workshop-4h.md`, `guia/sesion/showcase-45min.md` and `guia/sesion/repo-de-practica.md`: the 4-hour agenda, the 45-minute showcase script and the throwaway practice repository.
