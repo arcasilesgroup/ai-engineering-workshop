@@ -147,13 +147,15 @@
         "La demostración de hooks enseña una denegación real, no una descripción."
       ],
       "verify": [
+        "npm run check",
+        "bash scripts/check.test.sh",
         "for f in guia/conceptos/*.md; do grep -Eq '^```[a-z]' \"$f\" || { echo \"sin bloque ejecutable: $f\"; exit 1; }; done"
       ],
       "ui": null,
       "gates": {
-        "behavior": { "status": "pending", "attempts": 0, "findings": [] },
+        "behavior": { "status": "passed", "attempts": 0, "findings": [] },
         "ui": { "status": "n/a", "attempts": 0, "findings": [] },
-        "review": { "status": "pending", "attempts": 0, "findings": [] }
+        "review": { "status": "failed", "attempts": 1, "findings": ["MAJOR guia/conceptos/harness.md:5 — 'la pieza que sujeta es tu agente' contradice la linea 3 y se lee como si el arnes fuera tu agente", "MAJOR guia/conceptos/subagentes.md:13 — giro de relleno 'no es X, es Y' repetido en skills.md:13, hooks.md:17 y memoria.md:13, sin hecho dentro", "MINOR guia/conceptos/hooks.md:43-46 — el resultado esperado muestra 2 lineas y el comando imprime 3 (mensaje, JSON deny, exit=2)", "MINOR guia/conceptos/memoria.md:48-55 — el git log se queda en 10f02f5 y HEAD es 6c2b135", "MINOR scripts/check.mjs:71 — [A-Za-z] acepta ```text, que no es ejecutable", "MINOR scripts/check.mjs:182 — la regla nueva no tiene prueba de regresion y el verify del checkpoint 3 no ejecuta check.mjs", "MINOR guia/conceptos/hooks.md:3 — define el hook como 'antes de ejecutar' pero la pagina tambien cubre PostToolUse"] }
       },
       "status": "pending"
     },

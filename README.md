@@ -41,10 +41,12 @@ Siete ideas que hacen posible el gobierno del repositorio, contadas en lenguaje 
 npm install
 npm run check
 npm run e2e
+bash scripts/check.test.sh
 ```
 
-`npm run check` revisa enlaces, rayas y cadenas prohibidas en el Markdown de autor, y que cada página de conceptos lleve un ejemplo ejecutable. No usa la red.
+`npm run check` revisa enlaces, rayas y cadenas prohibidas en el Markdown de autor, y que cada página de conceptos lleve un ejemplo ejecutable: un bloque etiquetado con un shell de verdad. No usa la red.
 `npm run e2e` gobierna un repositorio temporal con ai-eng y comprueba que el doctor queda en verde. Necesita ai-eng y Bun globales.
+`bash scripts/check.test.sh` prueba la comprobación contra sí misma: rompe a propósito un enlace, una raya, una cadena prohibida y bloques de una página de conceptos, exige que la comprobación falle cada vez y deja el árbol de git como estaba.
 
 ## Licencia
 

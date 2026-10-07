@@ -10,7 +10,7 @@ El recetario de una cocina.
 
 El cocinero cocina lo que sabe, pero el recetario fija cómo se hace ese plato en esta casa: los ingredientes, el orden y el punto exacto. Un cocinero nuevo lee la receta y le sale igual que al de siempre.
 
-El recetario no cocina: lee el cocinero. Y la receta no se cambia a mitad del servicio.
+El recetario no cocina: lee el cocinero.
 
 ## En qué se diferencia de un agente
 

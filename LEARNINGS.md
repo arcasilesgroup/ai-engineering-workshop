@@ -33,3 +33,10 @@ Accumulated failures and lessons from building features, mostly written by `/ai-
 - **Fix:** the guide and README now quote only verified binary behaviour (`--yes` = `claude-code`, `--surface` for the rest, update's seven rewritten assets, init's global-canon question, the real closing line, the git-identity need). The platform split only stays where the command actually differs, and the CI sentence now says what the workflow really runs.
 - **Lesson:** before writing "this flag detects X" or "update regenerates Y", run the flag and read the lock's asset list; a CI promise is true only if a workflow step runs that exact command.
 - **Tags:** docs, ai-eng, cli, install, ci
+
+### L3 · 2026-10-06 · workspace-gobernado #3 · review
+- **Failure:** the adversarial review ruled FAIL with 2 MAJOR and 5 MINOR: a definition line read as if the reader's agent were the harness; four pages carried the empty "no es X, es Y" flourish with no fact inside; the hooks expected output was missing a line; a git log snapshot was stale; the concept-block rule accepted ```text while claiming "executable"; the rule had no regression test; and a hook was defined as "before running" while the page also covered PostToolUse.
+- **Root cause:** the pages were written for rhetorical effect and the check announced a rule wider than it enforced, so the prose and the floor disagreed with reality.
+- **Fix:** rewrote the flourishes and the two definitions as facts, refreshed the transcripts, narrowed the shell-tag rule to `bash|sh|shell|zsh|console|cmd|powershell`, and added `scripts/check.test.sh` covering six mutations (broken link, dash, forbidden string, stripped block, untagged fence, clean tree).
+- **Lesson:** if a sentence survives deletion with nothing lost, it carried no fact; write the fact or cut it. And a rule's message is a claim: never say "executable" while accepting `text`.
+- **Tags:** docs, conceptos, anti-slop, check, tests

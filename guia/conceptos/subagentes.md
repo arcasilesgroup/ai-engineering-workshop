@@ -10,7 +10,7 @@ Contratar a alguien por un día para una tarea y pedirle un informe de quince l�
 
 Quien contrata escribe el encargo: qué leer, qué hacer y qué devolver. El trabajador del día no conoce la oficina, así que no puede preguntar por lo que no está escrito. Cuando entrega el informe, se va.
 
-Eso que parece una desventaja es la ventaja: llega sin ideas previas sobre el código, no arrastra la conversación de ayer y no se cansa de lo que ya leyó otro.
+Sin memoria de la conversación, el revisor juzga lo que ve y no lo que se decidió por el camino.
 
 ## En qué se diferencia de un agente
 

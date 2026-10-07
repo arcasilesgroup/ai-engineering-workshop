@@ -1,6 +1,6 @@
 # Hooks
 
-Un hook es un punto fijo donde tu agente deja que otro programa conteste antes de ejecutar. El agente pide, el hook responde, y la llamada se ejecuta o se para. En este taller quien responde es `ai-eng`, la pieza que se pone entre tu repositorio y el modelo y decide antes de cada llamada ([harness.md](./harness.md)).
+Un hook es un punto fijo del ciclo de una llamada (o de la sesión) donde tu agente deja que otro programa conteste. El agente pide, el hook responde, y la llamada se ejecuta o se para. En este taller quien responde es `ai-eng`, la pieza que se pone entre tu repositorio y el modelo y decide antes de cada llamada ([harness.md](./harness.md)).
 
 Hook significa gancho: la casa donde vive tu agente ofrece unos pocos ganchos, siempre en los mismos sitios, y tú cuelgas ahí tu programa.
 
@@ -14,7 +14,7 @@ El enchufe no es la electricidad. El hook es el enchufe y el harness es la corri
 
 ## Las tres respuestas
 
-Un hook no devuelve un texto bonito: devuelve una de tres cosas.
+El hook devuelve una de tres respuestas.
 
 | Respuesta | Qué significa |
 | --- | --- |
@@ -41,11 +41,14 @@ printf '%s' '{"hook_event_name":"PreToolUse","session_id":"demo","tool_name":"Ba
 Resultado esperado:
 
 ```text
-[ai-eng] no-verify: git commit -n skips the git hooks, the floor every agent and every person in this repository commits through. Whatever the hooks would have said is what needs fixing. Run the command without it.
+[ai-eng] no-verify: git commit -n skips the git hooks, the floor every agent and every person in this repository commits through. Whatever the hooks would have said is what needs fixing. Run the command without it. · this exact call has been denied N times before
+{"permission":"deny","continue":false,"user_message":"[ai-eng] no-verify: git commit -n skips the git hooks, ... · this exact call has been denied N times before","userMessage":"...","stop_reason":"...","stopReason":"..."}
 exit=2
 ```
 
-La última línea es la que manda: `exit=2` es la denegación. Si ya habías intentado esa misma orden, el mensaje añade cuántas veces se ha denegado.
+Debajo del mensaje sale la decisión en JSON: `permission` es `deny`, `continue` es `false` y la misma razón se repite en cuatro campos (`user_message`, `userMessage`, `stop_reason`, `stopReason`), recortados aquí. El mensaje de `[ai-eng]` va por la salida de error y el JSON por la salida normal.
+
+El `N` del final cuenta cuántas veces se había denegado ya esa misma orden, y sube con cada intento. La última línea es la que manda: `exit=2` es la denegación.
 
 La tercera respuesta, la reescritura, se ve así:
 

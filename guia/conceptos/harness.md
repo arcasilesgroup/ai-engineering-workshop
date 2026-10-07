@@ -2,7 +2,7 @@
 
 Un harness es la pieza que se pone entre tu repositorio y el modelo: lee cada llamada que tu agente quiere hacer, decide si se permite, y solo entonces la deja pasar. En este taller el harness es `ai-eng`, y trabaja por debajo del agente que ya usas.
 
-El nombre viene del banco de pruebas: el arnés que sujeta la pieza y la conecta al resto sin que la pieza toque el suelo. Aquí la pieza que sujeta es tu agente.
+El nombre viene del banco de pruebas: el arnés sujeta la pieza y la conecta al resto sin que toque el suelo. Aquí el arnés es `ai-eng` y la pieza es tu agente.
 
 ## Para qué sirve
 

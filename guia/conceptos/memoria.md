@@ -10,8 +10,6 @@ El cuaderno de campo, no la cabeza.
 
 La conversación es una pizarra: se borra al salir de la sala. El cuaderno se queda en la estantería con lo que anotaste: qué probaste, qué falló, por qué se decidió lo que se decidió. Al día siguiente nadie recuerda la reunión, y el cuaderno la cuenta igual.
 
-El cuaderno tiene una virtud que la cabeza no tiene: se puede leer en voz alta delante de otro.
-
 ## Dónde vive
 
 Todo esto está en tu repositorio y sobrevive a cualquier sesión:
@@ -46,13 +44,15 @@ git log --oneline -6
 Resultado esperado: seis líneas con el trabajo y sus revisiones, de la más reciente a la más antigua.
 
 ```text
+6c2b135 feat(workspace-gobernado): checkpoint 3 concepts in plain language
 10f02f5 chore(workspace-gobernado): checkpoint 2 review gate passed
 92805e3 fix(workspace-gobernado): checkpoint 2 round 2 findings (verified identity remedy, update scope, CI sentence)
 9fe6834 fix(workspace-gobernado): checkpoint 2 review findings (verified binary behaviour)
 934e3d5 feat(workspace-gobernado): checkpoint 2 real install path to doctor green
 92d8096 chore(workspace-gobernado): checkpoint 1 review gate passed
-aa47849 fix(workspace-gobernado): checkpoint 1 review findings (link forms, changelog, docs-only AGENTS)
 ```
+
+Los hashes cambian con cada commit: lo que enseña este bloque es la forma del rastro, no esos seis códigos.
 
 Nada de eso está en la memoria de nadie: está en el repositorio, y por eso se puede mostrar, revisar y deshacer.
 

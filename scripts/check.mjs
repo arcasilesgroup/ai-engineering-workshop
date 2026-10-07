@@ -13,7 +13,7 @@
 // stale commands survive.
 //
 // The concept pages under guia/conceptos/ teach with runnable examples, so each
-// one must carry at least one fenced block that names its language.
+// one must carry at least one fenced block tagged with a real shell.
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -66,16 +66,17 @@ const OPEN_FENCE = /^\s{0,3}(`{3,}|~{3,})/;
 const CONCEPT_DIRECTORY = "guia/conceptos";
 
 // Every concept page owes the reader one runnable example, so the block has to
-// name its language: a fence without one is a plain excerpt, and an excerpt
-// proves nothing.
-const EXECUTABLE_FENCE = /^\s{0,3}(?:`{3,}|~{3,})[A-Za-z]/;
+// name a shell: a plain excerpt proves nothing even when it wears a tag, and
+// the tag is the only promise the reader can trust.
+const SHELL_FENCE =
+  /^\s{0,3}(?:`{3,}|~{3,})(?:bash|sh|shell|zsh|console|cmd|powershell)\b/;
 
 function conceptPages() {
   return collectMarkdownFiles(CONCEPT_DIRECTORY);
 }
 
-function hasExecutableBlock(text) {
-  return text.split("\n").some((line) => EXECUTABLE_FENCE.test(line));
+function hasShellBlock(text) {
+  return text.split("\n").some((line) => SHELL_FENCE.test(line));
 }
 
 // Fenced code is documentation, not live content: a link written inside a
@@ -187,8 +188,10 @@ function main() {
   }
   for (const relativeFile of concepts) {
     const text = readFileSync(join(repoRoot, relativeFile), "utf8");
-    if (!hasExecutableBlock(text)) {
-      problems.push(`${relativeFile}: no code block with a language tag`);
+    if (!hasShellBlock(text)) {
+      problems.push(
+        `${relativeFile}: no code block tagged with a shell (bash, sh, shell, zsh, console, cmd or powershell)`,
+      );
     }
   }
 
@@ -201,7 +204,7 @@ function main() {
   }
 
   console.log(
-    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. ${concepts.length} concept page(s), each with an executable block.`,
+    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. ${concepts.length} concept page(s), each with a shell code block.`,
   );
 }
 
