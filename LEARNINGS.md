@@ -40,3 +40,10 @@ Accumulated failures and lessons from building features, mostly written by `/ai-
 - **Fix:** rewrote the flourishes and the two definitions as facts, refreshed the transcripts, narrowed the shell-tag rule to `bash|sh|shell|zsh|console|cmd|powershell`, and added `scripts/check.test.sh` covering six mutations (broken link, dash, forbidden string, stripped block, untagged fence, clean tree).
 - **Lesson:** if a sentence survives deletion with nothing lost, it carried no fact; write the fact or cut it. And a rule's message is a claim: never say "executable" while accepting `text`.
 - **Tags:** docs, conceptos, anti-slop, check, tests
+
+### L4 · 2026-10-07 · workspace-gobernado #4 · review
+- **Failure:** the adversarial review ruled FAIL with 1 MAJOR and 8 MINOR: the map count looked for each skill name anywhere on the page, so deleting the `ai-orchestrator` row still passed; the pages promised a caller column that did not exist; the loop definition was duplicated; the short-path count accepted an eighth CLI step; and `check.test.sh` mutated the real tree so a parallel markdownlint reported a false MD012.
+- **Root cause:** the floor asked whether a name appeared anywhere instead of reading the page's own structure, and the regression script mutated the working tree it was testing.
+- **Fix:** `check.mjs` now counts map table rows and `## Paso` headings; `check.test.sh` copies the tree to a temp dir and runs `node scripts/check.mjs --root`, so no mutation touches the working copy; the duplicate promises were removed and the README names every case.
+- **Lesson:** a count must be read from the structure it claims to count, never from a name search anywhere on the page; and a test that mutates the tree under test must run on a copy.
+- **Tags:** docs, check, tests, counts

@@ -164,7 +164,7 @@
       "title": "Camino corto de skills y mapa de las demás",
       "simple": "Camino corto de prácticas",
       "size": "l",
-      "goal": "Recorrer init, doctor, brainstorm, plan, build, verify y review como el único camino que se practica, y mostrar las otras 23 skills como mapa, nunca como ejercicio.",
+      "goal": "Recorrer los 7 pasos reales de ai-eng 2.6.0 (los verbos de CLI init y doctor, más ai-brainstorm, ai-orchestrator, ai-test-planner, ai-verify y ai-adversarial-loop) como el único camino que se practica, y mostrar las otras 25 skills como mapa, nunca como ejercicio.",
       "plain": {
         "what": "Enseñar pocas prácticas de trabajo, de principio a fin, y el resto solo como mapa.",
         "why": "Nadie aprende treinta cosas en una tarde.",
@@ -185,7 +185,7 @@
         "README.md"
       ],
       "acceptance": [
-        "Nadie sale del taller habiendo tenido que hacer las 30: solo se practican las 7.",
+        "Nadie sale del taller habiendo tenido que hacer las 30: se practican 2 verbos de CLI y 5 skills (7 pasos), y las otras 25 skills solo se ven en el mapa.",
         "`npm run check` verifica el recuento de skills del camino corto y del mapa.",
         "El mapa no convierte ninguna skill fuera del camino corto en ejercicio."
       ],
@@ -194,9 +194,9 @@
       ],
       "ui": null,
       "gates": {
-        "behavior": { "status": "pending", "attempts": 0, "findings": [] },
+        "behavior": { "status": "passed", "attempts": 0, "findings": [] },
         "ui": { "status": "n/a", "attempts": 0, "findings": [] },
-        "review": { "status": "pending", "attempts": 0, "findings": [] }
+        "review": { "status": "failed", "attempts": 1, "findings": ["MAJOR scripts/check.mjs:281-286 — el recuento del mapa busca el nombre en cualquier parte de la pagina, asi que borrar la fila ai-orchestrator deja 29 filas y el check sigue verde; contar solo filas de tabla y anadirlo a check.test.sh", "MINOR guia/skills/camino-corto.md:106 — promete que el mapa dice quien llama a cada skill, pero la tabla no tiene esa columna", "MINOR guia/skills/mapa.md:44 — repite la definicion del bucle que ya esta en skills.md y repite sus propias filas", "MINOR guia/skills/camino-corto.md:27 — 'el nombre delante de la barra' apunta al lado equivocado de /ai-brainstorm; mapa.md:3 'esas cinco' sin antecedente", "MINOR guia/skills/camino-corto.md:3,104-106 y mapa.md:3 — la coletilla 'no es un ejercicio' se repite cinco veces", "MINOR scripts/check.mjs:272-278 — un octavo paso que sea verbo CLI (ai-eng config) pasa el check", "MINOR scripts/check.test.sh:4-10 y README.md:47-56 — las mutaciones tocan ficheros reales; un markdownlint en paralelo dio un falso MD012; documentarlo o mutar una copia temporal", "MINOR README.md:56 — la descripcion de check.test.sh se queda en los cuatro casos del checkpoint 3 y no nombra los tres nuevos", "MINOR plan:167 — el plan aun dice 'las otras 23 skills' y 7 skills mientras mapa.md:46 dice 'las otras 25'"] }
       },
       "status": "pending"
     },

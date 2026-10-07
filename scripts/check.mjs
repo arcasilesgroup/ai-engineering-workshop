@@ -19,7 +19,23 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+// The regression script mutates a throwaway copy of the tree and points the scan
+// at it with `--root`, so the working tree is never written to: a linter reading
+// it at the same time would otherwise see a file mid-mutation.
+function scanRoot(argumentsList) {
+  const flagIndex = argumentsList.indexOf("--root");
+  if (flagIndex === -1) {
+    return resolve(dirname(fileURLToPath(import.meta.url)), "..");
+  }
+  const requested = argumentsList[flagIndex + 1];
+  if (!requested) {
+    console.error("check: --root needs a directory");
+    process.exit(2);
+  }
+  return resolve(requested);
+}
+
+const repoRoot = scanRoot(process.argv.slice(2));
 
 const EM_DASH = "\u2014";
 const EN_DASH = "\u2013";
@@ -67,8 +83,8 @@ const CONCEPT_DIRECTORY = "guia/conceptos";
 
 // The workshop practices seven steps and shows the rest as a map, so both pages
 // carry a count that can drift: the short path teaches exactly these seven, and
-// the map owes the reader every skill that exists. A skill renamed upstream has
-// to be renamed here too, which is what the map count catches.
+// the map owes the reader a table row for every skill that exists. A step added,
+// dropped or renamed, and a skill renamed upstream, are what these two lists catch.
 const SHORT_PATH_PAGE = "guia/skills/camino-corto.md";
 const SKILL_MAP_PAGE = "guia/skills/mapa.md";
 
@@ -137,6 +153,33 @@ function namesPresentIn(text, names) {
     const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     return new RegExp(`(?:^|[^\\w-])${escaped}(?![\\w-])`).test(text);
   });
+}
+
+// A skill is listed only when it opens its own table row. The map's prose names
+// skills too, so a search anywhere on the page would forgive a deleted row: the
+// name `ai-orchestrator` also appears in the paragraph under the table.
+function tableRowNames(text) {
+  const names = [];
+  for (const line of text.split("\n")) {
+    const row = line.match(/^\|\s*`([a-z0-9-]+)`/);
+    if (row) {
+      names.push(row[1]);
+    }
+  }
+  return names;
+}
+
+// The page's own step headings are the count of what it teaches, so an eighth
+// step fails whatever it names: a skill, or a CLI verb such as `ai-eng config`.
+function shortPathStepNames(text) {
+  const names = [];
+  for (const line of text.split("\n")) {
+    const step = line.match(/^## Paso \d+: `([^`]+)`/);
+    if (step) {
+      names.push(step[1]);
+    }
+  }
+  return names;
 }
 
 function hasShellBlock(text) {
@@ -259,14 +302,16 @@ function main() {
     }
   }
 
-  // The short path is the one thing the workshop practices: naming an eighth
-  // skill, or dropping one of the seven, is a silent scope change.
+  // The short path is the one thing the workshop practices: an eighth step, or
+  // dropping one of the seven, is a silent scope change.
   const shortPathText = pageText(SHORT_PATH_PAGE);
-  const namedShortPath = namesPresentIn(shortPathText, SHORT_PATH_ITEMS);
-  if (namedShortPath.length !== SHORT_PATH_ITEMS.length) {
-    const missing = SHORT_PATH_ITEMS.filter((name) => !namedShortPath.includes(name));
+  const taughtSteps = shortPathStepNames(shortPathText);
+  const straySteps = taughtSteps.filter((name) => !SHORT_PATH_ITEMS.includes(name));
+  if (taughtSteps.length !== SHORT_PATH_ITEMS.length || straySteps.length > 0) {
+    const strayNote =
+      straySteps.length > 0 ? ` (not a short-path item: ${straySteps.join(", ")})` : "";
     problems.push(
-      `${SHORT_PATH_PAGE}: names ${namedShortPath.length} of the ${SHORT_PATH_ITEMS.length} short-path items (missing: ${missing.join(", ")})`,
+      `${SHORT_PATH_PAGE}: teaches ${taughtSteps.length} of the ${SHORT_PATH_ITEMS.length} short-path steps${strayNote}`,
     );
   }
   const extraSkills = namesPresentIn(shortPathText, SKILL_NAMES).filter(
@@ -279,11 +324,19 @@ function main() {
   }
 
   const mapText = pageText(SKILL_MAP_PAGE);
-  const listedSkills = namesPresentIn(mapText, SKILL_NAMES);
-  if (listedSkills.length !== SKILL_NAMES.length) {
-    const missing = SKILL_NAMES.filter((name) => !listedSkills.includes(name));
+  const listedSkills = tableRowNames(mapText);
+  const missingSkills = SKILL_NAMES.filter((name) => !listedSkills.includes(name));
+  const unknownRows = listedSkills.filter((name) => !SKILL_NAMES.includes(name));
+  if (missingSkills.length > 0 || unknownRows.length > 0) {
+    const complaints = [];
+    if (missingSkills.length > 0) {
+      complaints.push(`missing: ${missingSkills.join(", ")}`);
+    }
+    if (unknownRows.length > 0) {
+      complaints.push(`not a skill: ${unknownRows.join(", ")}`);
+    }
     problems.push(
-      `${SKILL_MAP_PAGE}: lists ${listedSkills.length} of the ${SKILL_NAMES.length} skills (missing: ${missing.join(", ")})`,
+      `${SKILL_MAP_PAGE}: lists ${listedSkills.length} of the ${SKILL_NAMES.length} skills as table rows (${complaints.join("; ")})`,
     );
   }
 
@@ -296,7 +349,7 @@ function main() {
   }
 
   console.log(
-    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. "${SHORT_PATH_PAGE}" names its ${SHORT_PATH_ITEMS.length} steps, "${SKILL_MAP_PAGE}" lists ${SKILL_NAMES.length} skills, and ${concepts.length} concept page(s) carry a shell code block.`,
+    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. "${SHORT_PATH_PAGE}" teaches its ${SHORT_PATH_ITEMS.length} steps, "${SKILL_MAP_PAGE}" lists its ${SKILL_NAMES.length} skills as table rows, and ${concepts.length} concept page(s) carry a shell code block.`,
   );
 }
 

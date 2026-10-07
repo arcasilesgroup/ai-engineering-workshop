@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Regression tests for the Markdown floor in scripts/check.mjs.
 #
-# Every case mutates one real file, runs the check and expects a non-zero exit
-# that names the problem. The file is restored from a backup after each case,
-# and the trap restores it even when a case dies halfway, so the git tree comes
-# out exactly as it went in.
+# Every case mutates one file, runs the check and expects a non-zero exit that
+# names the problem. The mutations land on a throwaway copy of the working tree,
+# and the check is pointed at that copy with `--root`, so nothing here writes to
+# the working tree: markdownlint, or another copy of this script, running at the
+# same time never reads a file mid-mutation, and the tree needs no restoring.
 #
-# Because the mutations are real and brief, never run this script at the same
-# time as another copy of the check: it would read a file mid-mutation.
+# This script needs `tar`, and the copy leaves out `.git` and `node_modules`
+# because no rule reads them.
 
 set -uo pipefail
 
@@ -15,9 +16,20 @@ repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
 status_before="$(git status --porcelain)"
+fixture_root="$(mktemp -d)"
 backup_directory="$(mktemp -d)"
 mutated_file=""
 failures=0
+
+# The check resolves links against its scan root, so the copy has to be the whole
+# tree: a partial one would fail on the links that point outside the pages.
+copy_working_tree() {
+  tar -cf - --exclude=./.git --exclude=./node_modules . | tar -xf - -C "$fixture_root"
+}
+
+run_check() {
+  node "$repo_root/scripts/check.mjs" --root "$fixture_root"
+}
 
 restore_mutated_file() {
   if [[ -n "$mutated_file" ]]; then
@@ -28,31 +40,32 @@ restore_mutated_file() {
 
 cleanup() {
   restore_mutated_file
-  rm -rf "$backup_directory"
+  rm -rf "$backup_directory" "$fixture_root"
 }
 trap cleanup EXIT
 
 start_mutation() {
-  mutated_file="$1"
-  cp "$1" "$backup_directory/saved"
+  mutated_file="$fixture_root/$1"
+  cp "$mutated_file" "$backup_directory/saved"
 }
 
-# Appending a line covers the prose rules: the check reads raw text and prose.
-append_line() {
+# Appending lines covers the prose rules: the check reads raw text and prose.
+append_lines() {
   start_mutation "$1"
-  printf '%s\n' "$2" >> "$1"
+  shift
+  printf '%s\n' "$@" >> "$mutated_file"
 }
 
-# A sed program covers the structural rules: fences and tags.
+# A sed program covers the structural rules: fences, tags and whole page rows.
 rewrite_with_sed() {
   start_mutation "$1"
-  sed "$2" "$1" > "$backup_directory/rewritten"
-  cat "$backup_directory/rewritten" > "$1"
+  sed "$2" "$mutated_file" > "$backup_directory/rewritten"
+  cat "$backup_directory/rewritten" > "$mutated_file"
 }
 
 expect_failure() {
   local case_name="$1" expected_message="$2" output
-  if output="$(node scripts/check.mjs 2>&1)"; then
+  if output="$(run_check 2>&1)"; then
     echo "FAIL: ${case_name}: the check exited 0"
     echo "$output"
     failures=$((failures + 1))
@@ -66,20 +79,22 @@ expect_failure() {
   restore_mutated_file
 }
 
-if node scripts/check.mjs; then
+copy_working_tree
+
+if run_check; then
   echo "ok: clean tree exits 0"
 else
   echo "FAIL: clean tree exits non-zero"
   failures=$((failures + 1))
 fi
 
-append_line README.md '[enlace roto](./no-existe-en-esta-prueba.md)'
+append_lines README.md '[enlace roto](./no-existe-en-esta-prueba.md)'
 expect_failure "broken internal link" 'broken link "./no-existe-en-esta-prueba.md"'
 
-append_line README.md 'Una raya suelta — aquí.'
+append_lines README.md 'Una raya suelta — aquí.'
 expect_failure "inserted em dash" "contains an em dash or en dash"
 
-append_line README.md 'El comando ai-eng install ya no existe.'
+append_lines README.md 'El comando ai-eng install ya no existe.'
 expect_failure "inserted forbidden string" 'contains forbidden string "ai-eng install"'
 
 # This page keeps a ```text excerpt after losing its shell block, so the case
@@ -90,25 +105,36 @@ expect_failure "concept page stripped of its shell block" "memoria.md: no code b
 rewrite_with_sed guia/conceptos/harness.md 's/^```bash$/```/'
 expect_failure "concept page whose fence loses its tag" "harness.md: no code block tagged with a shell"
 
-# The short path is a fixed list of seven. Dropping one of them, or borrowing a
-# skill from the map, changes what the workshop teaches, so both directions fail.
+# The short path is a fixed list of seven steps. Dropping one of them, borrowing
+# a skill from the map, or adding an eighth step changes what the workshop
+# teaches, so the three directions fail.
 rewrite_with_sed guia/skills/camino-corto.md '/ai-test-planner/d'
-expect_failure "short path missing one of the seven" 'camino-corto.md: names 6 of the 7 short-path items (missing: ai-test-planner)'
+expect_failure "short path missing one of the seven" 'camino-corto.md: teaches 6 of the 7 short-path steps'
 
-append_line guia/skills/camino-corto.md 'La revisión de seguridad la hace ai-security.'
+append_lines guia/skills/camino-corto.md 'La revisión de seguridad la hace ai-security.'
 expect_failure "short path borrowing a skill from outside it" 'camino-corto.md: names "ai-security", which is not one of the 7 short-path items'
+
+# An eighth step is a step whatever it names: a CLI verb such as `ai-eng config`
+# is not one of the seven the workshop practises either.
+append_lines guia/skills/camino-corto.md '' '## Paso 8: `ai-eng config`, cambiar las superficies' '' '```bash' 'ai-eng config' '```'
+expect_failure "short path grown to an eighth CLI step" 'camino-corto.md: teaches 8 of the 7 short-path steps'
 
 # The map owes the reader every skill that exists: one row short and it lies.
 rewrite_with_sed guia/skills/mapa.md '/ai-stress-test/d'
-expect_failure "skill map missing one of the thirty" 'mapa.md: lists 29 of the 30 skills (missing: ai-stress-test)'
+expect_failure "skill map missing one of the thirty" 'mapa.md: lists 29 of the 30 skills as table rows (missing: ai-stress-test)'
+
+# `ai-orchestrator` is also named in the prose under the table, so this row can
+# only be missed by counting table rows: a search anywhere on the page forgives it.
+rewrite_with_sed guia/skills/mapa.md '/^| `ai-orchestrator` |/d'
+expect_failure "skill map missing a row its prose still names" 'mapa.md: lists 29 of the 30 skills as table rows (missing: ai-orchestrator)'
 
 status_after="$(git status --porcelain)"
 if [[ "$status_after" != "$status_before" ]]; then
-  echo "FAIL: the mutations were not restored"
+  echo "FAIL: the mutations reached the working tree"
   echo "$status_after"
   failures=$((failures + 1))
 else
-  echo "ok: the tree is as clean as it started"
+  echo "ok: the working tree is untouched"
 fi
 
 if [[ "$failures" -gt 0 ]]; then
@@ -116,4 +142,4 @@ if [[ "$failures" -gt 0 ]]; then
   exit 1
 fi
 
-echo "check.test: OK. Every mutation of the Markdown floor fails the check, and the tree is clean."
+echo "check.test: OK. Every mutation of the Markdown floor fails the check, and the working tree is untouched."

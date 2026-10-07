@@ -24,7 +24,7 @@ Ahora viven dentro de `ai-orchestrator`. Partir la funcionalidad y planear los c
 | 6 | `ai-verify` | skill | un veredicto con pruebas |
 | 7 | `ai-adversarial-loop` | skill | la revisión hostil hasta que quede limpio |
 
-Los dos primeros son comandos de terminal y se escriben tal cual. Los cinco que son skills se invocan escribiendo su nombre en el agente, con la barra delante: `/ai-brainstorm`. El nombre delante de la barra es el mismo en todas las superficies.
+Los dos primeros son comandos de terminal y se escriben tal cual. Los cinco que son skills se invocan escribiendo su nombre en el agente, con la barra delante: `/ai-brainstorm`. El nombre detrás de la barra es el mismo en todas las superficies.
 
 ## Paso 1: `ai-eng init`, gobernar el repositorio
 
@@ -100,10 +100,6 @@ Después construye checkpoint a checkpoint, cada uno con sus pruebas y sus puert
 ```
 
 **Resultado esperado.** Dos papeles, un crítico que da por hecho que todo está mal y un arreglador que corrige o discute con pruebas, hablan en rondas hasta que no queda ningún hallazgo abierto. Lo que no se arregla queda escrito con su motivo, y las rondas terminan. Si los dos se atascan, el bucle lo dice en vez de fingir que está limpio.
-
-## Lo que no se practica
-
-Las demás skills no se aprenden aquí. Están en el [mapa](./mapa.md), con una línea cada una, para que sepas que existen, qué hacen y quién las llama. Ninguna hace falta para llegar al final del taller y ninguna es un ejercicio.
 
 ## Seguir
 

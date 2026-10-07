@@ -1,6 +1,6 @@
 # Mapa de las 30 skills
 
-`ai-eng` instala 30 skills. Esta página es el mapa: una línea por skill, para que sepas que existe y qué hace. No es un ejercicio. Lo único que se practica en el taller es el [camino corto](./camino-corto.md), y esas cinco skills van marcadas en la última columna.
+`ai-eng` instala 30 skills. Esta página es el mapa, no un ejercicio: una línea por skill, para que sepas que existe y qué hace. Las cinco que se practican van marcadas en la última columna, y su orden está en el [camino corto](./camino-corto.md).
 
 Si no sabes qué es una skill, la explicación está en [skills.md](../conceptos/skills.md).
 
@@ -41,8 +41,6 @@ Dos de los siete pasos del camino corto son verbos de la CLI y no aparecen en la
 
 ## Cómo se lee
 
-Las cinco marcadas con `sí` son las que se practican, y su orden está en el [camino corto](./camino-corto.md). El bucle es `ai-orchestrator`: las demás corren a demanda, cuando el trabajo las pide.
-
-Las otras 25 no son un requisito para nada. Cada una vive al lado de las que ya tienes, en esta superficie o en otra, y se aprende el día que el trabajo la pide, no antes.
+Las `sí` de la última columna son las cinco que se practican; las otras 25 se consultan el día que el trabajo las pide, no antes, y cada una vive al lado de las que ya tienes, en esta superficie o en otra. Qué es el bucle y por qué manda está en [skills.md](../conceptos/skills.md).
 
 Un aviso para quien venga de una versión anterior: `plan`, `build` y `review` no están en esta tabla porque ya no son skills. Viven dentro de `ai-orchestrator`, y el detalle está en el [camino corto](./camino-corto.md).
