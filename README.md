@@ -10,7 +10,7 @@ Material público para aprender, paso a paso, a poner tu repositorio bajo reglas
 
 ## La meta
 
-Siguiendo la guía llegas a `ai-eng doctor` en verde sobre tu propio repositorio: 0 FAIL en tu máquina y en cada pull request.
+Siguiendo la guía llegas a `ai-eng doctor` en verde sobre tu propio repositorio: 0 FAIL en tu máquina, que es la prueba de que la cadena responde.
 
 ## Guía
 

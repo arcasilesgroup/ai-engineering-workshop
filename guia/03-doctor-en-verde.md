@@ -48,4 +48,4 @@ Busca la línea que empieza por `chain test`:
 
 ## Paso 5: repetirlo cuando cambies algo
 
-Vuelve a ejecutar `ai-eng doctor` después de cambiar las superficies, después de `ai-eng update` y cuando algo se comporte raro. Es la misma comprobación que corre en cada pull request, así que verde en tu máquina significa verde en el repositorio.
+Vuelve a ejecutar `ai-eng doctor` después de cambiar las superficies, después de `ai-eng update` y cuando algo se comporte raro. Es la prueba local de que la cadena responde. La integración continua no lo repite: en cada pull request se instala el gobernador y el canon, y se ejecutan las comprobaciones que tu proyecto declare (`typecheck`, `lint`, `test`, `arch`).

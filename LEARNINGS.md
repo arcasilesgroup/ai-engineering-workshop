@@ -26,3 +26,10 @@ Accumulated failures and lessons from building features, mostly written by `/ai-
 - **Fix:** `scripts/check.mjs` now scans the Markdown universe minus an explicit machine-written denylist, resolves inline, reference and HTML links, handles angle destinations, and strips fences and code spans for links and dashes while keeping the forbidden-string scan on raw text. Landed `scripts/e2e.sh`, corrected `CHANGELOG.md`, `AGENTS.md`, `.gitignore`, `.markdownlint-cli2.jsonc` and the CI workflow.
 - **Lesson:** a doc check built on an allowlist and one syntax is a false-negative machine; drive it from the linter's own universe, enumerate every link form, and strip code for links but never for stale commands.
 - **Tags:** docs, markdown, checks, links, ai-eng
+
+### L2 · 2026-10-06 · workspace-gobernado #2 · review
+- **Failure:** the adversarial review ruled FAIL: the guide claimed `--yes` governs the detected surfaces (the binary always picks `claude-code` unless `--surface` names the rest); it claimed `ai-eng update` regenerates `FILEMAP`/`LEARNINGS`/`PERMISSIONS`/`CHANGELOG` (they are planted once and never rewritten); and it promised that the same check runs on every pull request when the generated CI workflow never calls `ai-eng doctor`.
+- **Root cause:** the copy was written from expectation, not from the binary: surface detection, the scope of `ai-eng update`, doctor's CI coverage and `init`'s own prompts were never exercised against ai-eng 2.6.0 before being promised.
+- **Fix:** the guide and README now quote only verified binary behaviour (`--yes` = `claude-code`, `--surface` for the rest, update's seven rewritten assets, init's global-canon question, the real closing line, the git-identity need). The platform split only stays where the command actually differs, and the CI sentence now says what the workflow really runs.
+- **Lesson:** before writing "this flag detects X" or "update regenerates Y", run the flag and read the lock's asset list; a CI promise is true only if a workflow step runs that exact command.
+- **Tags:** docs, ai-eng, cli, install, ci

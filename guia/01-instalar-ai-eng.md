@@ -35,7 +35,7 @@ powershell -c "irm bun.sh/install.ps1|iex"
 bun --version
 ```
 
-Resultado esperado: el segundo comando responde con un número de versión 1.4 o mayor.
+Resultado esperado: el segundo comando responde con un número de versión 1.4 o mayor. Si el comando no aparece, cierra PowerShell y ábrelo otra vez, para que relea el `PATH`.
 
 Alternativa en Windows si ya usas npm:
 
@@ -46,27 +46,9 @@ bun --version
 
 ## Paso 2: instalar ai-eng
 
-Los tres bloques hacen lo mismo: descargan el paquete y dejan el comando `ai-eng` disponible para tu usuario. Elige el de tu sistema.
-
-### En macOS
+El comando es el mismo en macOS, Linux y Windows: descarga el paquete y deja `ai-eng` disponible para tu usuario.
 
 ```bash
-bun add -g ai-engineering@latest
-```
-
-Resultado esperado: la instalación termina sin errores. El paso 3 comprueba que el comando existe.
-
-### En Linux
-
-```bash
-bun add -g ai-engineering@latest
-```
-
-Resultado esperado: la instalación termina sin errores. El paso 3 comprueba que el comando existe.
-
-### En Windows
-
-```powershell
 bun add -g ai-engineering@latest
 ```
 

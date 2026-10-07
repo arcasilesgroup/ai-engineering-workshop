@@ -18,11 +18,13 @@ Si esa carpeta todavía no es un repositorio de git, `ai-eng init` te ofrece cre
 
 ## Paso 2: ejecutar ai-eng init
 
+Antes que nada, `init` mira tu máquina. Si no encuentra el canon global (`~/.ai-engineering/skills`), pregunta `No global canon at ~/.ai-engineering/skills — install it now and I continue with the repo?`. Di que sí: escribe el canon de skills y los portadores de tu máquina fuera del repositorio (`~/.claude/settings.json` y los espejos de skills). Si dices que no, el comando termina con `Nothing installed` y tu repositorio se queda sin gobernar.
+
 ```bash
 ai-eng init
 ```
 
-Es interactivo. Te pregunta en qué superficies de agente (Claude Code, Cursor, Codex, Copilot CLI, Zed y compañía) está gobernado el proyecto: marca solo las que usas de verdad con la barra espaciadora y confirma con enter. Las superficies que detecta en tu máquina vienen marcadas de antemano.
+Es interactivo. Después te pregunta en qué superficies de agente (Claude Code, Cursor, Codex, Copilot CLI, Zed y compañía) está gobernado el proyecto: marca solo las que usas de verdad con la barra espaciadora y confirma con enter. Las superficies que detecta en tu máquina vienen marcadas de antemano.
 
 Si no quieres preguntas, por ejemplo dentro de un guion de instalación, usa la ruta no interactiva:
 
@@ -30,13 +32,15 @@ Si no quieres preguntas, por ejemplo dentro de un guion de instalación, usa la 
 ai-eng init --yes
 ```
 
-`--yes` gobierna las superficies que detecta y, si no detecta ninguna, elige `claude-code`. Para nombrarlas tú, añade `--surface`:
+`--yes` no mira esa detección: gobierna siempre `claude-code`. Para que gobierne las demás superficies, nómbralas tú con `--surface`:
 
 ```bash
 ai-eng init --yes --surface claude-code,cursor
 ```
 
-Resultado esperado: el comando termina con la línea `Governance installed` y deja un commit llamado `chore(ai-eng): install governance 2.6.0`. Ese commit es tu botón de deshacer: `git revert` lo revierte entero.
+Resultado esperado: verás la sección `Governance installed` con la línea `commit: chore(ai-eng): install governance 2.6.0 · git revert is the rollback`, y el comando cierra con `Three steps I can't do for you: …`. Ese commit es tu botón de deshacer: `git revert` lo revierte entero.
+
+Ese commit necesita una identidad de git configurada (`user.name` y `user.email`). Si no la tienes, la misma línea dice `commit: contract commit pending (do it yourself with git)`: configura la identidad y repite `ai-eng init`.
 
 `init` es idempotente: si lo repites en un repositorio ya gobernado, te ofrece reescribir sus archivos o cambiar las superficies, y nunca toca el trabajo que ya estaba en tu proyecto.
 
@@ -58,7 +62,7 @@ Estos son los archivos que aparecen en tu repositorio y para qué sirve cada uno
 
 Además instala los hooks de git en `.git/hooks/`: `pre-commit`, `commit-msg` y `pre-push`. Son la puerta por la que pasa cada acción, tuya o del agente.
 
-`AGENTS.md` y `DECISIONS.md` son tuyos: `ai-eng` no los reescribe. Los demás los regenera `ai-eng update`, así que una edición a mano se pierde.
+`AGENTS.md`, `DECISIONS.md`, `FILEMAP.md`, `LEARNINGS.md`, `PERMISSIONS.md` y `CHANGELOG.md` son tuyos: se escriben una sola vez y `ai-eng` no los vuelve a tocar, así que una edición a mano se queda. Los siete que `ai-eng update` sí reescribe son `.ai-engineering/overrides.toml`, `.ai-engineering/arch.rules.json`, `.ai-engineering/config.toml`, `.github/workflows/ai-eng-check.yml` y los hooks `.git/hooks/pre-commit`, `commit-msg` y `pre-push`.
 
 Resultado esperado: `git log --oneline -1` muestra el commit de instalación y `ls .ai-engineering` muestra `config.toml`.
 
