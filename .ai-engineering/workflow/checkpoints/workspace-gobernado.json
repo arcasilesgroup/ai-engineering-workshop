@@ -381,11 +381,11 @@
       ],
       "ui": null,
       "gates": {
-        "behavior": { "status": "pending", "attempts": 0, "findings": [] },
+        "behavior": { "status": "passed", "attempts": 0, "findings": [] },
         "ui": { "status": "n/a", "attempts": 0, "findings": [] },
-        "review": { "status": "pending", "attempts": 0, "findings": [] }
+        "review": { "status": "passed", "attempts": 1, "findings": [] }
       },
-      "status": "pending"
+      "status": "passed"
     }
   ],
   "assumptions": [
@@ -418,6 +418,7 @@
     "MINOR diferidos (checkpoint 4, revisión adversarial, ronda 2): (1) check.mjs:174-183, una octava cabecera fuera de la convención `## Paso N:` pasa en verde; (2) los dos contadores leen dentro de fences, así que un ejemplo markdown que cita un paso o una fila puede poner el check en rojo sobre un árbol limpio; (3) check.mjs:327-344, una fila duplicada deja 31 filas y sigue verde; (4) README.md:56 no nombra el caso de la skill prestada del mapa; (5) mapa.md:44 repite el hecho de mapa.md:3.",
     "MINOR diferidos (checkpoint 5, revisión adversarial, ronda 2): (1) showcase-45min.md:30 el pre-vuelo nombra git init y la fila 0:08 solo corre ai-eng init --yes; (2) showcase-45min.md:3 presenta la instalación global como si ocurriera en el repo desechable; (3) guia/02-gobernar-tu-repo.md:3 dice 'antes de cada acción de tu agente' donde el resto del repo dice 'antes de cada llamada'.",
     "MINOR diferidos (checkpoint 6, revisión adversarial, ronda 2): (1) camino-corto.md:7 repite que cualquier superficie sirve igual, y contradice 04 y el README sobre Zed (skills-only); (2) camino-corto.md:60 dice 'aprobar' en vez de 'adelante', y 05:21 repite el gate que camino-corto ya posee; (3) 05:5 habla de 'una rama de usar y tirar' cuando el orquestador corta un worktree `feat/<slug>`.",
-    "MINOR diferidos (checkpoint 7, revisión adversarial, ronda 2): (1) referencia/problemas.md:47, la frase de los demás navegadores no se sigue de su premisa: solo Safari lanza SecurityError, y en el resto el favorito queda atado a esa ruta; (2) guia/01:66 dice que el paso 2 empieza creando el de práctica, y ahora la sección está después del Paso 1."
+    "MINOR diferidos (checkpoint 7, revisión adversarial, ronda 2): (1) referencia/problemas.md:47, la frase de los demás navegadores no se sigue de su premisa: solo Safari lanza SecurityError, y en el resto el favorito queda atado a esa ruta; (2) guia/01:66 dice que el paso 2 empieza creando el de práctica, y ahora la sección está después del Paso 1.",
+    "MINOR diferidos (checkpoint 8, revisión adversarial, ronda 2): scripts/check.mjs:534, existsSync no ve un symlink colgado llamado guia ni una variante Guia/ en un sistema sensible a mayúsculas; usar readdirSync del raíz."
   ]
 }
