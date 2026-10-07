@@ -63,4 +63,4 @@ Si imprime otra versión, repite el comando de instalación del paso 2. Si respo
 
 ## Siguiente paso
 
-Con `ai-eng` instalado, el siguiente paso es gobernar tu propio repositorio: [02-gobernar-tu-repo.md](./02-gobernar-tu-repo.md).
+Con `ai-eng` instalado, el siguiente paso es gobernar tu propio repositorio: [02-gobernar-tu-repo.md](./02-gobernar-tu-repo.md). Si llegas sin repositorio propio, ese paso empieza creando uno de práctica en dos comandos.

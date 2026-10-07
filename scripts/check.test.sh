@@ -94,7 +94,7 @@ rename_in_fixture() {
   mv "$from" "$to"
 }
 
-expect_failure() {
+expect_failure_named() {
   local case_name="$1" expected_message="$2" output
   if output="$(run_check 2>&1)"; then
     echo "FAIL: ${case_name}: the check exited 0"
@@ -107,6 +107,10 @@ expect_failure() {
   else
     echo "ok: ${case_name}"
   fi
+}
+
+expect_failure() {
+  expect_failure_named "$1" "$2"
   restore_mutated_file
 }
 
@@ -135,33 +139,44 @@ expect_failure "inserted forbidden string" 'contains forbidden string "ai-eng in
 
 # This page keeps a ```text excerpt after losing its shell block, so the case
 # also catches a rule that accepts any language tag as if it were runnable.
-rewrite_with_sed guia/conceptos/memoria.md '/^```bash$/,/^```$/d'
+rewrite_with_sed referencia/conceptos/memoria.md '/^```bash$/,/^```$/d'
 expect_failure "concept page stripped of its shell block" "memoria.md: no code block tagged with a shell"
 
-rewrite_with_sed guia/conceptos/harness.md 's/^```bash$/```/'
+rewrite_with_sed referencia/conceptos/harness.md 's/^```bash$/```/'
 expect_failure "concept page whose fence loses its tag" "harness.md: no code block tagged with a shell"
+
+# The reference chapter keeps its seven pages: a concept page gone is a concept
+# the reader no longer learns, whatever the rest of the folder says.
+start_mutation referencia/conceptos/memoria.md
+rm "$mutated_file"
+expect_failure "concept page deleted" 'referencia/conceptos: holds 6 concept page(s) where 7 are expected'
+
+# The skill chapter keeps its two pages too.
+start_mutation referencia/skills/mapa.md
+rm "$mutated_file"
+expect_failure "skill page deleted" 'referencia/skills: holds 1 skill page(s) where 2 are expected'
 
 # The short path is a fixed list of seven steps. Dropping one of them, borrowing
 # a skill from the map, or adding an eighth step changes what the workshop
 # teaches, so the three directions fail.
-rewrite_with_sed guia/skills/camino-corto.md '/ai-test-planner/d'
+rewrite_with_sed referencia/skills/camino-corto.md '/ai-test-planner/d'
 expect_failure "short path missing one of the seven" 'camino-corto.md: teaches 6 of the 7 short-path steps'
 
-append_lines guia/skills/camino-corto.md 'La revisión de seguridad la hace ai-security.'
+append_lines referencia/skills/camino-corto.md 'La revisión de seguridad la hace ai-security.'
 expect_failure "short path borrowing a skill from outside it" 'camino-corto.md: names "ai-security", which is not one of the 7 short-path items'
 
 # An eighth step is a step whatever it names: a CLI verb such as `ai-eng config`
 # is not one of the seven the workshop practises either.
-append_lines guia/skills/camino-corto.md '' '## Paso 8: `ai-eng config`, cambiar las superficies' '' '```bash' 'ai-eng config' '```'
+append_lines referencia/skills/camino-corto.md '' '## Paso 8: `ai-eng config`, cambiar las superficies' '' '```bash' 'ai-eng config' '```'
 expect_failure "short path grown to an eighth CLI step" 'camino-corto.md: teaches 8 of the 7 short-path steps'
 
 # The map owes the reader every skill that exists: one row short and it lies.
-rewrite_with_sed guia/skills/mapa.md '/ai-stress-test/d'
+rewrite_with_sed referencia/skills/mapa.md '/ai-stress-test/d'
 expect_failure "skill map missing one of the thirty" 'mapa.md: lists 29 of the 30 skills as table rows (missing: ai-stress-test)'
 
 # `ai-orchestrator` is also named in the prose under the table, so this row can
 # only be missed by counting table rows: a search anywhere on the page forgives it.
-rewrite_with_sed guia/skills/mapa.md '/^| `ai-orchestrator` |/d'
+rewrite_with_sed referencia/skills/mapa.md '/^| `ai-orchestrator` |/d'
 expect_failure "skill map missing a row its prose still names" 'mapa.md: lists 29 of the 30 skills as table rows (missing: ai-orchestrator)'
 
 # The numbered pages under guia/ are the reading path. A number that disappears
@@ -178,15 +193,34 @@ expect_failure "guide number duplicated" 'guia/04-crea-el-proyecto.md: numbered 
 rewrite_with_sed guia/03-doctor-en-verde.md 's/^Resultado esperado:.*$//'
 expect_failure "guide page stripped of its expected result" 'guia/03-doctor-en-verde.md: no "Resultado esperado" line saying what success looks like'
 
-# The session pages, the problems page and the abstract are deliverables, not
-# optional reading: an index that links to a page nobody wrote is a broken promise.
+# guia/ is the reader's single path, so a sixth numbered step, a subdirectory
+# beside the five and an unnumbered page all mean the path became a shelf.
+cp "$fixture_root/guia/01-instalar-ai-eng.md" "$fixture_root/guia/06-algo-mas.md"
+expect_failure_named "guide grown to a sixth numbered step" 'guia: holds 6 numbered step(s) where the guide has 5'
+rm -f "$fixture_root/guia/06-algo-mas.md"
+
+mkdir -p "$fixture_root/guia/notas"
+cp "$fixture_root/guia/01-instalar-ai-eng.md" "$fixture_root/guia/notas/01-instalar-ai-eng.md"
+expect_failure_named "subdirectory inside guia" 'guia/notas: guia/ holds only the five numbered steps, not a subdirectory'
+rm -rf "$fixture_root/guia/notas"
+
+cp "$fixture_root/guia/01-instalar-ai-eng.md" "$fixture_root/guia/apuntes.md"
+expect_failure_named "unnumbered page beside the five steps" 'guia/apuntes.md: guia/ holds only the five numbered steps, not an unnumbered page'
+rm -f "$fixture_root/guia/apuntes.md"
+
+# The presenter's script and the problem page are deliverables, not optional
+# reading: an index that links to a page nobody wrote is a broken promise, and a
+# script nobody links is a session nobody runs.
 start_mutation sessionize/abstract.md
 rm "$mutated_file"
 expect_failure "abstract page deleted" 'sessionize/abstract.md: required page is missing'
 
-start_mutation guia/sesion/showcase-45min.md
+start_mutation SESION.md
 rm "$mutated_file"
-expect_failure "session page deleted" 'guia/sesion/showcase-45min.md: required page is missing'
+expect_failure "presenter script deleted" 'SESION.md: required page is missing'
+
+rewrite_with_sed README.md '/SESION\.md/d'
+expect_failure "README stops linking the presenter script" 'README.md: does not link to SESION.md'
 
 # Sessionize caps the teaser at 400 characters and the description at 1000. The
 # padding is prepended to the labelled block, so the check fails on the block and

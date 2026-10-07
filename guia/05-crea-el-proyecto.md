@@ -1,45 +1,57 @@
 # Crea tu proyecto
 
-Tienes el repositorio gobernado y el agente abierto sobre él. Esta página recorre el bucle que construye algo dentro, con las skills que hacen el trabajo. El [camino corto](./skills/camino-corto.md) explica cada skill como referencia; aquí se aplican una vez, de principio a fin.
+Tienes el repositorio gobernado y el agente abierto sobre él. Esta página recorre el bucle que construye una app web dentro, con las skills que hacen el trabajo. El [camino corto](../referencia/skills/camino-corto.md) explica cada skill como referencia; aquí se aplican una vez, de principio a fin.
 
-Trabaja en tu propio repositorio, en una rama de usar y tirar; si llegaste al taller sin proyecto, el de [práctica](./sesion/repo-de-practica.md) está hecho para esto.
+Trabaja en tu propio repositorio. Si llegaste al taller sin proyecto, el repositorio de [práctica](./02-gobernar-tu-repo.md) está hecho para esto.
 
-## El ensayo
+## El proyecto: "¿Qué disco pongo hoy?"
 
-El sujeto del taller es tu repositorio. La pieza que ensaya el bucle es una idea pequeña para quien llegó sin proyecto propio: un script que cuente las palabras de un archivo de texto y lo diga por pantalla. Cabe en la sesión y no necesita ninguna dependencia. El lenguaje no importa: el que ya use tu repositorio, y si ya tienes tu propia idea, usa esa.
+Una app web de una sola página que recomienda un disco. Quien la abre pulsa un botón y ve un álbum con su artista, su año y su carátula.
 
-## Paso 1: fijar la idea con `/ai-brainstorm`
+Lleva esto y nada más:
+
+- una lista corta de discos como datos: título, artista, año y un color de carátula;
+- un botón que elige uno al azar;
+- una tarjeta que lo enseña con una animación corta al aparecer;
+- un botón de favorito, y los favoritos guardados en `localStorage`, que siguen ahí al recargar.
+
+Sin backend, sin login y sin paso de compilación. Es pequeña a propósito: cabe en la sesión de 4 horas y se termina.
+
+Si ya traes una idea propia, usa la tuya. El bucle es el mismo.
+
+## Paso 1: fíjalo con `/ai-brainstorm`
 
 Escríbela en el agente tal cual:
 
 ```text
-/ai-brainstorm quiero un script que cuente las palabras de un archivo de texto y lo diga por pantalla
+/ai-brainstorm una app de una sola página que recomienda un disco: una lista de álbumes como datos, un botón que elige uno al azar, una tarjeta que lo enseña con una animación y favoritos en localStorage
 ```
 
 Responde corto, sin irte por las ramas.
 
-Resultado esperado: la entrevista queda en `.ai-engineering/brainstorm.html` y el agente espera tu sí. Responde `adelante`, porque sin ese sí el paso 2 no arranca; la definición, en el [camino corto](./skills/camino-corto.md), paso 3.
+Resultado esperado: la entrevista queda en `.ai-engineering/brainstorm.html` y el agente espera tu sí. Responde `adelante`. Qué hace el paso, en el [camino corto](../referencia/skills/camino-corto.md), paso 3.
 
-## Paso 2: partirla y construirla con `/ai-orchestrator`
+## Paso 2: pártelo y constrúyelo con `/ai-orchestrator`
 
 ```text
-/ai-orchestrator el contador de palabras
+/ai-orchestrator la app de discos
 ```
 
-Resultado esperado: el plan con tus checkpoints numerados en `.ai-engineering/workflow/checkpoints/<slug>.json`, que apruebas para que arranque; el paso, en el [camino corto](./skills/camino-corto.md), paso 4.
+Resultado esperado: el plan con los checkpoints numerados en `.ai-engineering/workflow/checkpoints/<slug>.json`, que apruebas para que arranque. Después construye checkpoint a checkpoint y no pasa al siguiente hasta que el anterior está en verde. El paso, en el [camino corto](../referencia/skills/camino-corto.md), paso 4.
 
 ## Paso 3: el veredicto con `/ai-verify`
 
 ```text
-/ai-verify el contador de palabras
+/ai-verify la app de discos
 ```
 
-Resultado esperado: un veredicto con la salida de las pruebas del contador al lado; el paso, en el [camino corto](./skills/camino-corto.md), paso 6.
+Resultado esperado: un veredicto con la salida de las pruebas de la app al lado. El paso, en el [camino corto](../referencia/skills/camino-corto.md), paso 6.
 
 ## Qué ves al final
 
-- El script y su prueba dentro del repositorio, con un commit por paso del checkpoint.
+- La app dentro de tu repositorio, con un commit por checkpoint.
+- Abres el archivo en el navegador, pulsas el botón y sale un disco; marcas uno como favorito y sigue ahí al recargar.
 - La idea aprobada, escrita en `.ai-engineering/brainstorm.html`.
 - Un veredicto con pruebas y la revisión sin hallazgos abiertos.
 
-No esperes un producto terminado: la pieza hace una cosa. Lo que queda es una puerta en verde y este resumen, no una aplicación que entregar. Ese mismo bucle vale para una funcionalidad grande, así que repítelo con la primera idea de tu repositorio cuando la tengas.
+No esperes un producto terminado: la página hace las cuatro cosas de arriba y el bucle queda probado de punta a punta. Ese mismo bucle vale para una funcionalidad grande, así que repítelo con la primera idea de tu repositorio cuando la tengas.

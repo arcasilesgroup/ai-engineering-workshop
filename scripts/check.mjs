@@ -12,13 +12,23 @@
 // check reads the raw text on purpose, fences included: that is exactly where
 // stale commands survive.
 //
-// The concept pages under guia/conceptos/ teach with runnable examples, so each
-// one must carry at least one fenced block tagged with a real shell.
+// The concept pages under referencia/conceptos/ teach with runnable examples, so
+// each one must carry at least one fenced block tagged with a real shell, and the
+// folder keeps all seven: a page deleted is a concept the reader no longer learns.
 //
-// The session pages, guia/problemas.md and sessionize/abstract.md are required
-// files, and the abstract's two labelled blocks are measured against the limits
-// the event imposes (400 and 1000 characters): the label states the count, so a
-// block that grows past its limit or a label that drifts from the text fails.
+// The skill pages under referencia/skills/ are the other reference chapter: the
+// short path and the full map, two pages that stay two.
+//
+// guia/ is the reader's single path, so it holds exactly the five numbered steps
+// and nothing else: a page left beside them, a sixth step, or a folder tucked
+// inside turns the path into a shelf the reader has to search. SESION.md is the
+// presenter's script, and README.md has to link it: an index that hides the
+// session is a promise the reader cannot cash.
+//
+// referencia/problemas.md and sessionize/abstract.md are required files, and the
+// abstract's two labelled blocks are measured against the limits the event imposes
+// (400 and 1000 characters): the label states the count, so a block that grows past
+// its limit or a label that drifts from the text fails.
 //
 // The numbered pages under guia/ are the reading path, so their numbers have to
 // run 01, 02, 03 in sequence with no gap and no repeat, and each one owes the
@@ -89,19 +99,18 @@ function scannedFiles() {
 
 const OPEN_FENCE = /^\s{0,3}(`{3,}|~{3,})/;
 
-const CONCEPT_DIRECTORY = "guia/conceptos";
+const CONCEPT_DIRECTORY = "referencia/conceptos";
+const EXPECTED_CONCEPT_PAGES = 7;
 
-// The session pages, the problems page and the Sessionize abstract are
-// deliverables in their own right: a workshop with no agenda, no diagnosis page
-// or no entry for the event is incomplete, so their absence is a failure and not
-// a 404 for a reader who trusted the index.
-const REQUIRED_PAGES = [
-  "guia/sesion/workshop-4h.md",
-  "guia/sesion/showcase-45min.md",
-  "guia/sesion/repo-de-practica.md",
-  "guia/problemas.md",
-  "sessionize/abstract.md",
-];
+const SKILLS_DIRECTORY = "referencia/skills";
+const EXPECTED_SKILL_PAGES = 2;
+
+// The presenter's script and the troubleshooting page are deliverables in their
+// own right: a workshop with no agenda or no diagnosis page is incomplete, so
+// their absence is a failure and not a 404 for a reader who trusted the index.
+const SESION_PAGE = "SESION.md";
+const README_PAGE = "README.md";
+const REQUIRED_PAGES = ["referencia/problemas.md", "sessionize/abstract.md"];
 
 // Sessionize caps its description field at 1000 characters, and the teaser has
 // to fit a 400-character box. Only the labelled block counts, not the page: the
@@ -121,8 +130,8 @@ const ABSTRACT_BLOCKS = [
 // carry a count that can drift: the short path teaches exactly these seven, and
 // the map owes the reader a table row for every skill that exists. A step added,
 // dropped or renamed, and a skill renamed upstream, are what these two lists catch.
-const SHORT_PATH_PAGE = "guia/skills/camino-corto.md";
-const SKILL_MAP_PAGE = "guia/skills/mapa.md";
+const SHORT_PATH_PAGE = "referencia/skills/camino-corto.md";
+const SKILL_MAP_PAGE = "referencia/skills/mapa.md";
 
 const SHORT_PATH_ITEMS = [
   "ai-eng init",
@@ -179,11 +188,36 @@ function conceptPages() {
 
 const GUIDE_DIRECTORY = "guia";
 const GUIDE_PAGE_NAME = /^([0-9]+)-.+\.md$/;
+const EXPECTED_GUIDE_STEPS = 5;
 const EXPECTED_RESULT_LINE = /^Resultado esperado\b/m;
 
-// Only the direct children of guia/ count: guia/skills/camino-corto.md is a
-// reference page, not a step of the path. The digits are read whatever their
-// width, so a page numbered `1-` is reported instead of escaping the rule.
+// guia/ is the reader's path and nothing else, so its direct children are read:
+// a page that is not a numbered step, or a folder holding pages, is material the
+// reader would trip over. Machine-written names are skipped for the same reason
+// the Markdown scan skips them.
+function guideStrayEntries() {
+  const absolute = join(repoRoot, GUIDE_DIRECTORY);
+  if (!existsSync(absolute) || !statSync(absolute).isDirectory()) {
+    return [];
+  }
+  return readdirSync(absolute, { withFileTypes: true })
+    .filter((entry) => !MACHINE_WRITTEN.has(entry.name))
+    .filter((entry) => {
+      if (entry.isDirectory()) {
+        return true;
+      }
+      return (
+        entry.isFile() &&
+        entry.name.toLowerCase().endsWith(".md") &&
+        !GUIDE_PAGE_NAME.test(entry.name)
+      );
+    })
+    .map((entry) => ({ name: entry.name, isDirectory: entry.isDirectory() }));
+}
+
+// Only the direct children of guia/ count: a reference page lives outside the
+// path, under referencia/. The digits are read whatever their width, so a page
+// numbered `1-` is reported instead of escaping the rule.
 function guidePages() {
   const pages = [];
   for (const relativeFile of collectMarkdownFiles(GUIDE_DIRECTORY)) {
@@ -353,6 +387,36 @@ function linkProblem(relativeFile, rawTarget) {
   return existsSync(targetPath) ? null : `${relativeFile}: broken link "${rawTarget}"`;
 }
 
+// A link promise is checked by following it: the README owes the reader a way
+// into SESION.md, and a path that exists but is never linked is a page nobody
+// finds.
+function linksToFile(relativeFile, targetRelative) {
+  const text = stripInlineCode(stripFencedBlocks(pageText(relativeFile)));
+  const targetAbsolute = join(repoRoot, targetRelative);
+  for (const rawTarget of linkTargets(text)) {
+    if (isExternalTarget(rawTarget)) {
+      continue;
+    }
+    const withoutAnchor = rawTarget.split("#")[0].split("?")[0];
+    if (withoutAnchor === "") {
+      continue;
+    }
+    let targetPath;
+    try {
+      targetPath = resolve(repoRoot, dirname(relativeFile), decodeURI(withoutAnchor));
+    } catch (error) {
+      if (!(error instanceof URIError)) {
+        throw error;
+      }
+      continue;
+    }
+    if (targetPath === targetAbsolute) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function main() {
   const files = scannedFiles();
   const problems = [];
@@ -382,11 +446,14 @@ function main() {
     }
   }
 
-  // Every concept page owes the reader one runnable example. Without the page
-  // count, a deleted directory would satisfy the rule by having nothing to check.
+  // Every concept page owes the reader one runnable example, and the chapter owes
+  // the reader all seven: without the count, a deleted page would satisfy the rule
+  // by having one less page to check.
   const concepts = conceptPages();
-  if (concepts.length === 0) {
-    problems.push(`${CONCEPT_DIRECTORY}: no concept page found`);
+  if (concepts.length !== EXPECTED_CONCEPT_PAGES) {
+    problems.push(
+      `${CONCEPT_DIRECTORY}: holds ${concepts.length} concept page(s) where ${EXPECTED_CONCEPT_PAGES} are expected`,
+    );
   }
   for (const relativeFile of concepts) {
     const text = readFileSync(join(repoRoot, relativeFile), "utf8");
@@ -395,6 +462,14 @@ function main() {
         `${relativeFile}: no code block tagged with a shell (bash, sh, shell, zsh, console, cmd or powershell)`,
       );
     }
+  }
+
+  // The reference chapter on skills keeps its two pages: the short path and the map.
+  const skillPages = collectMarkdownFiles(SKILLS_DIRECTORY);
+  if (skillPages.length !== EXPECTED_SKILL_PAGES) {
+    problems.push(
+      `${SKILLS_DIRECTORY}: holds ${skillPages.length} skill page(s) where ${EXPECTED_SKILL_PAGES} are expected`,
+    );
   }
 
   // The short path is the one thing the workshop practices: an eighth step, or
@@ -435,10 +510,21 @@ function main() {
     );
   }
 
-  // The guide's reading path: the numbers carry the order, so a gap or a repeat
-  // leaves a page the reader cannot place, and a page with no expected result
+  // The guide's reading path: guia/ holds exactly the five numbered steps and
+  // nothing else, the numbers carry the order, and a page with no expected result
   // leaves the reader without the line that says whether the step worked.
   const pages = guidePages();
+  for (const stray of guideStrayEntries()) {
+    const what = stray.isDirectory ? "a subdirectory" : "an unnumbered page";
+    problems.push(
+      `${GUIDE_DIRECTORY}/${stray.name}: guia/ holds only the five numbered steps, not ${what}`,
+    );
+  }
+  if (pages.length !== EXPECTED_GUIDE_STEPS) {
+    problems.push(
+      `${GUIDE_DIRECTORY}: holds ${pages.length} numbered step(s) where the guide has ${EXPECTED_GUIDE_STEPS}`,
+    );
+  }
   const usedNumbers = new Map();
   for (let index = 0; index < pages.length; index += 1) {
     const page = pages[index];
@@ -467,8 +553,17 @@ function main() {
     }
   }
 
-  // The deliverables of the workshop's last stage: the pages a reader follows
-  // and the entry the organizer reads. A missing one is a broken promise.
+  // The presenter's script is a deliverable too, and the README owes the reader a
+  // way to find it: a session document nobody links is a session nobody runs.
+  if (!existsSync(join(repoRoot, SESION_PAGE))) {
+    problems.push(`${SESION_PAGE}: required page is missing`);
+  }
+  if (!linksToFile(README_PAGE, SESION_PAGE)) {
+    problems.push(`${README_PAGE}: does not link to ${SESION_PAGE}`);
+  }
+
+  // The deliverables of the workshop's last stage: the problem page and the entry
+  // the organizer reads. A missing one is a broken promise.
   for (const requiredPage of REQUIRED_PAGES) {
     if (!existsSync(join(repoRoot, requiredPage))) {
       problems.push(`${requiredPage}: required page is missing`);
@@ -509,7 +604,7 @@ function main() {
 
   const guideRange = `01 to ${String(pages.length).padStart(2, "0")}`;
   console.log(
-    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. "${SHORT_PATH_PAGE}" teaches its ${SHORT_PATH_ITEMS.length} steps, "${SKILL_MAP_PAGE}" lists its ${SKILL_NAMES.length} skills as table rows, and ${concepts.length} concept page(s) carry a shell code block. The ${pages.length} numbered guide pages run ${guideRange} consecutively, each with its expected result; the ${REQUIRED_PAGES.length} required pages exist and both abstract blocks stay under 400 and 1000 characters.`,
+    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. guia/ holds its ${pages.length} numbered steps ${guideRange} and no subdirectory, each with its expected result; referencia/conceptos/ keeps its ${EXPECTED_CONCEPT_PAGES} pages and referencia/skills/ its ${EXPECTED_SKILL_PAGES}, with "${SHORT_PATH_PAGE}" teaching its ${SHORT_PATH_ITEMS.length} steps and "${SKILL_MAP_PAGE}" listing its ${SKILL_NAMES.length} skills as table rows. ${SESION_PAGE} exists and ${README_PAGE} links it, the ${REQUIRED_PAGES.length} required pages exist, ${concepts.length} concept page(s) carry a shell code block, and both abstract blocks stay under 400 and 1000 characters.`,
   );
 }
 

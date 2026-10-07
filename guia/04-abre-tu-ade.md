@@ -2,7 +2,7 @@
 
 Tu repositorio ya está gobernado y `ai-eng doctor` cierra en `0 FAIL`. Las reglas viven dentro de esa carpeta, así que el agente que las lee tiene que abrir esa misma carpeta y no otra.
 
-ADE es el sitio donde vive tu agente: el programa con el que ya programas cada día. Qué es un agente, y en qué se diferencia de un subagente, está en [agentes.md](./conceptos/agentes.md).
+ADE es el sitio donde vive tu agente: el programa con el que ya programas cada día. Qué es un agente, y en qué se diferencia de un subagente, está en [agentes.md](../referencia/conceptos/agentes.md).
 
 ## Paso 1: abrir el agente en la carpeta gobernada
 
@@ -30,7 +30,7 @@ Resultado esperado: escribe `.ai-engineering/config-proposal.html` con cada camb
 ls ~/.ai-engineering/skills
 ```
 
-Resultado esperado: 30 carpetas con nombres `ai-*`. Entre ellas están las cinco que practica el taller. En el agente se invocan con la barra delante, `/ai-brainstorm`, y los nombres, el orden y el resultado de cada una están en el [camino corto](./skills/camino-corto.md).
+Resultado esperado: 30 carpetas con nombres `ai-*`. Entre ellas están las cinco que practica el taller. En el agente se invocan con la barra delante, `/ai-brainstorm`, y los nombres, el orden y el resultado de cada una están en el [camino corto](../referencia/skills/camino-corto.md).
 
 ## Sigue por aquí
 

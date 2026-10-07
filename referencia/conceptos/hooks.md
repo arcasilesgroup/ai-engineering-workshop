@@ -10,7 +10,7 @@ Los enchufes de una casa.
 
 Tú no decides dónde hay corriente. La casa trae enchufes en sitios fijos: uno antes de cada llamada, otro al terminar la sesión. Si no hay enchufe, tu aparato no funciona por muchas ganas que tenga.
 
-El enchufe no es la electricidad. El hook es el enchufe y el harness es la corriente: por eso confiar el workspace en tu agente, el paso de [02-gobernar-tu-repo.md](../02-gobernar-tu-repo.md), es lo que enciende la casa.
+El enchufe no es la electricidad. El hook es el enchufe y el harness es la corriente: por eso confiar el workspace en tu agente, el paso de [02-gobernar-tu-repo.md](../../guia/02-gobernar-tu-repo.md), es lo que enciende la casa.
 
 ## Las tres respuestas
 
@@ -32,7 +32,7 @@ La decisión llega antes de que la llamada corra. Si es `deny`, la herramienta n
 
 ## Pruébalo
 
-Esta es la misma llamada que lanza la prueba de [03-doctor-en-verde.md](../03-doctor-en-verde.md), pero a mano. No puede hacer daño: solo pregunta.
+Esta es la misma llamada que lanza la prueba de [03-doctor-en-verde.md](../../guia/03-doctor-en-verde.md), pero a mano. No puede hacer daño: solo pregunta.
 
 ```bash
 printf '%s' '{"hook_event_name":"PreToolUse","session_id":"demo","tool_name":"Bash","tool_input":{"command":"git commit -n -m x"}}' | ai-eng chain PreToolUse; echo "exit=$?"

@@ -4,6 +4,27 @@ Aquí conviertes tu propio proyecto en un workspace gobernado: reglas escritas e
 
 Si `ai-eng` todavía no está instalado, empieza por [01-instalar-ai-eng.md](./01-instalar-ai-eng.md). Esta página no repite ese comando.
 
+## Si llegas sin repositorio
+
+Si no traes un proyecto propio, crea uno de práctica antes de seguir. Es desechable: lo creas, lo gobiernas, lo rompes y lo borras sin dejar rastro.
+
+```bash
+mkdir taller-practica
+cd taller-practica && git init
+```
+
+Resultado esperado: el segundo comando imprime `Initialized empty Git repository in .../taller-practica/.git/`.
+
+A partir de aquí sigue esta misma página, con dos cambios: usa `ai-eng init --yes` para no responder preguntas, y nombra tus superficies con `--surface claude-code,cursor`. Todo lo demás vale igual, y el paso [05](./05-crea-el-proyecto.md) construye el proyecto del taller ahí dentro.
+
+Para borrarlo cuando termines, sal de la carpeta y bórrala entera:
+
+```bash
+cd .. && rm -rf taller-practica
+```
+
+En PowerShell el equivalente es `cd ..; Remove-Item -Recurse -Force taller-practica`.
+
 ## Paso 1: entrar en tu repositorio
 
 Abre la terminal en la carpeta de tu proyecto:

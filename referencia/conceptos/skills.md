@@ -43,7 +43,7 @@ ls ~/.ai-engineering/skills/ai-orchestrator
 
 Resultado esperado: `30` y `SKILL.md`. Cada carpeta es una skill y el archivo de dentro es la receta.
 
-Si el primer número no es 30, tu canon global está a medias: repite `ai-eng init`, que es el paso 2 de [02-gobernar-tu-repo.md](../02-gobernar-tu-repo.md).
+Si el primer número no es 30, tu canon global está a medias: repite `ai-eng init`, que es el paso 2 de [02-gobernar-tu-repo.md](../../guia/02-gobernar-tu-repo.md).
 
 ## Seguir
 
