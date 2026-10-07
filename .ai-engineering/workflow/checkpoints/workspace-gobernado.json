@@ -259,7 +259,8 @@
     "La herramienta real es ai-eng 2.6.0, instalada con Bun o npm, y el gobierno se aplica con `ai-eng init` dentro del repositorio. La instalación antigua con uv/PyPI y `ai-eng install` no se enseña en ningún sitio.",
     "`pre-event/` y `workshop/` se borran de golpe, sin alias, redirecciones ni nombres antiguos que sigan importando.",
     "El repositorio se gobierna con ai-eng además de explicarlo: es su propia demostración.",
-    "El taller es autoservicio por defecto; la sesión en vivo solo acelera. Claude Code es la ruta de las capturas y cualquier superficie soportada vale."
+    "El taller es autoservicio por defecto; la sesión en vivo solo acelera. Claude Code es la ruta de las capturas y cualquier superficie soportada vale.",
+    "Corrección factual decidida durante la implementación (checkpoint 4): el camino corto no se documenta con los nombres viejos (init, doctor, brainstorm, plan, build, verify, review), porque ai-eng 2.6.0 no trae `ai-plan`, `ai-build` ni `ai-review`. El camino corto queda como `ai-eng init`, `ai-eng doctor`, `ai-brainstorm`, `ai-orchestrator`, `ai-test-planner`, `ai-verify` y `ai-adversarial-loop`; plan y build viven dentro de los checkpoints de `ai-orchestrator` y la revisión es el gate del bucle adversarial. Verificado contra la tabla de 30 skills del README y contra `skills/`."
   ],
   "new_dependencies": [
     "markdownlint-cli2 como devDependency para que `npm run check` revise el Markdown",

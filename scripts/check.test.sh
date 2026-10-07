@@ -90,6 +90,18 @@ expect_failure "concept page stripped of its shell block" "memoria.md: no code b
 rewrite_with_sed guia/conceptos/harness.md 's/^```bash$/```/'
 expect_failure "concept page whose fence loses its tag" "harness.md: no code block tagged with a shell"
 
+# The short path is a fixed list of seven. Dropping one of them, or borrowing a
+# skill from the map, changes what the workshop teaches, so both directions fail.
+rewrite_with_sed guia/skills/camino-corto.md '/ai-test-planner/d'
+expect_failure "short path missing one of the seven" 'camino-corto.md: names 6 of the 7 short-path items (missing: ai-test-planner)'
+
+append_line guia/skills/camino-corto.md 'La revisión de seguridad la hace ai-security.'
+expect_failure "short path borrowing a skill from outside it" 'camino-corto.md: names "ai-security", which is not one of the 7 short-path items'
+
+# The map owes the reader every skill that exists: one row short and it lies.
+rewrite_with_sed guia/skills/mapa.md '/ai-stress-test/d'
+expect_failure "skill map missing one of the thirty" 'mapa.md: lists 29 of the 30 skills (missing: ai-stress-test)'
+
 status_after="$(git status --porcelain)"
 if [[ "$status_after" != "$status_before" ]]; then
   echo "FAIL: the mutations were not restored"

@@ -30,6 +30,13 @@ Siete ideas que hacen posible el gobierno del repositorio, contadas en lenguaje 
 6. [Contexto](guia/conceptos/contexto.md): lo que el modelo tiene delante ahora.
 7. [Memoria](guia/conceptos/memoria.md): lo que queda cuando la sesión termina.
 
+## Skills
+
+Las 30 skills que `ai-eng` instala, en dos páginas. Qué es una skill está en [la página de conceptos](guia/conceptos/skills.md).
+
+1. [El camino corto](guia/skills/camino-corto.md): los siete pasos que se practican, en orden, con el comando y el resultado esperado de cada uno.
+2. [Mapa de las 30 skills](guia/skills/mapa.md): la tabla completa, con las cinco skills del camino corto marcadas.
+
 ## Requisitos
 
 - Git.

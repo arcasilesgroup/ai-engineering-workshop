@@ -65,6 +65,56 @@ const OPEN_FENCE = /^\s{0,3}(`{3,}|~{3,})/;
 
 const CONCEPT_DIRECTORY = "guia/conceptos";
 
+// The workshop practices seven steps and shows the rest as a map, so both pages
+// carry a count that can drift: the short path teaches exactly these seven, and
+// the map owes the reader every skill that exists. A skill renamed upstream has
+// to be renamed here too, which is what the map count catches.
+const SHORT_PATH_PAGE = "guia/skills/camino-corto.md";
+const SKILL_MAP_PAGE = "guia/skills/mapa.md";
+
+const SHORT_PATH_ITEMS = [
+  "ai-eng init",
+  "ai-eng doctor",
+  "ai-brainstorm",
+  "ai-orchestrator",
+  "ai-test-planner",
+  "ai-verify",
+  "ai-adversarial-loop",
+];
+
+const SKILL_NAMES = [
+  "ai-adversarial-loop",
+  "ai-agents-md",
+  "ai-architect",
+  "ai-audit-code",
+  "ai-audit-design",
+  "ai-audit-docs",
+  "ai-brainstorm",
+  "ai-code-review",
+  "ai-codegraph",
+  "ai-config-to-project",
+  "ai-debug",
+  "ai-design-md-planner",
+  "ai-explore",
+  "ai-git-cleanup",
+  "ai-github-triage",
+  "ai-issue-report",
+  "ai-note",
+  "ai-orchestrator",
+  "ai-pr",
+  "ai-prototype",
+  "ai-read-docs",
+  "ai-research",
+  "ai-review-ui",
+  "ai-security",
+  "ai-stress-test",
+  "ai-test-planner",
+  "ai-verify",
+  "ai-visual-recap",
+  "ai-write",
+  "ai-writing-behavior",
+];
+
 // Every concept page owes the reader one runnable example, so the block has to
 // name a shell: a plain excerpt proves nothing even when it wears a tag, and
 // the tag is the only promise the reader can trust.
@@ -73,6 +123,20 @@ const SHELL_FENCE =
 
 function conceptPages() {
   return collectMarkdownFiles(CONCEPT_DIRECTORY);
+}
+
+function pageText(relativeFile) {
+  const absolute = join(repoRoot, relativeFile);
+  return existsSync(absolute) ? readFileSync(absolute, "utf8") : "";
+}
+
+// A name counts only when it stands alone: `ai-write` is a prefix of
+// `ai-writing-behavior`, so a plain search would read one as the other.
+function namesPresentIn(text, names) {
+  return names.filter((name) => {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    return new RegExp(`(?:^|[^\\w-])${escaped}(?![\\w-])`).test(text);
+  });
 }
 
 function hasShellBlock(text) {
@@ -195,6 +259,34 @@ function main() {
     }
   }
 
+  // The short path is the one thing the workshop practices: naming an eighth
+  // skill, or dropping one of the seven, is a silent scope change.
+  const shortPathText = pageText(SHORT_PATH_PAGE);
+  const namedShortPath = namesPresentIn(shortPathText, SHORT_PATH_ITEMS);
+  if (namedShortPath.length !== SHORT_PATH_ITEMS.length) {
+    const missing = SHORT_PATH_ITEMS.filter((name) => !namedShortPath.includes(name));
+    problems.push(
+      `${SHORT_PATH_PAGE}: names ${namedShortPath.length} of the ${SHORT_PATH_ITEMS.length} short-path items (missing: ${missing.join(", ")})`,
+    );
+  }
+  const extraSkills = namesPresentIn(shortPathText, SKILL_NAMES).filter(
+    (name) => !SHORT_PATH_ITEMS.includes(name),
+  );
+  if (extraSkills.length > 0) {
+    problems.push(
+      `${SHORT_PATH_PAGE}: names ${extraSkills.map((name) => `"${name}"`).join(", ")}, which is not one of the ${SHORT_PATH_ITEMS.length} short-path items`,
+    );
+  }
+
+  const mapText = pageText(SKILL_MAP_PAGE);
+  const listedSkills = namesPresentIn(mapText, SKILL_NAMES);
+  if (listedSkills.length !== SKILL_NAMES.length) {
+    const missing = SKILL_NAMES.filter((name) => !listedSkills.includes(name));
+    problems.push(
+      `${SKILL_MAP_PAGE}: lists ${listedSkills.length} of the ${SKILL_NAMES.length} skills (missing: ${missing.join(", ")})`,
+    );
+  }
+
   if (problems.length > 0) {
     for (const problem of problems) {
       console.error(`check: ${problem}`);
@@ -204,7 +296,7 @@ function main() {
   }
 
   console.log(
-    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. ${concepts.length} concept page(s), each with a shell code block.`,
+    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. "${SHORT_PATH_PAGE}" names its ${SHORT_PATH_ITEMS.length} steps, "${SKILL_MAP_PAGE}" lists ${SKILL_NAMES.length} skills, and ${concepts.length} concept page(s) carry a shell code block.`,
   );
 }
 
