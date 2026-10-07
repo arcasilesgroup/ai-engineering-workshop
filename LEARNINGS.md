@@ -7,7 +7,10 @@ Accumulated failures and lessons from building features, mostly written by `/ai-
 
 ## Rules
 
-<!-- - R1: <imperative rule>. (from L3, L7) -->
+- R1: Run the mechanism before promising it: execute the flag, read the lock's asset list, reproduce a cause before naming it, and claim a CI step only when a workflow runs that exact command. (from L2, L5)
+- R2: Write from what you verified, and say each fact once: cut a sentence that survives deletion with nothing lost, and delete a definition or a promise another page already carries. (from L3, L4)
+- R3: Drive a check from the full Markdown universe and the page's own structure, never from a narrow allowlist or a name search anywhere on the page. (from L1, L4)
+- R4: A check's message is a claim: never announce a rule wider than the code enforces, and assert the property instead of a hand-counted number. (from L3, L5)
 
 ## Log
 

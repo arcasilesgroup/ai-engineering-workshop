@@ -15,9 +15,13 @@ All notable changes to this workshop are documented here.
 - `scripts/check.mjs` and `npm run check`: the floor fails on a broken internal link, an em dash or a forbidden string.
 - `scripts/e2e.sh`: governs a throwaway repository with `ai-eng init` and fails when `ai-eng doctor` reports a FAIL.
 - markdownlint-cli2 as the Markdown linter behind `npm run check`.
+- `guia/01-instalar-ai-eng.md`, `guia/02-gobernar-tu-repo.md` and `guia/03-doctor-en-verde.md`: the copy-paste path from Bun to `ai-eng doctor` in green, on macOS, Linux and Windows.
+- `guia/conceptos/`: harness, hooks, skills, agents, subagents, context and memory, each explained in plain language with an example you can run.
+- `guia/skills/camino-corto.md` and `guia/skills/mapa.md`: the seven steps the workshop practises and the 30 skills as a map, never as an exercise.
 - `guia/sesion/workshop-4h.md`, `guia/sesion/showcase-45min.md` and `guia/sesion/repo-de-practica.md`: the 4-hour agenda, the 45-minute showcase script and the throwaway practice repository.
 - `guia/problemas.md`: frequent problems by platform, each with symptom, cause and fix.
 - `sessionize/abstract.md`: the Sessionize entry that replaces the previous proposal, with the teaser and the full description inside their character limits.
+- `scripts/check.test.sh`: the mutations that prove the floor fails on a broken link, an em dash, a forbidden string, a concept page without an executable block, a missing skill and an abstract over its limit.
 - `scripts/check.mjs` now proves that the session pages and the abstract exist and that the abstract's two labelled blocks stay under 400 and 1000 characters, with the matching mutations in `scripts/check.test.sh`.
 
 ## [1.0.0] - 2026-05-15

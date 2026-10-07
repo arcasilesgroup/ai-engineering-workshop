@@ -92,7 +92,7 @@ a{color:var(--accent)}
 <h3>Camino corto de skills</h3>
 <ul>
   <li>El taller recorre <code>init</code>, <code>doctor</code>, <code>brainstorm</code>, <code>plan</code>, <code>build</code>, <code>verify</code> y <code>review</code>.</li>
-  <li><strong>Rules:</strong> las otras skills del mapa se muestran como mapa, nunca como ejercicio. Nadie sale del taller habiendo hecho las 30.</li>
+  <li><strong>Rules:</strong> las otras skills del mapa se muestran como mapa, nunca como ejercicio. Nadie sale del taller habiendo hecho las 30. Los nombres de arriba quedan corregidos durante el build: ai-eng 2.6.0 no trae <code>ai-plan</code>, <code>ai-build</code> ni <code>ai-review</code>, así que el camino corto real es <code>ai-eng init</code>, <code>ai-eng doctor</code>, <code>ai-brainstorm</code>, <code>ai-orchestrator</code>, <code>ai-test-planner</code>, <code>ai-verify</code> y <code>ai-adversarial-loop</code>; plan y build viven dentro de los checkpoints de <code>ai-orchestrator</code> y la revisión es el gate del bucle adversarial.</li>
 </ul>
 
 <h3>Formato de sesión</h3>
@@ -104,7 +104,7 @@ a{color:var(--accent)}
 <h3>Entrada de Sessionize</h3>
 <ul>
   <li>Título fijo: “Convierte cualquier repo en un workspace gobernado”.</li>
-  <li><strong>Rules:</strong> sustituye a “No te fíes de tu agente. Fíate de tus gates”. El abstract sale de las conclusiones de este PRD y no puede ser relleno de escaparate.</li>
+  <li><strong>Rules:</strong> sustituye a “No te fíes de tu agente. Fíate de tus gates”. El abstract sale de las conclusiones de este PRD y no puede ser relleno de escaparate. El abstract se escribe dentro de este repositorio, en <code>sessionize/abstract.md</code>; publicarlo en la plataforma y enlazarlo desde soydachi.com queda fuera de este repositorio.</li>
 </ul>
 
 <h3>Superficies en soydachi.com</h3>
