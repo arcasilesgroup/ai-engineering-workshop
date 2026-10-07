@@ -10,7 +10,7 @@ All notable changes to this workshop are documented here.
 - Rewrote `README.md` as the repository's front door, with the commands that work today.
 - Governed the repository with ai-eng 2.6.0 and recorded in `AGENTS.md` that it holds documentation only.
 - The guide runs past `ai-eng doctor` in green into opening the agent on the governed repository and building the project with the skills, so the numbered path reaches 05.
-- `guia/` is now the five numbered steps and nothing else: the concepts and the skill pages moved to `referencia/`, the practice repository is a section of `guia/02-gobernar-tu-repo.md`, and the 4 h agenda and the 45 min showcase live in `SESION.md` for whoever teaches.
+- `guia/` is now the five numbered steps and nothing else: the concepts and the skill pages moved to `referencia/`, the problems page moved to `referencia/problemas.md`, the practice repository is a section of `guia/02-gobernar-tu-repo.md`, and the 4 h agenda and the 45 min showcase live in `SESION.md` for whoever teaches.
 - Step 05 builds a real project with the skills: “¿Qué disco pongo hoy?”, a single-page album recommender with favourites in `localStorage`.
 - `npm run check` now flags any stray child of `guia/`: a folder, a symlink or a file that is not one of the five numbered steps.
 
