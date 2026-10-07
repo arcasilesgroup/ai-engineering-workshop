@@ -14,11 +14,11 @@ Cada bloque enlaza a la página que lo explica, salvo la pausa. Aquí solo van e
 | Instalar ai-eng | 20 | Se sigue [01-instalar-ai-eng.md](guia/01-instalar-ai-eng.md), primero Bun y después ai-eng 2.6.0 | `ai-eng --version` responde `ai-eng 2.6.0` en cada máquina |
 | Gobernar el repositorio | 30 | Se sigue [02-gobernar-tu-repo.md](guia/02-gobernar-tu-repo.md), incluido confiar el workspace en el agente | El commit de instalación existe y el agente ya no pregunta por esa carpeta |
 | Doctor en verde | 20 | Se ejecuta [ai-eng doctor](guia/03-doctor-en-verde.md) y se lee el informe en voz alta | El informe cierra en `0 FAIL` |
-| Conceptos en lenguaje llano | 30 | Cada participante explica un concepto de la [guía de conceptos](referencia/conceptos/harness.md) con sus palabras | Alguien que no estaba explica qué decide un hook sin repetir la definición |
+| Conceptos en lenguaje llano | 30 | Cada participante explica uno de los [conceptos](referencia/conceptos/harness.md) con sus palabras | Alguien que no estaba explica qué decide un hook sin repetir la definición |
 | Hooks en vivo | 20 | Se sigue [hooks.md](referencia/conceptos/hooks.md) y se lanza una llamada real que la cadena deniega, con la salida a la vista | La sala ve el `DENY` de `git commit -n` tal cual sale |
 | Pausa | 15 | Café | |
 | Camino corto, parte 1 | 35 | Se abre el agente con [04-abre-tu-ade.md](guia/04-abre-tu-ade.md) y se recorren los pasos 3 y 4 del [camino corto](referencia/skills/camino-corto.md) con [05-crea-el-proyecto.md](guia/05-crea-el-proyecto.md): brainstorm y plan | La idea está aprobada por su dueño y el plan de checkpoints está a la vista |
-| Camino corto, parte 2 | 45 | Se recorren los pasos 5, 6 y 7 del [camino corto](referencia/skills/camino-corto.md) sobre lo que dejó [05-crea-el-proyecto.md](guia/05-crea-el-proyecto.md): pruebas, verificación y revisión | Un veredicto con la prueba al lado y la revisión sin hallazgos abiertos |
+| Camino corto, parte 2 | 45 | Se cierra lo que dejó [05-crea-el-proyecto.md](guia/05-crea-el-proyecto.md) con la verificación del paso 6 del [camino corto](referencia/skills/camino-corto.md), `/ai-verify`, y se lee el veredicto. El plan de pruebas (paso 5) y la revisión (paso 7) los conduce el orquestador | Un veredicto con la prueba al lado y la revisión sin hallazgos abiertos |
 | Cierre | 10 | Repaso de las páginas y por dónde seguir cada uno, con el índice de [README.md](README.md) | Cada persona sabe qué página abrir al día siguiente |
 
 Los 240 minutos son el techo, no el requisito: en solitario los bloques se estiran y se encogen sin que el orden cambie.
@@ -49,7 +49,7 @@ La única idea que la sala se lleva: **tu agente puede trabajar bajo reglas que 
 
 Se demuestra una cosa: que la cadena dice `DENY` antes de que la llamada corra. La salida se enseña tal cual, sin editarla, porque la prueba es la salida y no la promesa.
 
-Se cuenta el resto: los siete pasos del [camino corto](referencia/skills/camino-corto.md) que se practican en el taller largo, y los conceptos que hay detrás, explicados en la [guía de conceptos](referencia/conceptos/harness.md). En 45 minutos no se practican; se ven en pantalla y se repiten después.
+Se cuenta el resto: los siete pasos del [camino corto](referencia/skills/camino-corto.md) que se practican en el taller largo, y los [conceptos](referencia/conceptos/harness.md) que hay detrás. En 45 minutos no se practican; se ven en pantalla y se repiten después.
 
 ### Antes de empezar
 

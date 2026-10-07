@@ -81,3 +81,10 @@ Accumulated failures and lessons from building features, mostly written by `/ai-
 - **Fix:** checkpoint 7 leaves `guia/` with the five numbered steps and nothing else, moves the concepts and the skill pages to `referencia/`, folds the practice repository into step 02, moves how the session is run to a single root `SESION.md` for the presenter, and rewrites step 05 to build a small, fun single-page web app with the skills.
 - **Lesson:** organise a hands-on guide by the reader's one path, keep reference and presenter material outside it, and give the last step a project worth finishing rather than a safe rehearsal.
 - **Tags:** docs, structure, workshop, human-review
+
+### L9 · 2026-10-07 · workspace-gobernado #7 · review
+- **Failure:** the adversarial review ruled FAIL with 1 MAJOR and 9 MINOR: step 05 re-inserted a definition `camino-corto.md` owns; the move to `referencia/` left stale wording in `SESION.md`, `CHANGELOG.md`, `mapa.md` and `02`; the check's own comment named a moved path; the `guia/` "no subdirectory" rule was blind to symlinks and non-Markdown children; and step 05 promised `localStorage` favourites while telling the reader to open the file directly, which has no storage origin in Safari.
+- **Root cause:** the checkpoint-7 rewrite re-derived a definition another page owns, and the move was done without re-reading every page it touched, so the check and the copy kept pointing at the old tree.
+- **Fix:** step 05 links instead of restating; `SESION.md`, `README.md`, `CHANGELOG.md`, `mapa.md` and `02` realign with the moved tree; `guideStrayEntries()` flags every stray child with two matching mutations; and the serve command for the page is written down.
+- **Lesson:** a page that moves must pass the "one fact, one page" check on every page it touches, and a page that needs a browser origin must say how to serve it.
+- **Tags:** docs, structure, check, browser

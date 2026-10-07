@@ -40,6 +40,14 @@ Estos son los fallos que aparecen de verdad al seguir la guía: lo que se ve en 
 
 **Arreglo.** Ejecuta `ai-eng init` otra vez dentro del repositorio: es idempotente sobre un repositorio ya gobernado y vuelve a escribir el suelo. Si tienes `core.hooksPath` apuntando a otra carpeta (husky, pre-commit), git ignora `.git/hooks`: recupera ese ajuste o llama a `ai-eng git pre-commit` desde tu propio hook, como avisa `init`.
 
+### La app pierde los favoritos al recargar
+
+**Síntoma.** Abres la página con doble clic, marcas un disco como favorito y al recargar ya no está. En Safari la consola corta la primera escritura con un `SecurityError`.
+
+**Causa.** Con `file://` la página no tiene origen HTTP: Safari no deja escribir en `localStorage` y los demás navegadores guardan por archivo, así que el favorito no sobrevive a la recarga.
+
+**Arreglo.** Sirve la carpeta y abre la dirección que responde: desde la carpeta de la app, `python3 -m http.server 8765`, y después `http://localhost:8765`. Si tu máquina no tiene Python, `npx -y serve .` sirve la misma carpeta. El paso está en [05-crea-el-proyecto.md](../guia/05-crea-el-proyecto.md).
+
 ### Doctor enseña `arch · bootstrap mode`
 
 **Síntoma.** Bajo `Attention` aparece `▲ arch · bootstrap mode` con el detalle `src/ empty`, aunque el resto esté en verde.

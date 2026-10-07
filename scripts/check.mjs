@@ -20,10 +20,10 @@
 // short path and the full map, two pages that stay two.
 //
 // guia/ is the reader's single path, so it holds exactly the five numbered steps
-// and nothing else: a page left beside them, a sixth step, or a folder tucked
-// inside turns the path into a shelf the reader has to search. SESION.md is the
-// presenter's script, and README.md has to link it: an index that hides the
-// session is a promise the reader cannot cash.
+// and nothing else: a page left beside them, a sixth step, a folder, a symlink or
+// a file that is not a step turns the path into a shelf the reader has to search.
+// SESION.md is the presenter's script, and README.md has to link it: an index that
+// hides the session is a promise the reader cannot cash.
 //
 // referencia/problemas.md and sessionize/abstract.md are required files, and the
 // abstract's two labelled blocks are measured against the limits the event imposes
@@ -31,9 +31,9 @@
 // its limit or a label that drifts from the text fails.
 //
 // The numbered pages under guia/ are the reading path, so their numbers have to
-// run 01, 02, 03 in sequence with no gap and no repeat, and each one owes the
+// run 01 to 05 in sequence with no gap and no repeat, and each one owes the
 // reader the line that says what success looks like. An unnumbered page such as
-// guia/problemas.md is not part of the path and stays out of the rule.
+// referencia/problemas.md is not part of the path and stays out of the rule.
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
@@ -72,6 +72,11 @@ const MACHINE_WRITTEN = new Set([
   ".git",
   "node_modules",
 ]);
+
+// The operating system drops these names on its own and .gitignore already keeps
+// them out of the repository: they are noise nobody authored, not material the
+// reader has to trip over.
+const OPERATING_SYSTEM_WRITTEN = new Set([".DS_Store", "Thumbs.db"]);
 
 function collectMarkdownFiles(relativeDir) {
   const absolute = join(repoRoot, relativeDir);
@@ -192,27 +197,38 @@ const EXPECTED_GUIDE_STEPS = 5;
 const EXPECTED_RESULT_LINE = /^Resultado esperado\b/m;
 
 // guia/ is the reader's path and nothing else, so its direct children are read:
-// a page that is not a numbered step, or a folder holding pages, is material the
-// reader would trip over. Machine-written names are skipped for the same reason
-// the Markdown scan skips them.
+// a page that is not a numbered step, a folder, a link or any other file is
+// material the reader would trip over. Machine-written names are skipped for the
+// same reason the Markdown scan skips them, and a symlink is a stray whatever its
+// name says: `readdirSync` reports it as neither the file nor the folder it points
+// at, so a rule that trusted `isDirectory()` alone would walk past it.
 function guideStrayEntries() {
   const absolute = join(repoRoot, GUIDE_DIRECTORY);
   if (!existsSync(absolute) || !statSync(absolute).isDirectory()) {
     return [];
   }
   return readdirSync(absolute, { withFileTypes: true })
-    .filter((entry) => !MACHINE_WRITTEN.has(entry.name))
-    .filter((entry) => {
-      if (entry.isDirectory()) {
-        return true;
-      }
-      return (
-        entry.isFile() &&
-        entry.name.toLowerCase().endsWith(".md") &&
-        !GUIDE_PAGE_NAME.test(entry.name)
-      );
-    })
-    .map((entry) => ({ name: entry.name, isDirectory: entry.isDirectory() }));
+    .filter(
+      (entry) =>
+        !MACHINE_WRITTEN.has(entry.name) && !OPERATING_SYSTEM_WRITTEN.has(entry.name),
+    )
+    .filter((entry) => !entry.isFile() || !GUIDE_PAGE_NAME.test(entry.name))
+    .map((entry) => ({ name: entry.name, kind: strayKind(entry) }));
+}
+
+// The message names what the stray is, because "not a step" alone leaves the
+// reader hunting for which child of guia/ the check means.
+function strayKind(entry) {
+  if (entry.isSymbolicLink()) {
+    return "a link to another file";
+  }
+  if (entry.isDirectory()) {
+    return "a subdirectory";
+  }
+  if (entry.name.toLowerCase().endsWith(".md")) {
+    return "an unnumbered page";
+  }
+  return "a file that is not a step";
 }
 
 // Only the direct children of guia/ count: a reference page lives outside the
@@ -515,9 +531,8 @@ function main() {
   // leaves the reader without the line that says whether the step worked.
   const pages = guidePages();
   for (const stray of guideStrayEntries()) {
-    const what = stray.isDirectory ? "a subdirectory" : "an unnumbered page";
     problems.push(
-      `${GUIDE_DIRECTORY}/${stray.name}: guia/ holds only the five numbered steps, not ${what}`,
+      `${GUIDE_DIRECTORY}/${stray.name}: guia/ holds only the five numbered steps, not ${stray.kind}`,
     );
   }
   if (pages.length !== EXPECTED_GUIDE_STEPS) {
@@ -604,7 +619,7 @@ function main() {
 
   const guideRange = `01 to ${String(pages.length).padStart(2, "0")}`;
   console.log(
-    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. guia/ holds its ${pages.length} numbered steps ${guideRange} and no subdirectory, each with its expected result; referencia/conceptos/ keeps its ${EXPECTED_CONCEPT_PAGES} pages and referencia/skills/ its ${EXPECTED_SKILL_PAGES}, with "${SHORT_PATH_PAGE}" teaching its ${SHORT_PATH_ITEMS.length} steps and "${SKILL_MAP_PAGE}" listing its ${SKILL_NAMES.length} skills as table rows. ${SESION_PAGE} exists and ${README_PAGE} links it, the ${REQUIRED_PAGES.length} required pages exist, ${concepts.length} concept page(s) carry a shell code block, and both abstract blocks stay under 400 and 1000 characters.`,
+    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. guia/ holds its ${pages.length} numbered steps ${guideRange} and no stray entry beside them, each with its expected result; referencia/conceptos/ keeps its ${EXPECTED_CONCEPT_PAGES} pages and referencia/skills/ its ${EXPECTED_SKILL_PAGES}, with "${SHORT_PATH_PAGE}" teaching its ${SHORT_PATH_ITEMS.length} steps and "${SKILL_MAP_PAGE}" listing its ${SKILL_NAMES.length} skills as table rows. ${SESION_PAGE} exists and ${README_PAGE} links it, the ${REQUIRED_PAGES.length} required pages exist, ${concepts.length} concept page(s) carry a shell code block, and both abstract blocks stay under 400 and 1000 characters.`,
   );
 }
 

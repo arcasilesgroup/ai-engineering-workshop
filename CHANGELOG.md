@@ -12,6 +12,7 @@ All notable changes to this workshop are documented here.
 - The guide runs past `ai-eng doctor` in green into opening the agent on the governed repository and building the project with the skills, so the numbered path reaches 05.
 - `guia/` is now the five numbered steps and nothing else: the concepts and the skill pages moved to `referencia/`, the practice repository is a section of `guia/02-gobernar-tu-repo.md`, and the 4 h agenda and the 45 min showcase live in `SESION.md` for whoever teaches.
 - Step 05 builds a real project with the skills: “¿Qué disco pongo hoy?”, a single-page album recommender with favourites in `localStorage`.
+- `npm run check` now flags any stray child of `guia/`: a folder, a symlink or a file that is not one of the five numbered steps.
 
 ### Added
 

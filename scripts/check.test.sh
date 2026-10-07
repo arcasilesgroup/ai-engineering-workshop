@@ -194,7 +194,10 @@ rewrite_with_sed guia/03-doctor-en-verde.md 's/^Resultado esperado:.*$//'
 expect_failure "guide page stripped of its expected result" 'guia/03-doctor-en-verde.md: no "Resultado esperado" line saying what success looks like'
 
 # guia/ is the reader's single path, so a sixth numbered step, a subdirectory
-# beside the five and an unnumbered page all mean the path became a shelf.
+# beside the five and an unnumbered page all mean the path became a shelf. The
+# last two cases close the doors a directory-only rule leaves open: a symlink
+# reports as neither the folder nor the file it points at, and a file that is not
+# Markdown is material the reader still has to walk past.
 cp "$fixture_root/guia/01-instalar-ai-eng.md" "$fixture_root/guia/06-algo-mas.md"
 expect_failure_named "guide grown to a sixth numbered step" 'guia: holds 6 numbered step(s) where the guide has 5'
 rm -f "$fixture_root/guia/06-algo-mas.md"
@@ -203,6 +206,14 @@ mkdir -p "$fixture_root/guia/notas"
 cp "$fixture_root/guia/01-instalar-ai-eng.md" "$fixture_root/guia/notas/01-instalar-ai-eng.md"
 expect_failure_named "subdirectory inside guia" 'guia/notas: guia/ holds only the five numbered steps, not a subdirectory'
 rm -rf "$fixture_root/guia/notas"
+
+ln -s ../referencia/conceptos "$fixture_root/guia/notas"
+expect_failure_named "symlink inside guia" 'guia/notas: guia/ holds only the five numbered steps, not a link to another file'
+rm -f "$fixture_root/guia/notas"
+
+printf 'notas sueltas\n' > "$fixture_root/guia/notas.txt"
+expect_failure_named "file that is not a step inside guia" 'guia/notas.txt: guia/ holds only the five numbered steps, not a file that is not a step'
+rm -f "$fixture_root/guia/notas.txt"
 
 cp "$fixture_root/guia/01-instalar-ai-eng.md" "$fixture_root/guia/apuntes.md"
 expect_failure_named "unnumbered page beside the five steps" 'guia/apuntes.md: guia/ holds only the five numbered steps, not an unnumbered page'

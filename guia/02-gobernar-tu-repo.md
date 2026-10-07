@@ -4,27 +4,6 @@ Aquí conviertes tu propio proyecto en un workspace gobernado: reglas escritas e
 
 Si `ai-eng` todavía no está instalado, empieza por [01-instalar-ai-eng.md](./01-instalar-ai-eng.md). Esta página no repite ese comando.
 
-## Si llegas sin repositorio
-
-Si no traes un proyecto propio, crea uno de práctica antes de seguir. Es desechable: lo creas, lo gobiernas, lo rompes y lo borras sin dejar rastro.
-
-```bash
-mkdir taller-practica
-cd taller-practica && git init
-```
-
-Resultado esperado: el segundo comando imprime `Initialized empty Git repository in .../taller-practica/.git/`.
-
-A partir de aquí sigue esta misma página, con dos cambios: usa `ai-eng init --yes` para no responder preguntas, y nombra tus superficies con `--surface claude-code,cursor`. Todo lo demás vale igual, y el paso [05](./05-crea-el-proyecto.md) construye el proyecto del taller ahí dentro.
-
-Para borrarlo cuando termines, sal de la carpeta y bórrala entera:
-
-```bash
-cd .. && rm -rf taller-practica
-```
-
-En PowerShell el equivalente es `cd ..; Remove-Item -Recurse -Force taller-practica`.
-
 ## Paso 1: entrar en tu repositorio
 
 Abre la terminal en la carpeta de tu proyecto:
@@ -36,6 +15,29 @@ cd ruta/a/tu-proyecto
 Resultado esperado: `pwd` imprime la carpeta donde está tu código y `git status` responde sin error.
 
 Si esa carpeta todavía no es un repositorio de git, `ai-eng init` te ofrece crearlo con `git init` en el paso siguiente. Acepta, porque sin repositorio no hay hooks y sin hooks no hay gobierno.
+
+Si llegaste sin proyecto propio, la sección siguiente lo crea en dos comandos y sigues desde dentro.
+
+## Si llegas sin repositorio
+
+Crea el repositorio de práctica antes del paso 2, en lugar del `cd` del paso 1. Es desechable: lo creas, lo gobiernas, lo rompes y lo borras sin dejar rastro.
+
+```bash
+mkdir taller-practica
+cd taller-practica && git init
+```
+
+Resultado esperado: el segundo comando imprime `Initialized empty Git repository in .../taller-practica/.git/`.
+
+Desde ahí esta misma página vale igual: en el paso 2 usa su ruta sin preguntas, la que nombra las superficies en vez de detectarlas. El paso [05](./05-crea-el-proyecto.md) construye el proyecto del taller dentro de `taller-practica`.
+
+Para borrarlo cuando termines, sal de la carpeta y bórrala entera:
+
+```bash
+cd .. && rm -rf taller-practica
+```
+
+En PowerShell el equivalente es `cd ..; Remove-Item -Recurse -Force taller-practica`.
 
 ## Paso 2: ejecutar ai-eng init
 
@@ -59,7 +61,7 @@ ai-eng init --yes
 ai-eng init --yes --surface claude-code,cursor
 ```
 
-Resultado esperado: verás la sección `Governance installed` con la línea `commit: chore(ai-eng): install governance 2.6.0 · git revert is the rollback`, y el comando cierra con `Three steps I can't do for you: …`. Ese commit es tu botón de deshacer: `git revert` lo revierte entero.
+Resultado esperado: verás la sección `Governance installed` con la línea `commit: chore(ai-eng): install governance 2.6.0 · git revert is the rollback`, y el comando cierra con `Three steps I can't do for you: …`.
 
 Ese commit necesita una identidad de git configurada (`user.name` y `user.email`). Si no la tienes, la misma línea dice `commit: contract commit pending (do it yourself with git)` y tu repositorio se queda sin commit. Configura la identidad y crea ese commit a mano; repetir `ai-eng init` no lo escribe, porque un repositorio ya gobernado solo te ofrece reescribir sus archivos o cambiar las superficies (lo que explica el párrafo siguiente).
 

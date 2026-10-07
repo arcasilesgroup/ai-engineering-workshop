@@ -37,7 +37,7 @@ Resultado esperado: la entrevista queda en `.ai-engineering/brainstorm.html` y e
 /ai-orchestrator la app de discos
 ```
 
-Resultado esperado: el plan con los checkpoints numerados en `.ai-engineering/workflow/checkpoints/<slug>.json`, que apruebas para que arranque. Después construye checkpoint a checkpoint y no pasa al siguiente hasta que el anterior está en verde. El paso, en el [camino corto](../referencia/skills/camino-corto.md), paso 4.
+Resultado esperado: el plan con los checkpoints numerados en `.ai-engineering/workflow/checkpoints/<slug>.json`, que apruebas para que arranque. El paso, en el [camino corto](../referencia/skills/camino-corto.md), paso 4.
 
 ## Paso 3: el veredicto con `/ai-verify`
 
@@ -50,7 +50,8 @@ Resultado esperado: un veredicto con la salida de las pruebas de la app al lado.
 ## Qué ves al final
 
 - La app dentro de tu repositorio, con un commit por checkpoint.
-- Abres el archivo en el navegador, pulsas el botón y sale un disco; marcas uno como favorito y sigue ahí al recargar.
+- La sirves y la abres: desde la carpeta de la app, `python3 -m http.server 8765`, y después `http://localhost:8765`. Con `file://` no hay origen donde guardar los favoritos.
+- Pulsas el botón y sale un disco; marcas uno como favorito y sigue ahí al recargar.
 - La idea aprobada, escrita en `.ai-engineering/brainstorm.html`.
 - Un veredicto con pruebas y la revisión sin hallazgos abiertos.
 

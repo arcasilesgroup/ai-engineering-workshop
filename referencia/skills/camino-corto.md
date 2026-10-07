@@ -1,10 +1,10 @@
 # El camino corto
 
-Siete pasos que se practican de principio a fin. Las demás skills no se aprenden aquí: se miran en el [mapa](./mapa.md), que las lista todas, y ninguna se convierte en ejercicio. Nadie aprende treinta cosas en una tarde.
+Siete pasos que se practican de principio a fin. Las demás skills no se aprenden aquí: se miran en el [mapa](./mapa.md), que las lista todas. Nadie aprende treinta cosas en una tarde.
 
 Si todavía no sabes qué es una skill, la explicación está en [skills.md](../conceptos/skills.md). Aquí no se repite: aquí se usa.
 
-Las capturas de esta guía están hechas en Claude Code, que es la ruta que usamos en el taller. Cualquier superficie que `ai-eng` soporte sirve igual: el mismo canon y las mismas reglas juzgan la misma llamada, venga del cliente que venga. Las superficies se eligen al instalar, en [02-gobernar-tu-repo.md](../../guia/02-gobernar-tu-repo.md).
+Las capturas de esta guía están hechas en Claude Code, que es la ruta que usamos en el taller. Las superficies no guardan igual; el detalle está en [04-abre-tu-ade.md](../../guia/04-abre-tu-ade.md), y cuáles gobiernas se eligen al instalar, en [02-gobernar-tu-repo.md](../../guia/02-gobernar-tu-repo.md).
 
 ## Los nombres viejos ya no existen
 
@@ -57,7 +57,7 @@ ai-eng doctor
 /ai-brainstorm quiero que el taller avise cuando un enlace muere
 ```
 
-**Resultado esperado.** Te pregunta de una en una hasta que la idea se puede contar en lenguaje llano, escribe la entrevista en `.ai-engineering/brainstorm.html` y se detiene ahí. Su última línea te dice que digas aprobar o qué cambiar. Esa parada es la puerta del brainstorm: el bucle no arranca sin ella.
+**Resultado esperado.** Te pregunta de una en una hasta que la idea se puede contar en lenguaje llano, escribe la entrevista en `.ai-engineering/brainstorm.html` y se detiene ahí. Su última línea te dice que digas adelante o qué cambiar. Esa parada es la puerta del brainstorm: el bucle no arranca sin ella.
 
 ## Paso 4: `ai-orchestrator`, partir y construir por checkpoints
 
