@@ -128,6 +128,26 @@ expect_failure "skill map missing one of the thirty" 'mapa.md: lists 29 of the 3
 rewrite_with_sed guia/skills/mapa.md '/^| `ai-orchestrator` |/d'
 expect_failure "skill map missing a row its prose still names" 'mapa.md: lists 29 of the 30 skills as table rows (missing: ai-orchestrator)'
 
+# The session pages, the problems page and the abstract are deliverables, not
+# optional reading: an index that links to a page nobody wrote is a broken promise.
+start_mutation sessionize/abstract.md
+rm "$mutated_file"
+expect_failure "abstract page deleted" 'sessionize/abstract.md: required page is missing'
+
+start_mutation guia/sesion/showcase-45min.md
+rm "$mutated_file"
+expect_failure "session page deleted" 'guia/sesion/showcase-45min.md: required page is missing'
+
+# Sessionize caps the teaser at 400 characters and the description at 1000. The
+# padding is prepended to the labelled block, so the check fails on the block and
+# not on some other page length: the label alone does not enforce anything.
+abstract_padding="$(printf 'x%.0s' {1..450})"
+rewrite_with_sed sessionize/abstract.md "/^## Teaser /,/^## /s/^\([^#]\)/\1${abstract_padding}/"
+expect_failure "abstract teaser over 400 characters" 'teaser is 844 characters, over the 400 limit'
+
+rewrite_with_sed sessionize/abstract.md "/^## Descripción completa /,/^## /s/^\([^#]\)/\1${abstract_padding}/"
+expect_failure "abstract description over 1000 characters" 'descripción completa is 1293 characters, over the 1000 limit'
+
 status_after="$(git status --porcelain)"
 if [[ "$status_after" != "$status_before" ]]; then
   echo "FAIL: the mutations reached the working tree"

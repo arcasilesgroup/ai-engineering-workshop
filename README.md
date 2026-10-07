@@ -12,6 +12,15 @@ Material público para aprender, paso a paso, a poner tu repositorio bajo reglas
 
 Siguiendo la guía llegas a `ai-eng doctor` en verde sobre tu propio repositorio: 0 FAIL en tu máquina, que es la prueba de que la cadena responde.
 
+## Cómo se sigue
+
+El repositorio es autoservicio por defecto: la guía entera funciona sin nadie delante, y la sesión en vivo solo acelera lo que ya está escrito. El recorrido es el mismo en los dos casos.
+
+1. [Taller de 4 horas](guia/sesion/workshop-4h.md): la agenda completa, bloque a bloque, con lo que hace la sala y el resultado esperado de cada uno.
+2. [Escaparate de 45 minutos](guia/sesion/showcase-45min.md): la versión corta y la única idea que la sala se lleva.
+3. [Repositorio de práctica](guia/sesion/repo-de-practica.md): si llegas sin proyecto propio, uno desechable en dos comandos.
+4. [Problemas frecuentes](guia/problemas.md): el síntoma, la causa y el arreglo, por plataforma.
+
 ## Guía
 
 1. [Instalar ai-eng](guia/01-instalar-ai-eng.md): Bun, ai-eng 2.6.0 y la comprobación de la versión.
@@ -51,9 +60,9 @@ npm run e2e
 bash scripts/check.test.sh
 ```
 
-`npm run check` revisa enlaces, rayas y cadenas prohibidas en el Markdown de autor, y que cada página de conceptos lleve un ejemplo ejecutable: un bloque etiquetado con un shell de verdad. No usa la red.
+`npm run check` revisa enlaces, rayas y cadenas prohibidas en el Markdown de autor, que cada página de conceptos lleve un ejemplo ejecutable (un bloque etiquetado con un shell de verdad), que existan las páginas de sesión, la de problemas y el abstract, y que los dos bloques del abstract respeten sus límites de 400 y 1000 caracteres. No usa la red.
 `npm run e2e` gobierna un repositorio temporal con ai-eng y comprueba que el doctor queda en verde. Necesita ai-eng y Bun globales.
-`bash scripts/check.test.sh` prueba la comprobación contra sí misma sobre una copia temporal del árbol, sin escribir en la de trabajo: rompe a propósito un enlace, una raya, una cadena prohibida, un bloque de una página de conceptos, el camino corto (un elemento menos y un octavo paso de la CLI) y el mapa (una fila menos), exige que la comprobación falle cada vez y deja el árbol de git como estaba.
+`bash scripts/check.test.sh` prueba la comprobación contra sí misma sobre una copia temporal del árbol, sin escribir en la de trabajo: rompe a propósito un enlace, una raya, una cadena prohibida, un bloque de una página de conceptos, el camino corto (un elemento menos y un octavo paso de la CLI), el mapa (una fila menos), una página de sesión y el abstract (un bloque pasado de largo), exige que la comprobación falle cada vez y deja el árbol de git como estaba.
 
 ## Licencia
 
