@@ -19,9 +19,14 @@
 // files, and the abstract's two labelled blocks are measured against the limits
 // the event imposes (400 and 1000 characters): the label states the count, so a
 // block that grows past its limit or a label that drifts from the text fails.
+//
+// The numbered pages under guia/ are the reading path, so their numbers have to
+// run 01, 02, 03 in sequence with no gap and no repeat, and each one owes the
+// reader the line that says what success looks like. An unnumbered page such as
+// guia/problemas.md is not part of the path and stays out of the rule.
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // The regression script mutates a throwaway copy of the tree and points the scan
@@ -170,6 +175,31 @@ const SHELL_FENCE =
 
 function conceptPages() {
   return collectMarkdownFiles(CONCEPT_DIRECTORY);
+}
+
+const GUIDE_DIRECTORY = "guia";
+const GUIDE_PAGE_NAME = /^([0-9]+)-.+\.md$/;
+const EXPECTED_RESULT_LINE = /^Resultado esperado\b/m;
+
+// Only the direct children of guia/ count: guia/skills/camino-corto.md is a
+// reference page, not a step of the path. The digits are read whatever their
+// width, so a page numbered `1-` is reported instead of escaping the rule.
+function guidePages() {
+  const pages = [];
+  for (const relativeFile of collectMarkdownFiles(GUIDE_DIRECTORY)) {
+    if (dirname(relativeFile) !== GUIDE_DIRECTORY) {
+      continue;
+    }
+    const name = basename(relativeFile);
+    const match = name.match(GUIDE_PAGE_NAME);
+    if (!match) {
+      continue;
+    }
+    pages.push({ name, relative: relativeFile, digits: match[1], number: Number(match[1]) });
+  }
+  return pages.sort(
+    (left, right) => left.number - right.number || left.name.localeCompare(right.name),
+  );
 }
 
 function pageText(relativeFile) {
@@ -405,6 +435,38 @@ function main() {
     );
   }
 
+  // The guide's reading path: the numbers carry the order, so a gap or a repeat
+  // leaves a page the reader cannot place, and a page with no expected result
+  // leaves the reader without the line that says whether the step worked.
+  const pages = guidePages();
+  const usedNumbers = new Map();
+  for (let index = 0; index < pages.length; index += 1) {
+    const page = pages[index];
+    const found = String(page.number).padStart(2, "0");
+    const expected = String(index + 1).padStart(2, "0");
+    if (page.digits.length !== 2) {
+      problems.push(
+        `${page.relative}: guide pages number with two digits; this one uses "${page.digits}"`,
+      );
+    }
+    const alreadyUsedBy = usedNumbers.get(page.number);
+    if (alreadyUsedBy) {
+      problems.push(`${page.relative}: numbered ${found}, already used by ${alreadyUsedBy}`);
+    } else {
+      usedNumbers.set(page.number, page.relative);
+    }
+    if (page.number !== index + 1) {
+      problems.push(
+        `${page.relative}: numbered ${found} where the sequence expects ${expected}`,
+      );
+    }
+    if (!EXPECTED_RESULT_LINE.test(readFileSync(join(repoRoot, page.relative), "utf8"))) {
+      problems.push(
+        `${page.relative}: no "Resultado esperado" line saying what success looks like`,
+      );
+    }
+  }
+
   // The deliverables of the workshop's last stage: the pages a reader follows
   // and the entry the organizer reads. A missing one is a broken promise.
   for (const requiredPage of REQUIRED_PAGES) {
@@ -445,8 +507,9 @@ function main() {
     process.exit(1);
   }
 
+  const guideRange = `01 to ${String(pages.length).padStart(2, "0")}`;
   console.log(
-    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. "${SHORT_PATH_PAGE}" teaches its ${SHORT_PATH_ITEMS.length} steps, "${SKILL_MAP_PAGE}" lists its ${SKILL_NAMES.length} skills as table rows, and ${concepts.length} concept page(s) carry a shell code block. The ${REQUIRED_PAGES.length} required pages exist and both abstract blocks stay under 400 and 1000 characters.`,
+    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. "${SHORT_PATH_PAGE}" teaches its ${SHORT_PATH_ITEMS.length} steps, "${SKILL_MAP_PAGE}" lists its ${SKILL_NAMES.length} skills as table rows, and ${concepts.length} concept page(s) carry a shell code block. The ${pages.length} numbered guide pages run ${guideRange} consecutively, each with its expected result; the ${REQUIRED_PAGES.length} required pages exist and both abstract blocks stay under 400 and 1000 characters.`,
   );
 }
 

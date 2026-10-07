@@ -15,8 +15,8 @@ Cada bloque enlaza a la página que lo explica, salvo la pausa. Aquí solo van e
 | Conceptos en lenguaje llano | 30 | Cada participante explica un concepto de [guía de conceptos](../conceptos/harness.md) con sus palabras | Alguien que no estaba explica qué decide un hook sin repetir la definición |
 | Hooks en vivo | 20 | Se sigue [hooks.md](../conceptos/hooks.md) y se lanza una llamada real que la cadena deniega, con la salida a la vista | La sala ve el `DENY` de `git commit -n` tal cual sale |
 | Pausa | 15 | Café | |
-| Camino corto, parte 1 | 35 | Se recorren los pasos 3 y 4 del [camino corto](../skills/camino-corto.md): brainstorm y plan | La idea está aprobada por su dueño y el plan de checkpoints está a la vista |
-| Camino corto, parte 2 | 45 | Se recorren los pasos 5, 6 y 7 del [camino corto](../skills/camino-corto.md): pruebas, verificación y revisión | Un veredicto con la prueba al lado y la revisión sin hallazgos abiertos |
+| Camino corto, parte 1 | 35 | Se abre el agente con [04-abre-tu-ade.md](../04-abre-tu-ade.md) y se recorren los pasos 3 y 4 del [camino corto](../skills/camino-corto.md) con [05-crea-el-proyecto.md](../05-crea-el-proyecto.md): brainstorm y plan | La idea está aprobada por su dueño y el plan de checkpoints está a la vista |
+| Camino corto, parte 2 | 45 | Se recorren los pasos 5, 6 y 7 del [camino corto](../skills/camino-corto.md) sobre lo que dejó [05-crea-el-proyecto.md](../05-crea-el-proyecto.md): pruebas, verificación y revisión | Un veredicto con la prueba al lado y la revisión sin hallazgos abiertos |
 | Cierre | 10 | Repaso de las páginas y por dónde seguir cada uno, con el índice de [README.md](../../README.md) | Cada persona sabe qué página abrir al día siguiente |
 
 Los 240 minutos son el techo, no el requisito: en solitario los bloques se estiran y se encogen sin que el orden cambie.

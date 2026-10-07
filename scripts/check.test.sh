@@ -19,6 +19,7 @@ status_before="$(git status --porcelain)"
 fixture_root="$(mktemp -d)"
 backup_directory="$(mktemp -d)"
 mutated_file=""
+renamed_back_to=""
 failures=0
 
 # The check resolves links against its scan root, so the copy has to be the whole
@@ -33,10 +34,16 @@ run_check() {
 
 restore_mutated_file() {
   if [[ -n "$mutated_file" ]]; then
+    local restore_path="$mutated_file"
+    if [[ -n "$renamed_back_to" ]]; then
+      restore_path="$renamed_back_to"
+      mv -f "$mutated_file" "$restore_path"
+      renamed_back_to=""
+    fi
     # Removing first keeps the write from following a symlink out of the copy:
-    # `> "$mutated_file"` alone would write the real file the link points at.
-    rm -f "$mutated_file"
-    cat "$backup_directory/saved" > "$mutated_file"
+    # `> "$restore_path"` alone would write the real file the link points at.
+    rm -f "$restore_path"
+    cat "$backup_directory/saved" > "$restore_path"
     mutated_file=""
   fi
 }
@@ -70,6 +77,21 @@ rewrite_with_sed() {
   start_mutation "$1"
   sed "$2" "$mutated_file" > "$backup_directory/rewritten"
   cat "$backup_directory/rewritten" > "$mutated_file"
+}
+
+# A rename covers the guide's numbering: the pages are the sequence 01..N, so a page
+# that loses its number or steals another's changes the reading order.
+rename_in_fixture() {
+  local from="$fixture_root/$1" to="$fixture_root/$2"
+  # Same reason as start_mutation: the copy keeps tracked symlinks as symlinks.
+  if [[ -L "$from" ]]; then
+    echo "FAIL: $1 is a symlink: renaming it would write outside the copy" >&2
+    exit 1
+  fi
+  mutated_file="$to"
+  renamed_back_to="$from"
+  cp "$from" "$backup_directory/saved"
+  mv "$from" "$to"
 }
 
 expect_failure() {
@@ -141,6 +163,20 @@ expect_failure "skill map missing one of the thirty" 'mapa.md: lists 29 of the 3
 # only be missed by counting table rows: a search anywhere on the page forgives it.
 rewrite_with_sed guia/skills/mapa.md '/^| `ai-orchestrator` |/d'
 expect_failure "skill map missing a row its prose still names" 'mapa.md: lists 29 of the 30 skills as table rows (missing: ai-orchestrator)'
+
+# The numbered pages under guia/ are the reading path. A number that disappears
+# opens a gap and a number used twice leaves two candidates for one step, so both
+# fail and name the page found where another was expected.
+rename_in_fixture guia/03-doctor-en-verde.md guia/doctor-en-verde.md
+expect_failure "guide number removed" 'guia/04-abre-tu-ade.md: numbered 04 where the sequence expects 03'
+
+rename_in_fixture guia/05-crea-el-proyecto.md guia/04-crea-el-proyecto.md
+expect_failure "guide number duplicated" 'guia/04-crea-el-proyecto.md: numbered 04, already used by guia/04-abre-tu-ade.md'
+
+# The same rule's other half: a numbered page owes the reader the line that says
+# whether the step worked.
+rewrite_with_sed guia/03-doctor-en-verde.md 's/^Resultado esperado:.*$//'
+expect_failure "guide page stripped of its expected result" 'guia/03-doctor-en-verde.md: no "Resultado esperado" line saying what success looks like'
 
 # The session pages, the problems page and the abstract are deliverables, not
 # optional reading: an index that links to a page nobody wrote is a broken promise.

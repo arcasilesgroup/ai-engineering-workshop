@@ -10,7 +10,7 @@ Material público para aprender, paso a paso, a poner tu repositorio bajo reglas
 
 ## La meta
 
-Siguiendo la guía llegas a `ai-eng doctor` en verde sobre tu propio repositorio: 0 FAIL en tu máquina, que es la prueba de que la cadena responde.
+Siguiendo la guía llegas a `ai-eng doctor` en verde sobre tu propio repositorio, con 0 FAIL en tu máquina, y creas en él una primera funcionalidad con las skills del bucle.
 
 ## Cómo se sigue
 
@@ -26,6 +26,8 @@ El repositorio es autoservicio por defecto: la guía entera funciona sin nadie d
 1. [Instalar ai-eng](guia/01-instalar-ai-eng.md): Bun, ai-eng 2.6.0 y la comprobación de la versión.
 2. [Gobernar tu repositorio](guia/02-gobernar-tu-repo.md): `ai-eng init`, lo que escribe y el paso que no puede dar por ti.
 3. [Doctor en verde](guia/03-doctor-en-verde.md): leer el informe y llegar a 0 FAIL.
+4. [Abrir tu ADE](guia/04-abre-tu-ade.md): el agente sobre la carpeta gobernada, `/ai-config-to-project` y las skills disponibles.
+5. [Crear tu proyecto](guia/05-crea-el-proyecto.md): el bucle con `/ai-brainstorm`, `/ai-orchestrator` y `/ai-verify` sobre un ejemplo pequeño.
 
 ## Conceptos
 
@@ -60,9 +62,9 @@ npm run e2e
 bash scripts/check.test.sh
 ```
 
-`npm run check` revisa enlaces, rayas y cadenas prohibidas en el Markdown de autor, que cada página de conceptos lleve un ejemplo ejecutable (un bloque etiquetado con un shell de verdad), que existan las páginas de sesión, la de problemas y el abstract, y que los dos bloques del abstract respeten sus límites de 400 y 1000 caracteres. No usa la red.
+`npm run check` revisa enlaces, rayas y cadenas prohibidas en el Markdown de autor, que cada página de conceptos lleve un ejemplo ejecutable (un bloque etiquetado con un shell de verdad), que las páginas numeradas de la guía vayan en orden consecutivo desde el 01, sin huecos ni repeticiones, y cada una lleve su resultado esperado, que existan las páginas de sesión, la de problemas y el abstract, y que los dos bloques del abstract respeten sus límites de 400 y 1000 caracteres. No usa la red.
 `npm run e2e` gobierna un repositorio temporal con ai-eng y comprueba que el doctor queda en verde. Necesita ai-eng y Bun globales.
-`bash scripts/check.test.sh` prueba la comprobación contra sí misma sobre una copia temporal del árbol, sin escribir en la de trabajo: rompe a propósito un enlace, una raya, una cadena prohibida, un bloque de una página de conceptos, el camino corto (un elemento menos y un octavo paso de la CLI), el mapa (una fila menos), una página de sesión y el abstract (un bloque pasado de largo y una etiqueta que no cuadra con su texto), exige que la comprobación falle cada vez y deja el árbol de git como estaba.
+`bash scripts/check.test.sh` prueba la comprobación contra sí misma sobre una copia temporal del árbol, sin escribir en la de trabajo: rompe a propósito un enlace, una raya, una cadena prohibida, un bloque de una página de conceptos, el camino corto (un elemento menos y un octavo paso de la CLI), el mapa (una fila menos), el orden de la guía (un número que desaparece y otro que se repite), una página de sesión y el abstract (un bloque pasado de largo y una etiqueta que no cuadra con su texto), exige que la comprobación falle cada vez y deja el árbol de git como estaba.
 
 ## Licencia
 
