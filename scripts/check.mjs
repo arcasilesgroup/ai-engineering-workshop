@@ -303,12 +303,24 @@ function isExternalTarget(target) {
   );
 }
 
-function resolveLink(relativeFile, rawTarget) {
+// A target is either fine or carries the problem to report. A destination with
+// a bare `%` (`100%-coverage.md`) cannot be decoded into a path: reporting it
+// keeps the scan going instead of aborting the whole run on a stack trace.
+function linkProblem(relativeFile, rawTarget) {
   const withoutAnchor = rawTarget.split("#")[0].split("?")[0];
   if (withoutAnchor === "") {
     return null;
   }
-  return resolve(repoRoot, dirname(relativeFile), decodeURI(withoutAnchor));
+  let targetPath;
+  try {
+    targetPath = resolve(repoRoot, dirname(relativeFile), decodeURI(withoutAnchor));
+  } catch (error) {
+    if (!(error instanceof URIError)) {
+      throw error;
+    }
+    return `${relativeFile}: link target "${rawTarget}" is not a parseable path`;
+  }
+  return existsSync(targetPath) ? null : `${relativeFile}: broken link "${rawTarget}"`;
 }
 
 function main() {
@@ -333,9 +345,9 @@ function main() {
       if (isExternalTarget(rawTarget)) {
         continue;
       }
-      const resolved = resolveLink(relativeFile, rawTarget);
-      if (resolved && !existsSync(resolved)) {
-        problems.push(`${relativeFile}: broken link "${rawTarget}"`);
+      const problem = linkProblem(relativeFile, rawTarget);
+      if (problem) {
+        problems.push(problem);
       }
     }
   }

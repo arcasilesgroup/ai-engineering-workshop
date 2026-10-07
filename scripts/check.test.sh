@@ -33,6 +33,9 @@ run_check() {
 
 restore_mutated_file() {
   if [[ -n "$mutated_file" ]]; then
+    # Removing first keeps the write from following a symlink out of the copy:
+    # `> "$mutated_file"` alone would write the real file the link points at.
+    rm -f "$mutated_file"
     cat "$backup_directory/saved" > "$mutated_file"
     mutated_file=""
   fi
@@ -46,6 +49,12 @@ trap cleanup EXIT
 
 start_mutation() {
   mutated_file="$fixture_root/$1"
+  # The copy keeps a tracked symlink as a symlink, so mutating this path would
+  # follow it to the real file it points at, outside the fixture: refuse it.
+  if [[ -L "$mutated_file" ]]; then
+    echo "FAIL: $1 is a symlink: mutating it would write outside the copy" >&2
+    exit 1
+  fi
   cp "$mutated_file" "$backup_directory/saved"
 }
 
@@ -90,6 +99,11 @@ fi
 
 append_lines README.md '[enlace roto](./no-existe-en-esta-prueba.md)'
 expect_failure "broken internal link" 'broken link "./no-existe-en-esta-prueba.md"'
+
+# A bare `%` in a destination is not percent-encoding, so the target has no
+# path: the check names it and keeps scanning instead of dying on a stack trace.
+append_lines README.md '[enlace con porcentaje](./100%-coverage.md)'
+expect_failure "link destination that does not decode" 'link target "./100%-coverage.md" is not a parseable path'
 
 append_lines README.md 'Una raya suelta — aquí.'
 expect_failure "inserted em dash" "contains an em dash or en dash"

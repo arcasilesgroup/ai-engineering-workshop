@@ -146,7 +146,7 @@ All seven round-1 findings are **resolved**: each `fixed` claim was re-checked a
 
 ## Ruling (r3)
 
-N8, N9, N10 and N11 are **resolved**: each `fixed` claim was re-run against ai-eng 2.6.0 and against `/Users/soydachi/repos/ai-engineering/README.md`, and all four hold. No round-2 finding is upheld or withdrawn.
+N8, N9, N10 and N11 are **resolved**: each `fixed` claim was re-run against ai-eng 2.6.0 and against the upstream `ai-engineering/README.md`, and all four hold. No round-2 finding is upheld or withdrawn.
 
 - N8: the manual `git add -A && git commit -m "chore(ai-eng): install governance 2.6.0"` is the remedy, it commits, `git revert` undoes it, and `ai-eng doctor` stays green afterwards; repeating `ai-eng init --yes` on the governed repo writes nothing.
 - N9: the seven base assets, the two repo-scope carriers and the keep-yours default are all as written; the new question clause is imprecise for the carriers only (N12, MINOR).

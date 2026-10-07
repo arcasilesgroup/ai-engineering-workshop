@@ -25,7 +25,9 @@ if ! doctor_output="$(ai-eng doctor 2>&1)"; then
 fi
 echo "$doctor_output"
 
-if ! echo "$doctor_output" | grep -q "0 FAIL"; then
+# The count has to be a standalone zero: a plain search for "0 FAIL" also
+# matches "10 FAIL".
+if ! echo "$doctor_output" | grep -qE '(^|[^0-9])0 FAIL'; then
   echo "e2e: ai-eng doctor reported a FAIL" >&2
   exit 1
 fi
