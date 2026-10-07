@@ -19,7 +19,7 @@
 // The skill pages under referencia/skills/ are the other reference chapter: the
 // short path and the full map, two pages that stay two.
 //
-// guia/ is the reader's single path, so it holds exactly the five numbered steps
+// workshop/ is the reader's single path, so it holds exactly the five numbered steps
 // and nothing else: a page left beside them, a sixth step, a folder, a symlink or
 // a file that is not a step turns the path into a shelf the reader has to search.
 // SESION.md is the presenter's script, and README.md has to link it: an index that
@@ -30,7 +30,7 @@
 // (400 and 1000 characters): the label states the count, so a block that grows past
 // its limit or a label that drifts from the text fails.
 //
-// The numbered pages under guia/ are the reading path, so their numbers have to
+// The numbered pages under workshop/ are the reading path, so their numbers have to
 // run 01 to 05 in sequence with no gap and no repeat, and each one owes the
 // reader the line that says what success looks like. An unnumbered page such as
 // referencia/problemas.md is not part of the path and stays out of the rule.
@@ -191,12 +191,12 @@ function conceptPages() {
   return collectMarkdownFiles(CONCEPT_DIRECTORY);
 }
 
-const GUIDE_DIRECTORY = "guia";
+const GUIDE_DIRECTORY = "workshop";
 const GUIDE_PAGE_NAME = /^([0-9]+)-.+\.md$/;
 const EXPECTED_GUIDE_STEPS = 5;
 const EXPECTED_RESULT_LINE = /^Resultado esperado\b/m;
 
-// guia/ is the reader's path and nothing else, so its direct children are read:
+// workshop/ is the reader's path and nothing else, so its direct children are read:
 // a page that is not a numbered step, a folder, a link or any other file is
 // material the reader would trip over. Machine-written names are skipped for the
 // same reason the Markdown scan skips them, and a symlink is a stray whatever its
@@ -217,7 +217,7 @@ function guideStrayEntries() {
 }
 
 // The message names what the stray is, because "not a step" alone leaves the
-// reader hunting for which child of guia/ the check means.
+// reader hunting for which child of workshop/ the check means.
 function strayKind(entry) {
   if (entry.isSymbolicLink()) {
     return "a link to another file";
@@ -231,7 +231,7 @@ function strayKind(entry) {
   return "a file that is not a step";
 }
 
-// Only the direct children of guia/ count: a reference page lives outside the
+// Only the direct children of workshop/ count: a reference page lives outside the
 // path, under referencia/. The digits are read whatever their width, so a page
 // numbered `1-` is reported instead of escaping the rule.
 function guidePages() {
@@ -526,13 +526,13 @@ function main() {
     );
   }
 
-  // The guide's reading path: guia/ holds exactly the five numbered steps and
+  // The guide's reading path: workshop/ holds exactly the five numbered steps and
   // nothing else, the numbers carry the order, and a page with no expected result
   // leaves the reader without the line that says whether the step worked.
   const pages = guidePages();
   for (const stray of guideStrayEntries()) {
     problems.push(
-      `${GUIDE_DIRECTORY}/${stray.name}: guia/ holds only the five numbered steps, not ${stray.kind}`,
+      `${GUIDE_DIRECTORY}/${stray.name}: workshop/ holds only the five numbered steps, not ${stray.kind}`,
     );
   }
   if (pages.length !== EXPECTED_GUIDE_STEPS) {
@@ -619,7 +619,7 @@ function main() {
 
   const guideRange = `01 to ${String(pages.length).padStart(2, "0")}`;
   console.log(
-    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. guia/ holds its ${pages.length} numbered steps ${guideRange} and no stray entry beside them, each with its expected result; referencia/conceptos/ keeps its ${EXPECTED_CONCEPT_PAGES} pages and referencia/skills/ its ${EXPECTED_SKILL_PAGES}, with "${SHORT_PATH_PAGE}" teaching its ${SHORT_PATH_ITEMS.length} steps and "${SKILL_MAP_PAGE}" listing its ${SKILL_NAMES.length} skills as table rows. ${SESION_PAGE} exists and ${README_PAGE} links it, the ${REQUIRED_PAGES.length} required pages exist, ${concepts.length} concept page(s) carry a shell code block, and both abstract blocks stay under 400 and 1000 characters.`,
+    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. workshop/ holds its ${pages.length} numbered steps ${guideRange} and no stray entry beside them, each with its expected result; referencia/conceptos/ keeps its ${EXPECTED_CONCEPT_PAGES} pages and referencia/skills/ its ${EXPECTED_SKILL_PAGES}, with "${SHORT_PATH_PAGE}" teaching its ${SHORT_PATH_ITEMS.length} steps and "${SKILL_MAP_PAGE}" listing its ${SKILL_NAMES.length} skills as table rows. ${SESION_PAGE} exists and ${README_PAGE} links it, the ${REQUIRED_PAGES.length} required pages exist, ${concepts.length} concept page(s) carry a shell code block, and both abstract blocks stay under 400 and 1000 characters.`,
   );
 }
 

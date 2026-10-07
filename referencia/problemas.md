@@ -22,7 +22,7 @@ Estos son los fallos que aparecen de verdad al seguir la guía: lo que se ve en 
 
 **Causa.** El paquete instala el lanzador, pero el programa corre sobre Bun. Un `npm install -g` de ai-eng no trae Bun consigo.
 
-**Arreglo.** Instala Bun 1.4 o superior con el paso 1 de [01-instalar-ai-eng.md](../guia/01-instalar-ai-eng.md) y abre una terminal nueva.
+**Arreglo.** Instala Bun 1.4 o superior con el paso 1 de [01-instalar-ai-eng.md](../workshop/01-instalar-ai-eng.md) y abre una terminal nueva.
 
 ### Los hooks no se ejecutan en tu agente
 
@@ -30,7 +30,7 @@ Estos son los fallos que aparecen de verdad al seguir la guía: lo que se ve en 
 
 **Causa.** La carpeta no está confiada en tu agente. Los hooks no corren en una carpeta que el cliente no tiene confiada, así que las reglas están escritas pero apagadas.
 
-**Arreglo.** Confía el workspace, que es el paso 4 de [02-gobernar-tu-repo.md](../guia/02-gobernar-tu-repo.md). En Codex hay que abrir `/hooks` y confiar cada hook. Después repite `ai-eng doctor` y busca la línea `chain test`.
+**Arreglo.** Confía el workspace, que es el paso 4 de [02-gobernar-tu-repo.md](../workshop/02-gobernar-tu-repo.md). En Codex hay que abrir `/hooks` y confiar cada hook. Después repite `ai-eng doctor` y busca la línea `chain test`.
 
 ### `doctor` falla en el suelo de git
 
@@ -46,7 +46,7 @@ Estos son los fallos que aparecen de verdad al seguir la guía: lo que se ve en 
 
 **Causa.** Con `file://` la página no tiene origen HTTP: Safari no deja escribir en `localStorage` y los demás navegadores guardan por archivo, así que el favorito no sobrevive a la recarga.
 
-**Arreglo.** Sirve la carpeta y abre la dirección que responde: desde la carpeta de la app, `python3 -m http.server 8765`, y después `http://localhost:8765`. Si tu máquina no tiene Python, `npx -y serve .` sirve la misma carpeta. El paso está en [05-crea-el-proyecto.md](../guia/05-crea-el-proyecto.md).
+**Arreglo.** Sirve la carpeta y abre la dirección que responde: desde la carpeta de la app, `python3 -m http.server 8765`, y después `http://localhost:8765`. Si tu máquina no tiene Python, `npx -y serve .` sirve la misma carpeta. El paso está en [05-crea-el-proyecto.md](../workshop/05-crea-el-proyecto.md).
 
 ### Doctor enseña `arch · bootstrap mode`
 
@@ -54,7 +54,7 @@ Estos son los fallos que aparecen de verdad al seguir la guía: lo que se ve en 
 
 **Causa.** El repositorio todavía no tiene código en `src/`, así que las reglas de arquitectura esperan en vez de juzgar un árbol vacío.
 
-**Arreglo.** Ninguno: es un `WARN` esperado y se va solo cuando aparece `src/`. La explicación completa está en [03-doctor-en-verde.md](../guia/03-doctor-en-verde.md).
+**Arreglo.** Ninguno: es un `WARN` esperado y se va solo cuando aparece `src/`. La explicación completa está en [03-doctor-en-verde.md](../workshop/03-doctor-en-verde.md).
 
 ## Windows y PowerShell
 
@@ -64,7 +64,7 @@ Estos son los fallos que aparecen de verdad al seguir la guía: lo que se ve en 
 
 **Causa.** En PowerShell, `curl` es un alias de `Invoke-WebRequest`, no la herramienta de macOS, y la versión 5.1 no entiende `&&`.
 
-**Arreglo.** Usa el bloque de Windows de [01-instalar-ai-eng.md](../guia/01-instalar-ai-eng.md), que arranca con `powershell -c "irm bun.sh/install.ps1|iex"`. Donde el bloque de macOS usa `&&`, escribe `;`, o sube a PowerShell 7.
+**Arreglo.** Usa el bloque de Windows de [01-instalar-ai-eng.md](../workshop/01-instalar-ai-eng.md), que arranca con `powershell -c "irm bun.sh/install.ps1|iex"`. Donde el bloque de macOS usa `&&`, escribe `;`, o sube a PowerShell 7.
 
 ### Las comillas de `powershell -c` se comen el comando
 

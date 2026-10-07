@@ -179,45 +179,45 @@ expect_failure "skill map missing one of the thirty" 'mapa.md: lists 29 of the 3
 rewrite_with_sed referencia/skills/mapa.md '/^| `ai-orchestrator` |/d'
 expect_failure "skill map missing a row its prose still names" 'mapa.md: lists 29 of the 30 skills as table rows (missing: ai-orchestrator)'
 
-# The numbered pages under guia/ are the reading path. A number that disappears
+# The numbered pages under workshop/ are the reading path. A number that disappears
 # opens a gap and a number used twice leaves two candidates for one step, so both
 # fail and name the page found where another was expected.
-rename_in_fixture guia/03-doctor-en-verde.md guia/doctor-en-verde.md
-expect_failure "guide number removed" 'guia/04-abre-tu-ade.md: numbered 04 where the sequence expects 03'
+rename_in_fixture workshop/03-doctor-en-verde.md workshop/doctor-en-verde.md
+expect_failure "guide number removed" 'workshop/04-abre-tu-ade.md: numbered 04 where the sequence expects 03'
 
-rename_in_fixture guia/05-crea-el-proyecto.md guia/04-crea-el-proyecto.md
-expect_failure "guide number duplicated" 'guia/04-crea-el-proyecto.md: numbered 04, already used by guia/04-abre-tu-ade.md'
+rename_in_fixture workshop/05-crea-el-proyecto.md workshop/04-crea-el-proyecto.md
+expect_failure "guide number duplicated" 'workshop/04-crea-el-proyecto.md: numbered 04, already used by workshop/04-abre-tu-ade.md'
 
 # The same rule's other half: a numbered page owes the reader the line that says
 # whether the step worked.
-rewrite_with_sed guia/03-doctor-en-verde.md 's/^Resultado esperado:.*$//'
-expect_failure "guide page stripped of its expected result" 'guia/03-doctor-en-verde.md: no "Resultado esperado" line saying what success looks like'
+rewrite_with_sed workshop/03-doctor-en-verde.md 's/^Resultado esperado:.*$//'
+expect_failure "guide page stripped of its expected result" 'workshop/03-doctor-en-verde.md: no "Resultado esperado" line saying what success looks like'
 
-# guia/ is the reader's single path, so a sixth numbered step, a subdirectory
+# workshop/ is the reader's single path, so a sixth numbered step, a subdirectory
 # beside the five and an unnumbered page all mean the path became a shelf. The
 # last two cases close the doors a directory-only rule leaves open: a symlink
 # reports as neither the folder nor the file it points at, and a file that is not
 # Markdown is material the reader still has to walk past.
-cp "$fixture_root/guia/01-instalar-ai-eng.md" "$fixture_root/guia/06-algo-mas.md"
-expect_failure_named "guide grown to a sixth numbered step" 'guia: holds 6 numbered step(s) where the guide has 5'
-rm -f "$fixture_root/guia/06-algo-mas.md"
+cp "$fixture_root/workshop/01-instalar-ai-eng.md" "$fixture_root/workshop/06-algo-mas.md"
+expect_failure_named "guide grown to a sixth numbered step" 'workshop: holds 6 numbered step(s) where the guide has 5'
+rm -f "$fixture_root/workshop/06-algo-mas.md"
 
-mkdir -p "$fixture_root/guia/notas"
-cp "$fixture_root/guia/01-instalar-ai-eng.md" "$fixture_root/guia/notas/01-instalar-ai-eng.md"
-expect_failure_named "subdirectory inside guia" 'guia/notas: guia/ holds only the five numbered steps, not a subdirectory'
-rm -rf "$fixture_root/guia/notas"
+mkdir -p "$fixture_root/workshop/notas"
+cp "$fixture_root/workshop/01-instalar-ai-eng.md" "$fixture_root/workshop/notas/01-instalar-ai-eng.md"
+expect_failure_named "subdirectory inside workshop" 'workshop/notas: workshop/ holds only the five numbered steps, not a subdirectory'
+rm -rf "$fixture_root/workshop/notas"
 
-ln -s ../referencia/conceptos "$fixture_root/guia/notas"
-expect_failure_named "symlink inside guia" 'guia/notas: guia/ holds only the five numbered steps, not a link to another file'
-rm -f "$fixture_root/guia/notas"
+ln -s ../referencia/conceptos "$fixture_root/workshop/notas"
+expect_failure_named "symlink inside workshop" 'workshop/notas: workshop/ holds only the five numbered steps, not a link to another file'
+rm -f "$fixture_root/workshop/notas"
 
-printf 'notas sueltas\n' > "$fixture_root/guia/notas.txt"
-expect_failure_named "file that is not a step inside guia" 'guia/notas.txt: guia/ holds only the five numbered steps, not a file that is not a step'
-rm -f "$fixture_root/guia/notas.txt"
+printf 'notas sueltas\n' > "$fixture_root/workshop/notas.txt"
+expect_failure_named "file that is not a step inside workshop" 'workshop/notas.txt: workshop/ holds only the five numbered steps, not a file that is not a step'
+rm -f "$fixture_root/workshop/notas.txt"
 
-cp "$fixture_root/guia/01-instalar-ai-eng.md" "$fixture_root/guia/apuntes.md"
-expect_failure_named "unnumbered page beside the five steps" 'guia/apuntes.md: guia/ holds only the five numbered steps, not an unnumbered page'
-rm -f "$fixture_root/guia/apuntes.md"
+cp "$fixture_root/workshop/01-instalar-ai-eng.md" "$fixture_root/workshop/apuntes.md"
+expect_failure_named "unnumbered page beside the five steps" 'workshop/apuntes.md: workshop/ holds only the five numbered steps, not an unnumbered page'
+rm -f "$fixture_root/workshop/apuntes.md"
 
 # The presenter's script and the problem page are deliverables, not optional
 # reading: an index that links to a page nobody wrote is a broken promise, and a

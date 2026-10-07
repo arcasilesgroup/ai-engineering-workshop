@@ -41,6 +41,6 @@ Dos de los siete pasos del camino corto son verbos de la CLI y no aparecen en la
 
 ## Cómo se lee
 
-Las `sí` de la última columna son las cinco que se practican; las otras 25 se consultan el día que el trabajo las pide, no antes, y cada una vive al lado de las que ya tienes, en esta superficie o en otra. Un `no` no significa que nunca la uses: `ai-config-to-project` queda fuera del camino corto, pero el paso 04 de la [guía](../../guia/04-abre-tu-ade.md) la invoca en cada repositorio. Qué es el bucle y por qué manda está en [skills.md](../conceptos/skills.md).
+Las `sí` de la última columna son las cinco que se practican; las otras 25 se consultan el día que el trabajo las pide, no antes, y cada una vive al lado de las que ya tienes, en esta superficie o en otra. Un `no` no significa que nunca la uses: `ai-config-to-project` queda fuera del camino corto, pero el paso 04 de la [guía](../../workshop/04-abre-tu-ade.md) la invoca en cada repositorio. Qué es el bucle y por qué manda está en [skills.md](../conceptos/skills.md).
 
 Un aviso para quien venga de una versión anterior: `plan`, `build` y `review` no están en esta tabla porque ya no son skills. Viven dentro de `ai-orchestrator`, y el detalle está en el [camino corto](./camino-corto.md).

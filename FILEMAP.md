@@ -20,7 +20,7 @@ scripts/
   check.mjs                    Link, dash, forbidden-string, structure and abstract-limit floor
   check.test.sh                Mutations that prove the floor fails
   e2e.sh                       ai-eng init + doctor green in a throwaway repository
-guia/
+workshop/
   01-instalar-ai-eng.md        Install Bun, then ai-eng 2.6.0
   02-gobernar-tu-repo.md       ai-eng init, what it writes, trusting the workspace and a practice repo
   03-doctor-en-verde.md        ai-eng doctor: reading the report and reaching 0 FAIL

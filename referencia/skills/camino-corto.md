@@ -4,7 +4,7 @@ Siete pasos que se practican de principio a fin. Las demás skills no se aprende
 
 Si todavía no sabes qué es una skill, la explicación está en [skills.md](../conceptos/skills.md). Aquí no se repite: aquí se usa.
 
-Las capturas de esta guía están hechas en Claude Code, que es la ruta que usamos en el taller. Las superficies no guardan igual; el detalle está en [04-abre-tu-ade.md](../../guia/04-abre-tu-ade.md), y cuáles gobiernas se eligen al instalar, en [02-gobernar-tu-repo.md](../../guia/02-gobernar-tu-repo.md).
+Las capturas de esta guía están hechas en Claude Code, que es la ruta que usamos en el taller. Las superficies no guardan igual; el detalle está en [04-abre-tu-ade.md](../../workshop/04-abre-tu-ade.md), y cuáles gobiernas se eligen al instalar, en [02-gobernar-tu-repo.md](../../workshop/02-gobernar-tu-repo.md).
 
 ## Los nombres viejos ya no existen
 
@@ -37,7 +37,7 @@ ai-eng init
 
 Es interactivo: te pregunta en qué superficies de agente está gobernado el proyecto. Marca las que usas de verdad.
 
-**Resultado esperado.** Aparece la sección `Governance installed` con el commit `chore(ai-eng): install governance 2.6.0`, que es tu botón de deshacer, y el comando cierra con `Three steps I can't do for you`. Qué escribe cada archivo está en [02-gobernar-tu-repo.md](../../guia/02-gobernar-tu-repo.md).
+**Resultado esperado.** Aparece la sección `Governance installed` con el commit `chore(ai-eng): install governance 2.6.0`, que es tu botón de deshacer, y el comando cierra con `Three steps I can't do for you`. Qué escribe cada archivo está en [02-gobernar-tu-repo.md](../../workshop/02-gobernar-tu-repo.md).
 
 ## Paso 2: `ai-eng doctor`, comprobar que la cadena responde
 
@@ -47,7 +47,7 @@ Es interactivo: te pregunta en qué superficies de agente está gobernado el pro
 ai-eng doctor
 ```
 
-**Resultado esperado.** El informe termina en `0 FAIL` y con la frase `Chain verified`. Busca la prueba real, la línea que empieza por `chain test`: un `git commit -n` de mentira recibe `DENY`. Cómo leer los OK, los WARN y los FAIL está en [03-doctor-en-verde.md](../../guia/03-doctor-en-verde.md).
+**Resultado esperado.** El informe termina en `0 FAIL` y con la frase `Chain verified`. Busca la prueba real, la línea que empieza por `chain test`: un `git commit -n` de mentira recibe `DENY`. Cómo leer los OK, los WARN y los FAIL está en [03-doctor-en-verde.md](../../workshop/03-doctor-en-verde.md).
 
 ## Paso 3: `ai-brainstorm`, fijar la idea en lenguaje llano
 
