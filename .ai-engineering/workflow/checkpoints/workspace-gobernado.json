@@ -344,6 +344,48 @@
         "review": { "status": "passed", "attempts": 1, "findings": [] }
       },
       "status": "passed"
+    },
+    {
+      "id": 8,
+      "title": "Renombrar guia/ a workshop/",
+      "simple": "Llamar workshop a los pasos",
+      "size": "xs",
+      "goal": "Renombrar `guia/` a `workshop/` y dejar todas las referencias, enlaces y reglas apuntando al nombre nuevo.",
+      "plain": {
+        "what": "Llamar workshop a la carpeta de los pasos.",
+        "why": "El material es un taller, y guia es un sinónimo que nadie usa.",
+        "check": "No queda ninguna mención a guia y el recorrido sigue funcionando."
+      },
+      "builds_on": [7],
+      "tasks": [
+        "Renombrar `guia/` a `workshop/` con `git mv` y actualizar todos los enlaces internos y las menciones en `README.md`, `SESION.md`, `referencia/**`, `CHANGELOG.md` y `FILEMAP.md`.",
+        "Actualizar `scripts/check.mjs` y `scripts/check.test.sh` para que apunten a `workshop/` y sigan exigiendo los cinco pasos numerados y nada más."
+      ],
+      "files": [
+        "workshop/*",
+        "README.md",
+        "SESION.md",
+        "referencia/**",
+        "CHANGELOG.md",
+        "FILEMAP.md",
+        "scripts/check.mjs",
+        "scripts/check.test.sh"
+      ],
+      "acceptance": [
+        "No queda ninguna mención a `guia/` ni ningún enlace roto.",
+        "`workshop/` contiene los cinco pasos y nada más, y quitar uno rompe el check."
+      ],
+      "verify": [
+        "npm run check",
+        "bash scripts/check.test.sh"
+      ],
+      "ui": null,
+      "gates": {
+        "behavior": { "status": "pending", "attempts": 0, "findings": [] },
+        "ui": { "status": "n/a", "attempts": 0, "findings": [] },
+        "review": { "status": "pending", "attempts": 0, "findings": [] }
+      },
+      "status": "pending"
     }
   ],
   "assumptions": [

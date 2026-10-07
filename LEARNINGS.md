@@ -14,6 +14,7 @@ Accumulated failures and lessons from building features, mostly written by `/ai-
 - R5: Organise the guide by the reader's single path and end it in something the reader builds: the reference and the presenter material live outside the path, the last step is worth finishing, and the goal names that act, not the setup. (from L6, L8)
 - R6: Read the PRD's Goal and Out of scope before writing the example: what the scope excludes binds the copy as much as what it includes. (from L6, L7)
 - R7: A move or a delete is not finished until every page that named the material is re-read: the stale wording survives on the pages the change did not touch. (from L1, L9)
+- R8: Name things after the reader's vocabulary: a folder the reader calls the workshop is `workshop/`, not a synonym only the writer uses. (from L10)
 
 ## Log
 
@@ -88,3 +89,10 @@ Accumulated failures and lessons from building features, mostly written by `/ai-
 - **Fix:** step 05 links instead of restating; `SESION.md`, `README.md`, `CHANGELOG.md`, `mapa.md` and `02` realign with the moved tree; `guideStrayEntries()` flags every stray child with two matching mutations; and the serve command for the page is written down.
 - **Lesson:** a page that moves must pass the "one fact, one page" check on every page it touches, and a page that needs a browser origin must say how to serve it.
 - **Tags:** docs, structure, check, browser
+
+### L10 · 2026-10-07 · workspace-gobernado · human
+- **Failure:** at the third app review the human asked for the guide folder to be named `workshop/`: `guia/` is a synonym, and the material is the workshop.
+- **Root cause:** the folder was named by the writer, not by the reader, and nothing in the plan checked that the repository's vocabulary matches the workshop's own name.
+- **Fix:** checkpoint 8 renames `guia/` to `workshop/` and updates every reference, link and rule.
+- **Lesson:** name a folder after what the reader calls it; a synonym invented by the writer is a second name for the same thing and costs a rename.
+- **Tags:** docs, naming, workshop, human-review
