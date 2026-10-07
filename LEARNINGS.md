@@ -13,6 +13,7 @@ Accumulated failures and lessons from building features, mostly written by `/ai-
 - R4: A check's message is a claim: never announce a rule wider than the code enforces, and assert the property instead of a hand-counted number. (from L3, L5)
 - R5: A workshop is not done when the tooling is installed: the path must end in something the reader builds, and the goal must name that act, not the setup. (from L6)
 - R6: Read the PRD's Goal and Out of scope before writing the example: what the scope excludes binds the copy as much as what it includes. (from L6, L7)
+- R7: A hands-on guide is organised by the reader's single path: the reference and the presenter material live outside it, and the last step builds something worth building. (from L8)
 
 ## Log
 
@@ -73,3 +74,10 @@ Accumulated failures and lessons from building features, mostly written by `/ai-
 - **Fix:** `05` now names the reader's own repository in a throwaway branch, the counter as the practice-repo rehearsal and a green gate as the end state; the expected results were trimmed to the applied outcome plus a link; `04`/`05` use the real stop words; the PRD's Goal and Out of scope were reconciled by the orchestrator.
 - **Lesson:** read the PRD's Goal and Out of scope before writing the example, and let a step's expected result be the outcome on disk, never a definition another page already owns.
 - **Tags:** docs, scope, workshop, prd
+
+### L8 · 2026-10-07 · workspace-gobernado · human
+- **Failure:** at the second app review the human rejected the shape again: `guia/` mixed the five steps with a separate `guia/sesion/` folder (practice repo, 4 h agenda, 45 min showcase) and with the reference chapters, so the reader had to jump around instead of following one path; and step 05 rehearsed a throwaway word-count script instead of building a real, fun web project.
+- **Root cause:** the guide was organised by the artefacts the writer could think of rather than by the reader's single path, and the project of step 05 was chosen to be safe rather than worth building.
+- **Fix:** checkpoint 7 leaves `guia/` with the five numbered steps and nothing else, moves the concepts and the skill pages to `referencia/`, folds the practice repository into step 02, moves how the session is run to a single root `SESION.md` for the presenter, and rewrites step 05 to build a small, fun single-page web app with the skills.
+- **Lesson:** organise a hands-on guide by the reader's one path, keep reference and presenter material outside it, and give the last step a project worth finishing rather than a safe rehearsal.
+- **Tags:** docs, structure, workshop, human-review

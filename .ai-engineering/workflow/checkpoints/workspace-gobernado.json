@@ -293,6 +293,57 @@
         "review": { "status": "passed", "attempts": 1, "findings": [] }
       },
       "status": "passed"
+    },
+    {
+      "id": 7,
+      "title": "Guía lineal de cinco pasos y un proyecto web divertido",
+      "simple": "Una guía, cinco pasos y un proyecto web",
+      "size": "l",
+      "goal": "Dejar `guia/` con los cinco pasos seguidos y nada más, mover los conceptos y las skills a `referencia/`, plegar el repositorio de práctica dentro del paso 02, sacar el guion de la sesión a un `SESION.md` para quien imparte, y reescribir el paso 05 para construir con las skills una app web de una sola página, divertida y real.",
+      "plain": {
+        "what": "Dejar una guía de cinco pasos que se sigue en orden y un proyecto web que apetece hacer.",
+        "why": "Hoy el lector salta entre la guía y una carpeta de sesión, y el proyecto era un ensayo sin gracia.",
+        "check": "Se sigue 01, 02, 03, 04 y 05 en orden y al final hay una web funcionando."
+      },
+      "builds_on": [6],
+      "tasks": [
+        "Dejar `guia/` con los cinco pasos numerados 01 a 05 y nada más: mover `guia/conceptos/` a `referencia/conceptos/` y `guia/skills/` a `referencia/skills/`, y eliminar `guia/sesion/`.",
+        "Plegar la creación del repositorio de práctica en `guia/02-gobernar-tu-repo.md` (una sección para quien no trae repositorio), referenciada desde `guia/01` y `guia/05`.",
+        "Mover la agenda de 4 h y el escaparate de 45 min a un único `SESION.md` en la raíz, para quien imparte, enlazado desde `README.md`.",
+        "Reescribir `guia/05-crea-el-proyecto.md`: el proyecto del taller pasa a ser una app web de una sola página y divertida de hacer, sin backend ni login, elegida para que quepa en la sesión y apetezca terminarla; se construye con `/ai-brainstorm`, `/ai-orchestrator` y `/ai-verify`, con el resultado esperado de cada paso.",
+        "Actualizar `README.md`: el recorrido es 01 a 05 en orden; los conceptos, las skills y la sesión quedan como referencia separada.",
+        "Actualizar `scripts/check.mjs` y `scripts/check.test.sh`: `guia/` contiene exactamente los pasos numerados 01 a 05 y ningún subdirectorio; `referencia/conceptos/` conserva sus siete páginas; `referencia/skills/` conserva sus dos; `SESION.md` existe y está enlazado desde el README; añadir las mutaciones.",
+        "Reconciliar `.ai-engineering/PRD.html`: el proyecto del taller es ahora un proyecto elegido, no un ensayo opcional."
+      ],
+      "files": [
+        "guia/01-instalar-ai-eng.md",
+        "guia/02-gobernar-tu-repo.md",
+        "guia/05-crea-el-proyecto.md",
+        "referencia/conceptos/*.md",
+        "referencia/skills/*.md",
+        "SESION.md",
+        "README.md",
+        "scripts/check.mjs",
+        "scripts/check.test.sh",
+        ".ai-engineering/PRD.html"
+      ],
+      "acceptance": [
+        "`guia/` es solo los pasos 01 a 05, en orden, y quitar uno o añadir un subdirectorio rompe el check.",
+        "El repositorio de práctica se explica dentro del paso 02 y no en una carpeta aparte.",
+        "El paso 05 describe un proyecto web concreto, divertido y sin backend, y el bucle para construirlo.",
+        "La agenda de la sesión vive en un único documento para quien imparte."
+      ],
+      "verify": [
+        "npm run check",
+        "bash scripts/check.test.sh"
+      ],
+      "ui": null,
+      "gates": {
+        "behavior": { "status": "pending", "attempts": 0, "findings": [] },
+        "ui": { "status": "n/a", "attempts": 0, "findings": [] },
+        "review": { "status": "pending", "attempts": 0, "findings": [] }
+      },
+      "status": "pending"
     }
   ],
   "assumptions": [
