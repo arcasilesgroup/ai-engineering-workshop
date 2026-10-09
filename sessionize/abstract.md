@@ -1,6 +1,6 @@
 # Abstract de Sessionize
 
-Título fijo de la entrada: **Convierte cualquier repo en un workspace gobernado**.
+Título fijo de la entrada: **Turn any repo in an ai governed workspace**.
 
 Sessionize cuenta los caracteres del bloque de texto, sin el título ni las etiquetas. Esa es la cuenta que esta página respeta: el límite del campo de descripción del evento es de 1000 caracteres, y aquí lo aplicamos tal cual. Cada bloque es un solo párrafo y lleva su recuento en la etiqueta; `npm run check` falla si el bloque pasa de su límite o si el recuento no cuadra con el texto.
 
