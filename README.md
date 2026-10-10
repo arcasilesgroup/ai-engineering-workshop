@@ -8,13 +8,21 @@
 
 Material público para aprender, paso a paso, a poner tu repositorio bajo reglas que se comprueban solas: políticas, skills, agentes y runbooks versionados junto al código.
 
-## La meta
+La meta: llegar a `ai-eng doctor` en verde sobre tu propio repositorio y construir dentro la app del taller con las skills del bucle.
 
-Siguiendo el taller llegas a `ai-eng doctor` en verde sobre tu propio repositorio, con 0 FAIL en tu máquina, y construyes dentro una app web de una sola página con las skills del bucle.
+## Para quién
 
-## Cómo se sigue
+Para quien programa con un agente de IA y quiere reglas escritas que se cumplan de verdad. No hace falta experiencia previa con `ai-eng`: el taller es autoservicio y cada paso trae su comando y su resultado esperado.
 
-El repositorio es autoservicio por defecto: el taller entero funciona sin nadie delante, y la sesión en vivo solo acelera lo que ya está escrito. El recorrido son los cinco pasos, en orden.
+## Antes de empezar
+
+- Git.
+- Bun 1.4 o superior, o npm.
+- Un agente de IA de los que ya usas.
+
+## El recorrido
+
+Cinco pasos, en orden.
 
 1. [Instalar ai-eng](workshop/01-instalar-ai-eng.md): Bun, ai-eng 2.6.0 y la comprobación de la versión.
 2. [Gobernar tu repositorio](workshop/02-gobernar-tu-repo.md): `ai-eng init`, lo que escribe, el paso que no puede dar por ti y un repositorio de práctica si llegas sin uno.
@@ -48,28 +56,6 @@ Las 30 skills que `ai-eng` instala, en dos páginas. Qué es una skill está en 
 ### Problemas frecuentes
 
 [El síntoma, la causa y el arreglo](referencia/problemas.md), por plataforma.
-
-## Para quien imparte
-
-El taller es autoservicio. Si además lo impartes en directo, la agenda de 4 horas y el escaparate de 45 minutos están en [SESION.md](SESION.md).
-
-## Requisitos
-
-- Git.
-- Bun 1.4 o superior, o npm.
-
-## Trabajar en este repositorio
-
-```bash
-npm install
-npm run check
-npm run e2e
-bash scripts/check.test.sh
-```
-
-`npm run check` revisa enlaces, rayas y cadenas prohibidas en el Markdown de autor, que `workshop/` sea exactamente los cinco pasos numerados 01 a 05 y nada suelto a su lado (ni carpeta, ni enlace, ni archivo que no sea un paso), que el nombre retirado no vuelva como carpeta en la raíz, que `referencia/conceptos/` conserve sus siete páginas y `referencia/skills/` sus dos, que `SESION.md` exista y esté enlazado desde este README, que cada página de conceptos lleve un ejemplo ejecutable (un bloque etiquetado con un shell de verdad), que las páginas numeradas vayan en orden consecutivo y cada una lleve su resultado esperado, que el camino corto enseñe exactamente siete pasos y el mapa liste las 30 skills. No usa la red.
-`npm run e2e` gobierna un repositorio temporal con ai-eng y comprueba que el doctor queda en verde. Necesita ai-eng y Bun globales.
-`bash scripts/check.test.sh` prueba la comprobación contra sí misma sobre una copia temporal del árbol, sin escribir en la de trabajo: rompe a propósito un enlace, una raya, una cadena prohibida, un bloque de una página de conceptos, el camino corto (un elemento menos y un octavo paso de la CLI), el mapa (una fila menos), el orden de los pasos (un número que desaparece, otro que se repite y un sexto paso), un subdirectorio, un enlace y un archivo que no es un paso dentro de `workshop/`, una carpeta con el nombre viejo restaurada en la raíz, una página de referencia que falta, un `SESION.md` borrado y su enlace quitado del README, exige que la comprobación falle cada vez y deja el árbol de git como estaba.
 
 ## Licencia
 

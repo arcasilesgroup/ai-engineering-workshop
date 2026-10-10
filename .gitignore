@@ -1,31 +1,8 @@
-# Python
-__pycache__/
-*.py[cod]
-*.egg-info/
-.venv/
-venv/
-.pytest_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-
-# Node (if attendees use squeezr-ai)
-node_modules/
-
-# OS
+# Sistema operativo
 .DS_Store
 Thumbs.db
 
-# Editors
+# Editores
 .vscode/
 .idea/
 *.swp
-
-# ai-engineering runtime state (gitignored per upstream defaults)
-.ai-engineering/receipts/
-.ai-engineering/cache/
-.claude/reviews/
-
-# Workshop scratch
-scratch/
-*.local.md

@@ -15,7 +15,7 @@ La conversación es una pizarra: se borra al salir de la sala. El cuaderno se qu
 Todo esto está en tu repositorio y sobrevive a cualquier sesión:
 
 - `.ai-engineering/`: la configuración, las reglas de arquitectura, las excepciones, el `PRD.html` y el plan del bucle en `workflow/checkpoints/<slug>.json`. El bucle lee ese archivo para saber dónde está y lo escribe después de cada paso, así que `/ai-orchestrator resume <slug>` continúa tras un corte o un `/clear`.
-- `.ai-engineering/receipts/`: un recibo por cada decisión del harness, la pieza que decide antes de cada llamada ([su página](./harness.md)). En este repositorio están fuera del control de versiones, así que viven en tu disco y no viajan en el historial.
+- `.ai-engineering/receipts/`: un recibo por cada decisión del harness, la pieza que decide antes de cada llamada ([su página](./harness.md)). En tu repositorio están fuera del control de versiones, así que viven en tu disco y no viajan en el historial.
 - `DECISIONS.md`: lo que se decidió y por qué.
 - `LEARNINGS.md`: lo que falló y la lección. El registro es de solo añadir: una entrada no se edita ni se borra.
 - `CHANGELOG.md`: lo que cambió, para quien lee después.

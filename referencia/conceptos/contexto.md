@@ -43,7 +43,7 @@ Mide de verdad lo que se le entrega a un trabajador antes de empezar.
 wc -l AGENTS.md LEARNINGS.md DECISIONS.md
 ```
 
-Resultado esperado: tres recuentos y un total. En este repositorio se parece a esto.
+Resultado esperado: tres recuentos y un total. En un repositorio gobernado se parece a esto.
 
 ```text
       91 AGENTS.md
