@@ -231,34 +231,12 @@ rm -rf "$fixture_root/guia"
 # The presenter's script and the problem page are deliverables, not optional
 # reading: an index that links to a page nobody wrote is a broken promise, and a
 # script nobody links is a session nobody runs.
-start_mutation sessionize/abstract.md
-rm "$mutated_file"
-expect_failure "abstract page deleted" 'sessionize/abstract.md: required page is missing'
-
 start_mutation SESION.md
 rm "$mutated_file"
 expect_failure "presenter script deleted" 'SESION.md: required page is missing'
 
 rewrite_with_sed README.md '/SESION\.md/d'
 expect_failure "README stops linking the presenter script" 'README.md: does not link to SESION.md'
-
-# Sessionize caps the teaser at 400 characters and the description at 1000. The
-# padding is prepended to the labelled block, so the check fails on the block and
-# not on some other page length: the measured count comes from the block, never from
-# the label.
-abstract_padding="$(printf 'x%.0s' {1..450})"
-rewrite_with_sed sessionize/abstract.md "/^## Teaser /,/^## /s/^\([^#]\)/\1${abstract_padding}/"
-expect_failure "abstract teaser over 400 characters" 'over the 400 limit'
-
-rewrite_with_sed sessionize/abstract.md "/^## Descripción completa /,/^## /s/^\([^#]\)/\1${abstract_padding}/"
-expect_failure "abstract description over 1000 characters" 'over the 1000 limit'
-
-# The rule's third promise is the label: the stated count is what the reader
-# pastes, so a label that drifts from its block has to fail even when the block
-# fits. This mutation rewrites only the number, never the text, and the expected
-# message keeps no absolute count so a legitimate edit to the abstract is fine.
-rewrite_with_sed sessionize/abstract.md 's/^## Teaser ([0-9][0-9]* caracteres/## Teaser (1 caracteres/'
-expect_failure "abstract teaser label out of sync with its block" 'teaser label says 1 characters but the block has'
 
 status_after="$(git status --porcelain)"
 if [[ "$status_after" != "$status_before" ]]; then

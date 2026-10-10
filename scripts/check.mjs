@@ -25,10 +25,9 @@
 // SESION.md is the presenter's script, and README.md has to link it: an index that
 // hides the session is a promise the reader cannot cash.
 //
-// referencia/problemas.md and sessionize/abstract.md are required files, and the
-// abstract's two labelled blocks are measured against the limits the event imposes
-// (400 and 1000 characters): the label states the count, so a block that grows past
-// its limit or a label that drifts from the text fails.
+// referencia/problemas.md is a required file: the troubleshooting page is a
+// deliverable of the workshop's last stage, so its absence is a failure and not a
+// 404 for a reader who trusted the index.
 //
 // The numbered pages under workshop/ are the reading path, so their numbers have to
 // run 01 to 05 in sequence with no gap and no repeat, and each one owes the
@@ -115,21 +114,7 @@ const EXPECTED_SKILL_PAGES = 2;
 // their absence is a failure and not a 404 for a reader who trusted the index.
 const SESION_PAGE = "SESION.md";
 const README_PAGE = "README.md";
-const REQUIRED_PAGES = ["referencia/problemas.md", "sessionize/abstract.md"];
-
-// Sessionize caps its description field at 1000 characters, and the teaser has
-// to fit a 400-character box. Only the labelled block counts, not the page: the
-// label states the number, so a drift between the stated and the measured count
-// is a lie the reader would paste into the event.
-const ABSTRACT_PAGE = "sessionize/abstract.md";
-const ABSTRACT_BLOCKS = [
-  { label: "teaser", heading: /^## Teaser \(([0-9]+) caracteres[^)]*\)$/, limit: 400 },
-  {
-    label: "descripción completa",
-    heading: /^## Descripción completa \(([0-9]+) caracteres[^)]*\)$/,
-    limit: 1000,
-  },
-];
+const REQUIRED_PAGES = ["referencia/problemas.md"];
 
 // The workshop practices seven steps and shows the rest as a map, so both pages
 // carry a count that can drift: the short path teaches exactly these seven, and
@@ -298,28 +283,6 @@ function shortPathStepNames(text) {
 
 function hasShellBlock(text) {
   return text.split("\n").some((line) => SHELL_FENCE.test(line));
-}
-
-// The labelled block is everything between its heading and the next heading,
-// trimmed: the label carries the count the reader pastes, so the two have to
-// agree. A missing heading returns null, which the caller reports by name.
-function labelledBlock(text, headingPattern) {
-  const lines = text.split("\n");
-  for (let index = 0; index < lines.length; index += 1) {
-    const heading = lines[index].match(headingPattern);
-    if (!heading) {
-      continue;
-    }
-    const body = [];
-    for (let cursor = index + 1; cursor < lines.length; cursor += 1) {
-      if (lines[cursor].startsWith("## ")) {
-        break;
-      }
-      body.push(lines[cursor]);
-    }
-    return { statedCount: Number(heading[1]), body: body.join("\n").trim() };
-  }
-  return null;
 }
 
 // Fenced code is documentation, not live content: a link written inside a
@@ -587,35 +550,11 @@ function main() {
     problems.push(`${README_PAGE}: does not link to ${SESION_PAGE}`);
   }
 
-  // The deliverables of the workshop's last stage: the problem page and the entry
-  // the organizer reads. A missing one is a broken promise.
+  // The problem page is a deliverable of the workshop's last stage: a missing one
+  // is a broken promise.
   for (const requiredPage of REQUIRED_PAGES) {
     if (!existsSync(join(repoRoot, requiredPage))) {
       problems.push(`${requiredPage}: required page is missing`);
-    }
-  }
-
-  const abstractText = pageText(ABSTRACT_PAGE);
-  if (abstractText.length > 0) {
-    for (const block of ABSTRACT_BLOCKS) {
-      const found = labelledBlock(abstractText, block.heading);
-      if (!found) {
-        problems.push(
-          `${ABSTRACT_PAGE}: no "## ... (<n> caracteres ...)" heading for the ${block.label}`,
-        );
-        continue;
-      }
-      if (found.body.length > block.limit) {
-        problems.push(
-          `${ABSTRACT_PAGE}: ${block.label} is ${found.body.length} characters, over the ${block.limit} limit`,
-        );
-        continue;
-      }
-      if (found.statedCount !== found.body.length) {
-        problems.push(
-          `${ABSTRACT_PAGE}: ${block.label} label says ${found.statedCount} characters but the block has ${found.body.length}`,
-        );
-      }
     }
   }
 
@@ -629,7 +568,7 @@ function main() {
 
   const workshopRange = `01 to ${String(pages.length).padStart(2, "0")}`;
   console.log(
-    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. workshop/ holds its ${pages.length} numbered steps ${workshopRange} and no stray entry beside them, each with its expected result; referencia/conceptos/ keeps its ${EXPECTED_CONCEPT_PAGES} pages and referencia/skills/ its ${EXPECTED_SKILL_PAGES}, with "${SHORT_PATH_PAGE}" teaching its ${SHORT_PATH_ITEMS.length} steps and "${SKILL_MAP_PAGE}" listing its ${SKILL_NAMES.length} skills as table rows. ${SESION_PAGE} exists and ${README_PAGE} links it, the ${REQUIRED_PAGES.length} required pages exist, ${concepts.length} concept page(s) carry a shell code block, and both abstract blocks stay under 400 and 1000 characters.`,
+    `check: OK. Scanned ${files.length} author Markdown file(s): no broken links, no dashes, no forbidden strings. workshop/ holds its ${pages.length} numbered steps ${workshopRange} and no stray entry beside them, each with its expected result; referencia/conceptos/ keeps its ${EXPECTED_CONCEPT_PAGES} pages and referencia/skills/ its ${EXPECTED_SKILL_PAGES}, with "${SHORT_PATH_PAGE}" teaching its ${SHORT_PATH_ITEMS.length} steps and "${SKILL_MAP_PAGE}" listing its ${SKILL_NAMES.length} skills as table rows. ${SESION_PAGE} exists and ${README_PAGE} links it, the ${REQUIRED_PAGES.length} required pages exist, and ${concepts.length} concept page(s) carry a shell code block.`,
   );
 }
 

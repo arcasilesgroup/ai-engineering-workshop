@@ -17,7 +17,7 @@ package-lock.json              Lockfile for the single devDependency
 .gitignore                     Ignores node_modules, ai-eng runtime state and workshop scratch
 .markdownlint-cli2.jsonc       markdownlint rules + the ignores of the files ai-eng writes
 scripts/
-  check.mjs                    Link, dash, forbidden-string, structure and abstract-limit floor
+  check.mjs                    Link, dash, forbidden-string and structure floor
   check.test.sh                Mutations that prove the floor fails
   e2e.sh                       ai-eng init + doctor green in a throwaway repository
 workshop/
@@ -32,8 +32,6 @@ referencia/
   skills/
     camino-corto.md            The seven steps the workshop practises
     mapa.md                    The 30 skills as a map, short path marked
-sessionize/
-  abstract.md                  Sessionize entry: teaser (<=400) and full description (<=1000)
 .github/
   workflows/
     ai-eng-check.yml           CI: runs the floor on every push and pull request

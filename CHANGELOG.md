@@ -25,9 +25,8 @@ All notable changes to this workshop are documented here.
 - `referencia/skills/camino-corto.md` and `referencia/skills/mapa.md`: the seven steps the workshop practises and the 30 skills as a map, never as an exercise.
 - `SESION.md`: the 4-hour agenda and the 45-minute showcase script, for whoever teaches; the throwaway practice repository is a section of `workshop/02-gobernar-tu-repo.md`.
 - `referencia/problemas.md`: frequent problems by platform, each with symptom, cause and fix.
-- `sessionize/abstract.md`: the Sessionize entry that replaces the previous proposal, with the teaser and the full description inside their character limits.
-- `scripts/check.test.sh`: the mutations that prove the floor fails on a broken link, an em dash, a forbidden string, a concept page without an executable block, a missing skill and an abstract over its limit.
-- `scripts/check.mjs` now proves that the session pages and the abstract exist and that the abstract's two labelled blocks stay under 400 and 1000 characters, with the matching mutations in `scripts/check.test.sh`.
+- `scripts/check.test.sh`: the mutations that prove the floor fails on a broken link, an em dash, a forbidden string, a concept page without an executable block and a missing skill.
+- `scripts/check.mjs` now proves that the presenter's script and the problem page exist and that the README links the script, with the matching mutations in `scripts/check.test.sh`.
 
 ## [1.0.0] - 2026-05-15
 
