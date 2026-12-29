@@ -107,7 +107,7 @@ Qué usar en lugar de cada una está en el [camino corto](./skills/camino-corto.
 
 **Causa.** Con `file://` la página no tiene origen HTTP: Safari no deja escribir en `localStorage` y los demás navegadores guardan por archivo, así que el favorito puede no sobrevivir a la recarga.
 
-**Arreglo.** Sirve la carpeta y abre la dirección que responde: desde la carpeta de la app, `python3 -m http.server 8765`, y después `http://localhost:8765`. Si tu máquina no tiene Python, `npx -y serve .` sirve la misma carpeta y te dice la dirección. El paso está en [05-crea-el-proyecto.md](../workshop/05-crea-el-proyecto.md).
+**Arreglo.** Sirve la carpeta y abre la dirección que responde: desde la carpeta de la app, `python3 -m http.server 8765`, y después `http://localhost:8765`. Si tu máquina no tiene Python, `bun x serve -l 8765` sirve la misma carpeta en la misma dirección. El paso está en [05-crea-el-proyecto.md](../workshop/05-crea-el-proyecto.md).
 
 ### Doctor enseña `arch · no layer rules`
 

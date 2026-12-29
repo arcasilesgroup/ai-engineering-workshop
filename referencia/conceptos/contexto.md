@@ -16,7 +16,7 @@ El resumen caduca: el de la reunión de la semana pasada no sirve para la de hoy
 
 Cuando le pides a tu agente que construya la app del [paso 05](../../workshop/05-crea-el-proyecto.md), trabaja con esto:
 
-- `AGENTS.md`: las reglas del proyecto y los comandos reales (cómo se prueba, cómo se compila).
+- `AGENTS.md`: las reglas del proyecto. Las que escribe `ai-eng init` son generales; los comandos de tu código (cómo se prueba, cómo se compila) entran cuando pasas `/ai-refresh-project`.
 - Lo que le has pedido y lo que habéis hablado.
 - `docs/specs/discos.md`: los requisitos que aprobaste.
 - La skill que hayas llamado: su receta entra en la mesa cuando la invocas.
@@ -53,7 +53,9 @@ Resultado esperado: dos recuentos y un total. En el repositorio de práctica rec
      109 total
 ```
 
-Las 86 líneas de `AGENTS.md` van delante en cada conversación, antes de que escribas nada. El número crece con el proyecto, y esa es la señal a vigilar: un `AGENTS.md` que se hincha le quita mesa a todo lo demás.
+Tu agente lee las 86 líneas de `AGENTS.md` al empezar cada conversación, antes de que escribas nada. Hay una excepción: si tu proyecto tiene un `CLAUDE.md`, Claude Code lee ese y no `AGENTS.md`, salvo que dentro escribas la línea `@AGENTS.md`.
+
+El número crece con el proyecto, y esa es la señal a vigilar: un `AGENTS.md` que se hincha le quita mesa a todo lo demás.
 
 ## Seguir
 

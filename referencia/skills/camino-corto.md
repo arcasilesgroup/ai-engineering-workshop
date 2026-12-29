@@ -14,7 +14,7 @@ La versión 6 dejó de planear. `ai-eng` conserva las comprobaciones y 21 skills
 | --- | --- |
 | `ai-brainstorm` | el modo plan de tu agente |
 | `ai-orchestrator` | tu agente, a partir del plan que apruebas |
-| `ai-adversarial-loop` | `ai-verify`, o la revisión de un agente que no escribió el cambio |
+| `ai-adversarial-loop` | la revisión de un agente que no escribió el cambio; `ai-verify` da un veredicto, pero no arregla |
 | `ai-code-review` | `ai-verify` |
 | `ai-pr` | git y la web o el comando de tu plataforma, como `gh pr create` |
 | `ai-config-to-project` y `ai-agents-md` | `ai-refresh-project` |
@@ -112,7 +112,7 @@ git add -A
 git commit -m "feat: aviso de enlaces muertos"
 ```
 
-**Resultado esperado.** El commit entra. Antes, los hooks buscaron claves y contraseñas en los archivos y comprobaron que el mensaje empieza por un tipo, como `feat:` o `fix:`. Si algo no pasa, el commit no se hace y el mensaje dice qué arreglar. El agente no tiene atajo: si intenta saltarse los hooks, `ai-eng` para la orden.
+**Resultado esperado.** El commit entra. Antes, los hooks buscaron claves y contraseñas en los archivos y comprobaron que el mensaje empieza por un tipo, como `feat:` o `fix:`. Si algo no pasa, el commit no se hace y el mensaje dice qué arreglar. El agente pasa por la misma puerta: si intenta saltarse los hooks, `ai-eng` para la orden.
 
 Los hooks no ejecutan tus pruebas. Que estén en verde lo comprueban los pasos 5 y 6.
 
