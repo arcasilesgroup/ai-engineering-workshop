@@ -101,7 +101,7 @@ ai-eng doctor
 /ai-verify comprueba que el aviso cumple docs/specs/enlaces.md
 ```
 
-**Resultado esperado.** Un veredicto por requisito con la prueba al lado: el archivo y la línea, o el comando y su salida. Lo que no se puede comprobar lo marca como `UNVERIFIABLE` y dice qué haría falta. Informa y se detiene: qué se arregla lo decides tú.
+**Resultado esperado.** Un veredicto por requisito con la prueba al lado: el archivo y la línea, o el comando y su salida. Lo que no se puede comprobar lo marca aparte y dice qué haría falta. Informa y se detiene: qué se arregla lo decides tú.
 
 ## Paso 7: `git commit`, la puerta
 

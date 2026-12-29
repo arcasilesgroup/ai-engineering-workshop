@@ -70,9 +70,11 @@ Míralo antes de seguir. Los hooks de git no ejecutan tus pruebas, así que un c
 /ai-verify comprueba que la app cumple docs/specs/discos.md
 ```
 
-Resultado esperado: una tabla con cada requisito, su veredicto y la prueba al lado, en forma de archivo y línea. `MET` es cumplido, `PARTIAL` es a medias, `MISSING` es que falta y `UNVERIFIABLE` es que leyendo el código no se puede saber.
+Si te propone instalar algo para probar la app en un navegador, contesta que no, por lo mismo que en el paso 3.
 
-La skill informa y se detiene. Si algo no está cumplido, dile al agente qué arreglar y repite el comando.
+Resultado esperado: una tabla con cada requisito, su veredicto y la prueba al lado, en forma de archivo y línea. `MET` es cumplido, `PARTIAL` es a medias, `MISSING` es que falta y `UNVERIFIABLE` es que ahí no se puede comprobar. Tu agente puede traducir esas palabras.
+
+La skill informa y se detiene. Si algo no está cumplido, decide si cambias la app o el requisito, díselo al agente y repite el comando.
 
 ## Paso 5: el commit
 
@@ -92,9 +94,9 @@ Sirve la app otra vez, como en el paso 2, y comprueba las cuatro cosas:
 1. Al pulsar el botón sale un disco con su título, su artista, su año y su carátula.
 2. La tarjeta aparece con una animación.
 3. Marcas un disco como favorito.
-4. Recargas la página y el favorito sigue ahí.
+4. Recargas la página, pulsas hasta que vuelve a salir ese disco y sigue marcado.
 
-Resultado esperado: las cuatro se cumplen. Si falla alguna, descríbesela al agente tal como la ves y repite desde el paso 4.
+Resultado esperado: las cuatro se cumplen. Si falla alguna, descríbesela al agente tal como la ves y repite desde el paso 3.
 
 ## Paso 7: adapta las reglas al código nuevo
 
