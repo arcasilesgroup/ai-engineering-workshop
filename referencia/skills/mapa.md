@@ -1,46 +1,39 @@
-# Mapa de las 30 skills
+# Mapa de las 21 skills
 
-`ai-eng` instala 30 skills. Esta página es el mapa, no un ejercicio: una línea por skill, para que sepas que existe y qué hace. Las cinco que se practican van marcadas en la última columna, y su orden está en el [camino corto](./camino-corto.md).
+`ai-eng` instala 21 skills. Esta página es el mapa, no un ejercicio: una línea por skill, para que sepas que existe y qué hace. Las tres que se practican van marcadas en la última columna, y su orden está en el [camino corto](./camino-corto.md).
 
 Si no sabes qué es una skill, la explicación está en [skills.md](../conceptos/skills.md).
 
-Dos de los siete pasos del camino corto son verbos de la CLI y no aparecen en la tabla, porque la tabla es de skills: `ai-eng init` gobierna el repositorio y `ai-eng doctor` comprueba que el gobierno responde.
+Los otros cuatro pasos del camino corto no aparecen en la tabla porque no son skills: dos comandos de `ai-eng`, el modo plan de tu agente y el commit.
 
 | Skill | Qué hace | Camino corto |
 | --- | --- | --- |
-| `ai-adversarial-loop` | Debate por rondas entre un crítico y un arreglador hasta que el código queda limpio. Es la puerta de revisión del bucle | sí |
-| `ai-agents-md` | Crea, audita y mantiene el `AGENTS.md` que un repositorio debe a sus agentes | no |
-| `ai-architect` | Investiga y aconseja enfoque, tecnología y coste antes de empezar a construir | no |
-| `ai-audit-code` | Fuerza la solución más vaga que funcione: la más simple, la más corta, la de menos dependencias | no |
-| `ai-audit-design` | Busca y arregla defectos visuales en una página ya renderizada, con medidas y no con opiniones | no |
-| `ai-audit-docs` | Audita la documentación contra el repositorio: enlaces muertos, afirmaciones falsas, versiones viejas | no |
-| `ai-brainstorm` | Interroga una idea difusa hasta que se puede decir en lenguaje llano, y la para para que la apruebes | sí |
-| `ai-code-review` | Revisa un diff buscando sobreingeniería y contra las reglas de estilo del repositorio | no |
-| `ai-codegraph` | Inteligencia semántica del código: cadenas de llamadas, radio de impacto, relaciones entre archivos | no |
-| `ai-config-to-project` | Adapta las reglas de arquitectura, la configuración, los ajustes y el `AGENTS.md` a este árbol después de `init` | no |
+| `ai-architect` | Aconseja enfoque, tecnología y coste, y busca si alguien ya lo resolvió, antes de empezar a construir | no |
+| `ai-audit-code` | Busca la solución más simple que funcione: menos código y menos dependencias | no |
+| `ai-audit-design` | Mide una página ya construida, la compara con la guía de diseño del proyecto y arregla lo que encuentra | no |
+| `ai-audit-docs` | Compara la documentación con el repositorio: enlaces muertos, afirmaciones falsas, versiones viejas | no |
 | `ai-debug` | Nombra la causa raíz en `file:line` y escribe la prueba que falla por ese motivo antes del arreglo | no |
 | `ai-design-md-planner` | Escribe un `DESIGN.md` como sistema de diseño y lo audita con su CLI hasta que pasa limpio | no |
 | `ai-explore` | Responde dónde vive algo en el repositorio, anclado a `file:line` | no |
-| `ai-git-cleanup` | Borra ramas ya mezcladas y copias de trabajo muertas en una pasada. Nunca fuerza el borrado | no |
-| `ai-github-triage` | Ordena todo el backlog abierto en una página, cada afirmación atada a un commit | no |
-| `ai-issue-report` | Redacta un informe de fallo gobernado: campos limpios, borrador local, nada enviado sin confirmar | no |
-| `ai-note` | Guarda un hallazgo difícil como Markdown versionado, con fecha para que se note cuándo envejece | no |
-| `ai-orchestrator` | Construye una funcionalidad de principio a fin en checkpoints con puertas. Apruebas el plan y luego la app | sí |
-| `ai-pr` | El bucle de la pull request: cortar, subir, abrir, vigilar la integración continua, mezclar. Tu verbo decide hasta dónde llega | no |
+| `ai-geo-seo` | Ayuda a que buscadores y asistentes de IA encuentren y citen un producto. Los pasos que piden una cuenta te los deja a ti, con su dirección | no |
+| `ai-issue-report` | Redacta un informe de fallo sin datos sensibles. Es un borrador local: nada se envía sin tu sí | no |
+| `ai-note` | Guarda en `DECISIONS.md` un hallazgo que costó encontrar, con fecha para que se note cuándo envejece | no |
 | `ai-prototype` | Construye el prototipo clicable de una pantalla o un flujo en un solo archivo HTML | no |
-| `ai-read-docs` | Fuerza una pasada de documentación antes de depender de un comportamiento externo o versionado | no |
-| `ai-research` | Responde desde fuera del repositorio con citas numeradas, o marca la afirmación como sin fuente | no |
-| `ai-review-ui` | Captura la interfaz viva y su prototipo, y compara las dos buscando huecos visuales y de comportamiento | no |
-| `ai-security` | Auditoría de seguridad en seis fases, validada de forma adversarial: quien verifica no es quien encuentra | no |
-| `ai-stress-test` | Encuentra el punto de rotura bajo carga y reporta la carga que lo provocó | no |
-| `ai-test-planner` | Planea y escribe las pruebas de abajo arriba. El extremo a extremo de interfaz, solo para lo que las capas de abajo no alcanzan | sí |
-| `ai-verify` | Verifica el trabajo en el nivel que toca y produce veredictos con pruebas, no con impresiones | sí |
-| `ai-visual-recap` | Convierte un diff en un resumen interactivo: diagramas, mapa de archivos, diff anotado | no |
-| `ai-write` | Escribe el README, la página de la wiki o la documentación de la API, comprobados contra el árbol real | no |
-| `ai-writing-behavior` | Escribe especificaciones `BEHAVIOR.md` para conductas de agente que se repiten y se pueden juzgar | no |
+| `ai-read-docs` | Lee la documentación actual antes de depender de un comportamiento externo o de una versión | no |
+| `ai-refresh-project` | Pone al día `AGENTS.md`, la documentación, los ajustes y las ramas según lo que hay en el repositorio | sí |
+| `ai-research` | Responde desde fuera del repositorio con fuentes numeradas, o marca la afirmación como sin fuente | no |
+| `ai-review-ui` | Captura la interfaz viva y su prototipo, y compara las dos buscando diferencias de aspecto y de comportamiento | no |
+| `ai-security` | Auditoría de seguridad en seis fases: quien verifica un hallazgo no es quien lo encontró | no |
+| `ai-stress-test` | Encuentra el punto de rotura bajo carga y dice qué carga lo provocó | no |
+| `ai-test-planner` | Planea y escribe las pruebas de abajo arriba. El navegador, solo para lo que las capas de abajo no alcanzan | sí |
+| `ai-triage` | Ordena un backlog de GitHub o Azure DevOps en un informe, sin cambiar nada en él | no |
+| `ai-verify` | Comprueba el trabajo terminado al nivel que toca y da un veredicto con pruebas | sí |
+| `ai-write` | Escribe documentación comprobada contra el repositorio, corrige borradores y redacta los textos de una pantalla | no |
 
 ## Cómo se lee
 
-Las `sí` de la última columna son las cinco que se practican; las otras 25 se consultan el día que el trabajo las pide, no antes, y cada una vive al lado de las que ya tienes, en esta superficie o en otra. Un `no` no significa que nunca la uses: `ai-config-to-project` queda fuera del camino corto, pero el paso 04 de [04-abre-tu-ade.md](../../workshop/04-abre-tu-ade.md) la invoca en cada repositorio. Qué es el bucle y por qué manda está en [skills.md](../conceptos/skills.md).
+Las `sí` de la última columna son las tres que se practican; las otras 18 se consultan el día que el trabajo las pide, no antes. Cada una funciona sola: ninguna necesita que otra corra primero, y ninguna planea ni dirige el trabajo entero.
 
-Un aviso para quien venga de una versión anterior: `plan`, `build` y `review` no están en esta tabla porque ya no son skills. Viven dentro de `ai-orchestrator`, y el detalle está en el [camino corto](./camino-corto.md).
+Para verlas en tu máquina, ejecuta `ls ~/.ai-engineering/skills`. La lista oficial, en inglés, está en la [página de skills de ai-engineering](https://github.com/arcasilesgroup/ai-engineering/blob/main/docs/skills.md).
+
+Si vienes de una versión anterior y no encuentras una skill, el [camino corto](./camino-corto.md#si-vienes-de-una-versión-anterior) dice qué hace ahora su trabajo.

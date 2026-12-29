@@ -6,7 +6,7 @@ Estos son los fallos que aparecen de verdad al seguir el taller: lo que se ve en
 
 ### `ai-eng` no aparece después de instalarlo
 
-**Síntoma.** Después de `bun add -g ai-engineering@latest`, la terminal contesta `ai-eng: command not found` en macOS y Linux, o `The term 'ai-eng' is not recognized` en PowerShell.
+**Síntoma.** Después de `bun add -g ai-engineering@6`, la terminal contesta `ai-eng: command not found` en macOS y Linux, o `The term 'ai-eng' is not recognized` en PowerShell.
 
 **Causa.** La instalación global dejó el ejecutable en una carpeta que tu `PATH` todavía no mira, `~/.bun/bin`. La terminal que tienes abierta no relee el `PATH` después de instalarlo.
 
@@ -18,43 +18,104 @@ Estos son los fallos que aparecen de verdad al seguir el taller: lo que se ve en
 
 ### `ai-eng` dice que no encuentra Bun
 
-**Síntoma.** `ai-eng --version` responde `ai-eng: no bun runtime on PATH to run the source.` y debajo `install bun: https://bun.com`.
+**Síntoma.** `ai-eng --version` responde `env: bun: No such file or directory`.
 
-**Causa.** El paquete instala el lanzador, pero el programa corre sobre Bun. Un `npm install -g` de ai-eng no trae Bun consigo.
+**Causa.** `ai-eng` corre sobre Bun, y la terminal no lo encuentra. Pasa sobre todo con `npm install -g`, que instala `ai-eng` pero no trae Bun.
 
-**Arreglo.** Instala Bun 1.4 o superior con el paso 1 de [01-instalar-ai-eng.md](../workshop/01-instalar-ai-eng.md) y abre una terminal nueva.
+**Arreglo.** Instala Bun 1.4.4 o superior con el paso 1 de [01-instalar-ai-eng.md](../workshop/01-instalar-ai-eng.md) y abre una terminal nueva.
+
+### El commit se rechaza porque falta gitleaks
+
+**Síntoma.** `git commit` termina con este mensaje y el commit no se hace:
+
+```text
+gitleaks is not installed — HARD FAIL: the commit is not scanned for secrets, so it is refused.
+```
+
+**Causa.** Los hooks buscan claves y contraseñas en cada commit con gitleaks. Sin él no pueden mirar, y prefieren no dejar pasar nada.
+
+**Arreglo.** Instálalo con el paso 4 de [01-instalar-ai-eng.md](../workshop/01-instalar-ai-eng.md) y repite el commit. No hace falta volver a ejecutar `ai-eng init`.
+
+### Todos los commits se rechazan con `unknown command "dir" for "gitleaks"`
+
+**Síntoma.** gitleaks está instalado y `ai-eng doctor` lo da por bueno, pero cualquier commit se bloquea y el mensaje incluye `unknown command "dir" for "gitleaks"`.
+
+**Causa.** Tu gitleaks es anterior a la versión 8.19, que añadió el comando que `ai-eng` usa. Le pasa a quien lo instaló con `apt`: Ubuntu 24.04 y Debian 13 traen la 8.16.
+
+**Arreglo.** Quítalo con `sudo apt remove gitleaks` e instala la versión actual con el bloque de Linux del paso 4 de [01-instalar-ai-eng.md](../workshop/01-instalar-ai-eng.md). Comprueba con `gitleaks version`.
+
+### El commit se rechaza por el mensaje
+
+**Síntoma.** El commit se para con `the message does not follow the Conventional Commits convention`.
+
+**Causa.** El mensaje tiene que empezar por un tipo que diga qué clase de cambio es, seguido de dos puntos.
+
+**Arreglo.** Escríbelo con esa forma: `feat: app de discos` para algo nuevo, `fix:` para un arreglo, `docs:` para documentación o `chore:` para mantenimiento.
 
 ### Los hooks no se ejecutan en tu agente
 
-**Síntoma.** El agente edita archivos y hace commits sin que las reglas paren nada; una llamada que debería ser `DENY` pasa.
+**Síntoma.** El agente trabaja y en `.ai-engineering/receipts/` no aparecen recibos nuevos, o el último es de `doctor`: su `session_id` empieza por `doctor-`.
 
-**Causa.** La carpeta no está confiada en tu agente. Los hooks no corren en una carpeta que el cliente no tiene confiada, así que las reglas están escritas pero apagadas.
+**Causa.** Tu agente no está llamando a `ai-eng`. Lo normal es que la carpeta no esté confiada, que el agente estuviera abierto desde antes de `ai-eng init`, o que no lo marcaras cuando `init` te preguntó.
 
-**Arreglo.** Confía el workspace, que es el paso 4 de [02-gobernar-tu-repo.md](../workshop/02-gobernar-tu-repo.md). En Codex hay que abrir `/hooks` y confiar cada hook. Después repite `ai-eng doctor` y busca la línea `chain test`.
+**Arreglo.** En este orden, hasta que aparezca un recibo:
+
+1. Cierra tu agente y ábrelo otra vez en la carpeta.
+2. Confía la carpeta: es el paso 5 de [02-gobernar-tu-repo.md](../workshop/02-gobernar-tu-repo.md). En Codex hay que abrir `/hooks` y confiar cada hook.
+3. Ejecuta `ai-eng init`, elige cambiar los ajustes y comprueba que tu agente está marcado.
+
+Después repite el paso 2 de [04-abre-tu-ade.md](../workshop/04-abre-tu-ade.md).
 
 ### `doctor` falla en el suelo de git
 
 **Síntoma.** `ai-eng doctor` marca un `FAIL` con la línea `✗ git floor · marker hooks missing from .git/hooks/ — run ai-eng init`.
 
-**Causa.** Los hooks del suelo viven en `.git/hooks/`, y esa carpeta no se versiona, así que el clon no los hereda del repositorio. Arrancan sin suelo la máquina que nunca ejecutó `ai-eng init` (no tiene `init.templateDir`), el checkout de CI que no lo ejecuta y el repositorio cuyos hooks se borraron. Doctor busca tres marcadores (`pre-commit`, `commit-msg` y `pre-push`) y no los encuentra. Lo que sí heredan los clones es el `init.templateDir` global: cuando `ai-eng init` ha corrido en tu máquina, deja ahí los tres hooks, y todo repositorio que crees después nace ya con el suelo.
+**Causa.** Los hooks de git viven en `.git/hooks/`, y git no copia esa carpeta al clonar. Le pasa a todo clon nuevo, aunque el repositorio ya esté gobernado y `ai-eng` esté instalado en tu máquina.
 
-**Arreglo.** Ejecuta `ai-eng init` otra vez dentro del repositorio: es idempotente sobre un repositorio ya gobernado y vuelve a escribir el suelo. Si tienes `core.hooksPath` apuntando a otra carpeta (husky, pre-commit), git ignora `.git/hooks`: recupera ese ajuste o llama a `ai-eng git pre-commit` desde tu propio hook, como avisa `init`.
+**Arreglo.** Ejecuta `ai-eng init` dentro del clon: vuelve a instalar los tres hooks y no toca tu trabajo.
+
+Si la línea nombra `core.hooksPath`, otra herramienta, como husky, ha movido los hooks a su carpeta. Tienes dos salidas y las dos vienen en el mensaje: quitar ese ajuste con `git config --unset core.hooksPath` y ejecutar `ai-eng init`, o llamar a `ai-eng` desde los hooks de esa herramienta.
+
+### Aparecen más de 21 skills
+
+**Síntoma.** `ls ~/.ai-engineering/skills` enseña más de 21 carpetas, o tu agente te ofrece `/ai-brainstorm` y `/ai-orchestrator`.
+
+**Causa.** Tenías una versión anterior. La 6 actualiza sus 21 skills, pero no borra las que dejó de traer.
+
+**Arreglo.** Borra de `~/.ai-engineering/skills` estas carpetas, las que tengas. Son las doce de la versión 2.6.0 que la 6 ya no trae:
+
+- `ai-adversarial-loop`
+- `ai-agents-md`
+- `ai-brainstorm`
+- `ai-code-review`
+- `ai-codegraph`
+- `ai-config-to-project`
+- `ai-git-cleanup`
+- `ai-github-triage`
+- `ai-orchestrator`
+- `ai-pr`
+- `ai-visual-recap`
+- `ai-writing-behavior`
+
+Después ejecuta `ai-eng update` dentro de tu repositorio, para que quite también los enlaces que tus agentes tenían a esas carpetas. Si te ofrece instalar una versión 7, contesta que no.
+
+Qué usar en lugar de cada una está en el [camino corto](./skills/camino-corto.md#si-vienes-de-una-versión-anterior).
 
 ### La app pierde los favoritos al recargar
 
 **Síntoma.** Abres la página con doble clic, marcas un disco como favorito y al recargar ya no está. En Safari la consola corta la primera escritura con un `SecurityError`.
 
-**Causa.** Con `file://` la página no tiene origen HTTP: Safari no deja escribir en `localStorage` y los demás navegadores guardan por archivo, así que el favorito no sobrevive a la recarga.
+**Causa.** Con `file://` la página no tiene origen HTTP: Safari no deja escribir en `localStorage` y los demás navegadores guardan por archivo, así que el favorito puede no sobrevivir a la recarga.
 
-**Arreglo.** Sirve la carpeta y abre la dirección que responde: desde la carpeta de la app, `python3 -m http.server 8765`, y después `http://localhost:8765`. Si tu máquina no tiene Python, `npx -y serve .` sirve la misma carpeta. El paso está en [05-crea-el-proyecto.md](../workshop/05-crea-el-proyecto.md).
+**Arreglo.** Sirve la carpeta y abre la dirección que responde: desde la carpeta de la app, `python3 -m http.server 8765`, y después `http://localhost:8765`. Si tu máquina no tiene Python, `npx -y serve .` sirve la misma carpeta y te dice la dirección. El paso está en [05-crea-el-proyecto.md](../workshop/05-crea-el-proyecto.md).
 
-### Doctor enseña `arch · bootstrap mode`
+### Doctor enseña `arch · no layer rules`
 
-**Síntoma.** Bajo `Attention` aparece `▲ arch · bootstrap mode` con el detalle `src/ empty`, aunque el resto esté en verde.
+**Síntoma.** Bajo `Attention` aparece `▲ arch · no layer rules — run /ai-refresh-project to propose them`, aunque el resto esté en verde.
 
-**Causa.** El repositorio todavía no tiene código en `src/`, así que las reglas de arquitectura esperan en vez de juzgar un árbol vacío.
+**Causa.** Tu repositorio tiene código y nadie ha escrito qué parte puede usar a cuál.
 
-**Arreglo.** Ninguno: es un `WARN` esperado y se va solo cuando aparece `src/`. La explicación completa está en [03-doctor-en-verde.md](../workshop/03-doctor-en-verde.md).
+**Arreglo.** Ninguno urgente: es un `WARN` y no bloquea nada. Cuando quieras esas reglas, `/ai-refresh-project` las propone; es el paso 4 de [04-abre-tu-ade.md](../workshop/04-abre-tu-ade.md).
 
 ## Windows y PowerShell
 
