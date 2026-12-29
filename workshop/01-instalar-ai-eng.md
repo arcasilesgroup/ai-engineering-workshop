@@ -100,4 +100,4 @@ Resultado esperado en las tres plataformas: `gitleaks version` responde con un n
 
 ## Siguiente paso
 
-Con `ai-eng` instalado, el siguiente paso es gobernar tu propio repositorio: [02-gobernar-tu-repo.md](./02-gobernar-tu-repo.md). Si llegas sin repositorio propio, ese paso empieza creando uno de práctica en dos comandos.
+Con `ai-eng` instalado, el siguiente paso es gobernar tu propio repositorio: [02-gobernar-tu-repo.md](./02-gobernar-tu-repo.md). Si llegas sin repositorio propio, ese paso empieza creando uno de práctica en tres comandos.
