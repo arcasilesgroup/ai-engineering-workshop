@@ -48,8 +48,8 @@ git log --oneline
 Resultado esperado: al terminar el paso 05, una línea por cada commit, del más reciente al más antiguo.
 
 ```text
-b1d4f20 docs: adaptar AGENTS.md al proyecto
-9c03a7e feat: app de discos
+7a90d82 docs: adaptar AGENTS.md al proyecto
+1333321 feat: app de discos
 599fb90 chore: gobierno de ai-eng
 ```
 

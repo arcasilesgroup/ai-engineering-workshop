@@ -106,7 +106,23 @@ Ahora el repositorio de práctica tiene código, así que la skill que saltaste 
 /ai-refresh-project
 ```
 
-Resultado esperado: propone añadir a `AGENTS.md` el comando de pruebas y las rutas de la app, y espera tu sí. Guarda lo que apruebes en otro commit, `docs: adaptar AGENTS.md al proyecto`.
+Resultado esperado: avanza por fases y espera tu sí en cada una. Propone poner en `AGENTS.md` el comando de pruebas y las rutas de la app, y quitar lo que aquí sobra. Las fases sin cambios lo dicen y siguen.
+
+Guarda lo que apruebes en otro commit:
+
+```bash
+git add -A
+git commit -m "docs: adaptar AGENTS.md al proyecto"
+```
+
+Si el agente trabajó en una rama, únela a la principal. Con la rama `discos` y la principal `main`:
+
+```bash
+git switch main
+git merge discos
+```
+
+Resultado esperado: `git status` dice `On branch main` y `nothing to commit, working tree clean`, y la carpeta `app/` sigue ahí.
 
 ## Qué tienes al final
 
