@@ -2,7 +2,7 @@
 
 Un agente es un papel con su encargo escrito: un nombre, para qué sirve, qué herramientas puede usar y qué tiene que hacer. Cuando el trabajo pide ese papel, el modelo lee ese encargo y trabaja como ese papel.
 
-La palabra agente se usa para muchas cosas. Aquí significa solo eso: un papel guardado en un archivo.
+La palabra se usa también para el programa con el que programas, como Claude Code, y así la usa el resto del taller. En esta página significa solo lo primero: un papel guardado en un archivo.
 
 ## La analogía
 
@@ -18,44 +18,40 @@ Quien se sienta en el puesto es el [subagente](./subagentes.md). El papel es el 
 | --- | --- | --- |
 | Qué es | un papel, escrito en un archivo | un trabajador que ocupa ese papel ahora |
 | Cuánto vive | mientras el archivo exista | una tarea: arranca y se va |
-| Contexto | ninguno propio | uno nuevo, vacío al empezar |
+| Contexto | ninguno propio | uno nuevo, sin tu conversación |
 
-## Los cinco papeles que instala ai-eng
+## Los dos papeles que instala ai-eng
 
-- `checkpoint-planner`: parte una idea grande en paradas pequeñas y ordenadas, con sus pruebas.
-- `adversarial-reviewer`: la última puerta antes de aceptar. Supone que el código está mal hasta que se demuestre lo contrario, y no escribió ese código.
-- `fixer`: arregla lo que encontró la revisión, o discute el hallazgo con pruebas.
-- `ui-behavior-reviewer`: compara la interfaz viva con su prototipo: estados, textos, etiquetas.
-- `ui-visual-reviewer`: mira la interfaz con los ojos, comparando medidas y no opiniones.
+- `ui-behavior-reviewer`: comprueba si la pantalla se comporta como su prototipo: estados, textos, etiquetas e interacciones.
+- `ui-visual-reviewer`: compara capturas de la pantalla y del prototipo: tamaños, espacios, tipografía y color.
 
-No eliges el papel a mano en cada paso: la skill del bucle lanza el que toca. Y una regla que no se salta nunca: quien escribe el código no lo revisa.
+Los llama la skill `ai-review-ui`; no tienes que elegirlos tú. Los dos solo leen: ninguno tiene permiso para cambiar un archivo, así que quien revisa no puede arreglar a escondidas lo que encuentra.
 
 ## Pruébalo
 
-Lista los papeles que tienes y lee la cabecera del revisor.
+Lista los papeles que tienes y lee la cabecera de uno.
 
 ```bash
 ls ~/.ai-engineering/agents
-sed -n '1,6p' ~/.ai-engineering/agents/adversarial-reviewer.md
+sed -n '1,6p' ~/.ai-engineering/agents/ui-visual-reviewer.md
 ```
 
-Resultado esperado: los cinco nombres, y después la cabecera de un encargo real.
+Resultado esperado: los dos nombres, y después la cabecera de un encargo real, con la descripción recortada aquí.
 
 ```text
-adversarial-reviewer.md
-checkpoint-planner.md
-fixer.md
 ui-behavior-reviewer.md
 ui-visual-reviewer.md
 ---
-name: adversarial-reviewer
-description: Hostile, isolated code review of a feature checkpoint's changes. Assumes the code is wrong until proven otherwise, ...
-tools: Read, Glob, Grep, Bash, Edit, Write
+name: ui-visual-reviewer
+description: Compares state-matched screenshot pairs (prototype vs live) for layout, spacing, ...
+tools: Read, Glob, Grep
 model: opus
 ---
 ```
 
-Eso es un agente: un nombre, un encargo y sus herramientas (la descripción va recortada aquí). Si miras la carpeta de agentes de tu superficie (en Claude Code, `~/.claude/agents`) verás más papeles: los que ya tenías tú.
+Eso es un agente: un nombre, un encargo y sus herramientas. En `tools` no hay ninguna que escriba.
+
+Si ves más de dos, son de una versión anterior y no molestan. En la carpeta de tu programa (en Claude Code, `~/.claude/agents`) pueden aparecer otros: los que ya tenías tú.
 
 ## Seguir
 

@@ -1,38 +1,38 @@
 # Hooks
 
-Un hook es un punto fijo del ciclo de una llamada (o de la sesión) donde tu agente deja que otro programa conteste. El agente pide, el hook responde, y la llamada se ejecuta o se para. En este taller quien responde es `ai-eng`, la pieza que se pone entre tu repositorio y el modelo y decide antes de cada llamada ([harness.md](./harness.md)).
+Un hook es un punto fijo del trabajo donde tu agente, o git, deja que otro programa conteste antes de seguir. El agente pide, el hook responde, y la llamada se ejecuta o se para. En este taller quien responde es `ai-eng` ([harness.md](./harness.md)).
 
-Hook significa gancho: la casa donde vive tu agente ofrece unos pocos ganchos, siempre en los mismos sitios, y tú cuelgas ahí tu programa.
+Hook significa gancho: el programa donde vive tu agente ofrece unos pocos ganchos, siempre en los mismos sitios, y tú cuelgas ahí el tuyo.
 
 ## La analogía
 
 Los enchufes de una casa.
 
-Tú no decides dónde hay corriente. La casa trae enchufes en sitios fijos: uno antes de cada llamada, otro al terminar la sesión. Si no hay enchufe, tu aparato no funciona por muchas ganas que tenga.
+Tú no decides dónde hay corriente. La casa trae enchufes en sitios fijos: uno antes de cada llamada, otro al terminar el turno del agente. Si no hay enchufe, tu aparato no funciona por muchas ganas que tenga.
 
-El enchufe no es la electricidad. El hook es el enchufe y el harness es la corriente: por eso confiar el workspace en tu agente, el paso de [02-gobernar-tu-repo.md](../../workshop/02-gobernar-tu-repo.md), es lo que enciende la casa.
+El hook es el enchufe y el harness es el aparato que enchufas. Confiar el workspace en tu agente, el paso 5 de [02-gobernar-tu-repo.md](../../workshop/02-gobernar-tu-repo.md), es lo que da la luz.
 
 ## Las tres respuestas
 
-El hook devuelve una de tres respuestas.
+Antes de una llamada, el hook devuelve una de tres respuestas.
 
 | Respuesta | Qué significa |
 | --- | --- |
-| `allow` | adelante, ejecuta la llamada tal cual |
-| `deny` | no, y esta es la razón |
+| adelante | ejecuta la llamada tal cual |
+| no | la llamada no se ejecuta, y esta es la razón |
 | comando reescrito | adelante, pero ejecuta esta otra versión |
 
-La decisión llega antes de que la llamada corra. Si es `deny`, la herramienta no se ejecuta: no hay daño y no hay nada que deshacer. Y cada respuesta deja su recibo ([harness.md](./harness.md)).
+La decisión llega antes de que la llamada corra. Si es un no, no hay nada que deshacer. Y cada respuesta deja su recibo ([harness.md](./harness.md#pruébalo)).
 
 ## Las tres capas que tienes puestas
 
-1. La cadena, en cada llamada de herramienta. Seis guardianes en orden fijo y gana el primer `deny`: `self-protect` (nadie toca lo que gobierna la sesión), `no-verify` (nada que se salte un hook o silencie un linter), `policy` (comandos fuera del alcance), `injection` (texto que intenta dar órdenes al modelo), `wrap` (reescribe un comando de pruebas) y `loop` (la misma llamada repetida).
-2. El suelo de git, en cada commit y cada push: `pre-commit`, `commit-msg` y `pre-push`. Son los mismos para ti y para el agente, y son la razón por la que se prohíbe `git commit -n`.
-3. La puerta de los checkpoints, antes de lanzar un [subagente](./subagentes.md): un trabajador no arranca si la parada anterior no ha pasado.
+1. **Antes de cada llamada del agente.** Cinco guardianes en orden fijo, y manda el primer no. Tres pueden parar la llamada: `no-verify` (saltarse las comprobaciones), `main-branch` (forzar un push sobre `main` o `master`) y `spoken-secret` (enseñar una clave). Los otros dos no paran nada: `injection` avisa de que un texto parece una orden y `wrap` reescribe el comando de pruebas para que solo salgan los fallos.
+2. **Al final del turno del agente.** `stop-checks` ejecuta las comprobaciones de los archivos que cambiaron y le devuelve al agente lo que falle, para que lo arregle quien lo escribió.
+3. **En cada commit y cada push.** Son los hooks de git: `pre-commit`, `commit-msg` y `pre-push`. Buscan claves en lo que vas a guardar y miran la forma del mensaje. Son los mismos para ti y para el agente.
 
 ## Pruébalo
 
-Esta es la misma llamada que lanza la prueba de [03-doctor-en-verde.md](../../workshop/03-doctor-en-verde.md), pero a mano. No puede hacer daño: solo pregunta.
+Haz a mano la pregunta que hace tu agente antes de ejecutar `git commit -n`. No puede hacer daño: solo pregunta, no ejecuta nada.
 
 ```bash
 printf '%s' '{"hook_event_name":"PreToolUse","session_id":"demo","tool_name":"Bash","tool_input":{"command":"git commit -n -m x"}}' | ai-eng chain PreToolUse; echo "exit=$?"
@@ -41,16 +41,13 @@ printf '%s' '{"hook_event_name":"PreToolUse","session_id":"demo","tool_name":"Ba
 Resultado esperado:
 
 ```text
-[ai-eng] no-verify: git commit -n skips the git hooks, the floor every agent and every person in this repository commits through. Whatever the hooks would have said is what needs fixing. Run the command without it. · this exact call has been denied N times before
-{"permission":"deny","continue":false,"user_message":"[ai-eng] no-verify: git commit -n skips the git hooks, ... · this exact call has been denied N times before","userMessage":"...","stop_reason":"...","stopReason":"..."}
+[ai-eng] no-verify: `git commit -n` skips the git hooks, which every commit here goes through. Run the command without it and fix what the hooks report.
 exit=2
 ```
 
-Debajo del mensaje sale la decisión en JSON: `permission` es `deny`, `continue` es `false` y la misma razón se repite en cuatro campos (`user_message`, `userMessage`, `stop_reason`, `stopReason`), recortados aquí. El mensaje de `[ai-eng]` va por la salida de error y el JSON por la salida normal.
+La primera línea es la razón, y la lee el agente. La última es la que manda: `exit=2` es el no.
 
-El `N` del final cuenta cuántas veces se había denegado ya esa misma orden, y sube con cada intento. La última línea es la que manda: `exit=2` es la denegación.
-
-La tercera respuesta, la reescritura, se ve así:
+El comando reescrito se ve así:
 
 ```bash
 printf '%s' '{"hook_event_name":"PreToolUse","session_id":"demo","tool_name":"Bash","tool_input":{"command":"bun test"}}' | ai-eng chain PreToolUse
@@ -59,10 +56,12 @@ printf '%s' '{"hook_event_name":"PreToolUse","session_id":"demo","tool_name":"Ba
 Resultado esperado:
 
 ```json
-{"permission":"allow","updatedInput":{"command":"ai-eng wrap test -- bun test"}}
+{"permission":"allow","updatedInput":{"command":"ai-eng wrap test --base64 YnVuIHRlc3Q"}}
 ```
 
-El agente pidió `bun test` y lo que se ejecuta es `ai-eng wrap test -- bun test`: la misma prueba, con el ruido filtrado.
+El agente pidió `bun test`. Lo que se ejecuta son las mismas pruebas a través de `ai-eng`, que solo le enseña los fallos y un resumen. `YnVuIHRlc3Q` es `bun test` escrito en base64.
+
+Estos ejemplos son para bash o zsh. En Windows, pégalos en Git Bash.
 
 ## Seguir
 

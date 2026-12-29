@@ -1,8 +1,8 @@
 # Memoria
 
-La memoria es lo que queda cuando la sesión termina. En `ai-eng` no es conversación: son archivos escritos en tu repositorio. Cierras la terminal, borras la conversación, y el estado sigue ahí.
+La memoria es lo que queda cuando la sesión termina. En `ai-eng` no es conversación: son archivos escritos en tu repositorio. Cierras la terminal, borras la conversación, y siguen ahí.
 
-Memoria aquí significa estado durable en disco, no un modelo que recuerda. La diferencia importa y se explica al final de esta página.
+Memoria aquí significa estado guardado en disco, no un modelo que recuerda. La diferencia importa y se explica más abajo.
 
 ## La analogía
 
@@ -12,49 +12,48 @@ La conversación es una pizarra: se borra al salir de la sala. El cuaderno se qu
 
 ## Dónde vive
 
-Todo esto está en tu repositorio y sobrevive a cualquier sesión:
+Esto viaja con tu repositorio, porque está en git:
 
-- `.ai-engineering/`: la configuración, las reglas de arquitectura, las excepciones, el `PRD.html` y el plan del bucle en `workflow/checkpoints/<slug>.json`. El bucle lee ese archivo para saber dónde está y lo escribe después de cada paso, así que `/ai-orchestrator resume <slug>` continúa tras un corte o un `/clear`.
-- `.ai-engineering/receipts/`: un recibo por cada decisión del harness, la pieza que decide antes de cada llamada ([su página](./harness.md)). En tu repositorio están fuera del control de versiones, así que viven en tu disco y no viajan en el historial.
-- `DECISIONS.md`: lo que se decidió y por qué.
-- `LEARNINGS.md`: lo que falló y la lección. El registro es de solo añadir: una entrada no se edita ni se borra.
-- `CHANGELOG.md`: lo que cambió, para quien lee después.
-- Git: el historial es la última memoria, la que no se puede reescribir sin que se note.
+- `AGENTS.md`: las reglas que el agente lee al empezar.
+- `DECISIONS.md`: lo que se decidió y por qué. La skill `/ai-note` añade aquí lo que costó encontrar.
+- `docs/specs/`: los requisitos que aprobaste, si le pides a tu agente que los guarde, como hace el [paso 05](../../workshop/05-crea-el-proyecto.md).
+- `.ai-engineering/config.toml` y `overrides.toml`: los ajustes y las excepciones, cada una con su motivo y su fecha de fin.
+- `.ai-engineering/workflow/test-plans/`: los planes de pruebas de `/ai-test-planner`.
+- El historial de git: cada cambio, con su mensaje.
 
-Esa es la razón de fondo: el estado está en archivos que se leen y se revisan, no dentro de una conversación que solo existe en tu pantalla.
+Esto se queda en tu disco y no viaja:
+
+- `.ai-engineering/receipts/`: un recibo por cada respuesta del harness, la pieza que decide antes de cada llamada ([su página](./harness.md)). Está fuera del control de versiones porque cuenta lo que pasó en tu máquina.
+
+La ventaja de los archivos es que se leen, se revisan y se corrigen. Una conversación solo existe en tu pantalla.
 
 ## En qué se diferencia del contexto
 
-El [contexto](./contexto.md) es lo que el modelo tiene delante ahora y desaparece con la tarea. La memoria es lo que queda en disco. Se unen en un sentido: la memoria solo ayuda cuando vuelve a entrar en el contexto, y por eso el encargo de cada trabajador dice qué archivos leer primero.
+El [contexto](./contexto.md) es lo que el modelo tiene delante ahora y desaparece con la conversación. La memoria es lo que queda en disco. La memoria solo ayuda cuando vuelve a entrar en el contexto: si el agente no abre el archivo, es como si no existiera.
 
 ## Lo que `ai-eng` no hace
 
-Sería fácil prometer de más aquí, así que va dicho: `ai-eng` no recuerda conversaciones entre sesiones. No hay memoria de chat, no hay nada que sepa lo que hablaste la semana pasada.
+`ai-eng` no recuerda conversaciones entre sesiones. No guarda lo que hablaste la semana pasada.
 
-Si quieres eso, se consigue con un servidor MCP opcional, por ejemplo Engram, que instalas y ejecutas tú. Es una pieza aparte: `ai-eng` no la trae, no la gobierna y no la necesita para funcionar. La memoria que sí trae es la de los archivos de arriba.
+Tu agente puede tener su propia memoria, o puedes añadirle un servidor MCP que la dé, como Engram. Es una pieza aparte: `ai-eng` no la trae y no la necesita.
 
 ## Pruébalo
 
-Mira el rastro que deja una función terminada.
+Mira el rastro que deja el taller en el repositorio de práctica.
 
 ```bash
-git log --oneline -6
+git log --oneline
 ```
 
-Resultado esperado: seis líneas con el trabajo y sus revisiones, de la más reciente a la más antigua.
+Resultado esperado: al terminar el paso 05, una línea por cada commit, del más reciente al más antiguo.
 
 ```text
-6c2b135 feat(workspace-gobernado): checkpoint 3 concepts in plain language
-10f02f5 chore(workspace-gobernado): checkpoint 2 review gate passed
-92805e3 fix(workspace-gobernado): checkpoint 2 round 2 findings (verified identity remedy, update scope, CI sentence)
-9fe6834 fix(workspace-gobernado): checkpoint 2 review findings (verified binary behaviour)
-934e3d5 feat(workspace-gobernado): checkpoint 2 real install path to doctor green
-92d8096 chore(workspace-gobernado): checkpoint 1 review gate passed
+7a90d82 docs: adaptar AGENTS.md al proyecto
+1333321 feat: app de discos
+599fb90 chore: gobierno de ai-eng
 ```
 
-Los hashes cambian con cada commit: lo que enseña este bloque es la forma del rastro, no esos seis códigos.
-
-Nada de eso está en la memoria de nadie: está en el repositorio, y por eso se puede mostrar, revisar y deshacer.
+Los códigos de la izquierda serán otros. Lo que importa es que el rastro está en el repositorio y no en la cabeza de nadie, y por eso se puede enseñar, revisar y deshacer.
 
 ## Volver
 

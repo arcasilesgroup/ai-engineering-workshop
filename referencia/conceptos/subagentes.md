@@ -1,58 +1,50 @@
 # Subagentes
 
-Un subagente es un trabajador que el bucle lanza para una sola tarea. Arranca de cero: contexto nuevo, sin memoria de la conversación, con un encargo escrito que se explica solo. Hace el trabajo y devuelve unas pocas líneas. Después desaparece.
+Un subagente es un trabajador que tu agente lanza para una sola tarea. Arranca de cero: contexto nuevo, sin memoria de vuestra conversación, con un encargo escrito que se explica solo. Hace el trabajo, devuelve un resumen y desaparece.
 
-Sub significa por debajo: el subagente trabaja por debajo de quien lo lanzó, no habla contigo y no decide el plan.
+Sub significa por debajo: el subagente trabaja por debajo de quien lo lanzó, le contesta a él y no a ti, y no decide el plan.
 
 ## La analogía
 
-Contratar a alguien por un día para una tarea y pedirle un informe de quince líneas.
+Contratar a alguien por un día para una tarea y pedirle un informe de una página.
 
-Quien contrata escribe el encargo: qué leer, qué hacer y qué devolver. El trabajador del día no conoce la oficina, así que no puede preguntar por lo que no está escrito. Cuando entrega el informe, se va.
-
-Sin memoria de la conversación, el revisor juzga lo que ve y no lo que se decidió por el camino.
+Quien contrata escribe el encargo: qué leer, qué hacer y qué devolver. El trabajador del día no conoce la oficina, así que lo que no está escrito no lo sabe. Cuando entrega el informe, se va.
 
 ## En qué se diferencia de un agente
 
-El [agente](./agentes.md) es el papel; el subagente es quien lo ocupa hoy. El papel de revisor existe siempre; el trabajador que revisa esta parada vive lo que dura la revisión.
+El [agente](./agentes.md) es el papel; el subagente es quien lo ocupa hoy. El papel de revisor existe siempre; el trabajador que revisa este cambio vive lo que dura la revisión.
 
-Dos reglas que se cumplen siempre:
+## Para qué sirve
 
-- Quien escribe el código no lo revisa. El revisor es otro trabajador, lanzado después, que no vio las decisiones que se tomaron por el camino.
-- Un subagente no lanza subagentes. El reparto lo hace quien coordina, que es la skill del bucle.
+1. **No llenar la mesa.** Buscar algo en cien archivos ocupa mucho sitio. El subagente los lee y a tu agente le llega solo la respuesta.
+2. **Trabajar a la vez.** Dos encargos que no se pisan, como las pruebas de la lógica y las de la API, avanzan en paralelo.
+3. **Revisar con ojos nuevos.** Quien no vio las decisiones del camino juzga lo que hay, no lo que se quería hacer. Por eso conviene que quien escribe el código no sea quien lo revisa.
 
-## La puerta que los controla
+Quién reparte el trabajo es tu agente, no `ai-eng`. Algunas skills le dicen cuándo hacerlo.
 
-Cada encargo a un subagente empieza con una marca: `[checkpoint <slug>#<id> <stage>]`. La etapa dice qué momento es: `tests`, `implement`, `behavior`, `ui`, `review` o `fix`. La marca la lee el hook `checkpoint-gate` antes de lanzar al trabajador, y deniega la llamada con salida 2 cuando:
+## Lo que `ai-eng` hace con ellos
 
-- una parada anterior no ha pasado;
-- esa parada ya había pasado;
-- la puerta anterior de esa misma parada no ha pasado.
-
-La denegación es literal, y se lee entera. Si pides arrancar la parada 4 con la 3 abierta, contesta esto:
-
-```text
-checkpoint-gate: can't start #4 (implement): checkpoint(s) [3] haven't passed. Finish them first.
-```
-
-La marca es también el seguro contra el atajo: si el estado no cuadra, no hay trabajador que lo arregle, hay que arreglar el estado.
+En Claude Code, las órdenes de un subagente pasan por los mismos [hooks](./hooks.md) que las de tu agente. Y los commits que haga pasan por los mismos hooks de git que los tuyos. Repartir el trabajo no abre una puerta trasera.
 
 ## Pruébalo
 
-Lanza la puerta con un plan que no existe.
+Mira cómo una skill reparte el trabajo.
 
 ```bash
-printf '%s' '{"hook_event_name":"PreToolUse","tool_name":"Agent","tool_input":{"prompt":"[checkpoint taller#1 implement] escribe la portada"}}' | python3 ~/.ai-engineering/scripts/checkpoint-gate.py --surface claude-code; echo "exit=$?"
+grep -n "subagent" ~/.ai-engineering/skills/ai-test-planner/SKILL.md
 ```
 
-Resultado esperado: un rechazo y `exit=2`. Se ve así, con la ruta acortada.
+Resultado esperado: unas pocas líneas numeradas. Entre ellas están estas, recortadas aquí:
 
 ```text
-checkpoint-gate: can't read <tu-repositorio>/.ai-engineering/workflow/checkpoints/taller.json: [Errno 2] No such file or directory: '<tu-repositorio>/.ai-engineering/workflow/checkpoints/taller.json'
-exit=2
+9:**If you're running as a subagent**, you can't launch subagents. Do the steps marked "subagent" yourself, ...
+26:## 1. Map the feature with a subagent
+59:## 3. Write the tests with parallel subagents
 ```
 
-La ruta larga que verás es la de tu repositorio. El sentido es el importante: sin plan aprobado no hay trabajador. Falla cerrado, que es lo contrario de fallar en silencio.
+La línea 26 manda a un trabajador a leer el código. La 59 lanza uno por cada capa de pruebas. La 9 es un seguro: si quien lee la receta ya es un subagente, no reparte más y lo hace todo él.
+
+Los números de línea pueden cambiar entre versiones.
 
 ## Seguir
 
