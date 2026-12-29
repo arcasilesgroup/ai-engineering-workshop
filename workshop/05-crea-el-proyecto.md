@@ -21,7 +21,7 @@ Si ya traes una idea propia, usa la tuya. Los pasos son los mismos.
 
 ## Paso 1: acuerda el plan con tu agente
 
-`ai-eng` no planea por ti: lo hace tu agente, con su modo plan. En ese modo lee y propone, y no escribe código hasta que apruebas. En Claude Code se abre con `/plan`:
+`ai-eng` no planea por ti: lo hace tu agente, con su modo plan. En ese modo lee y propone, y no escribe código hasta que apruebas. En Claude Code se abre con `/plan`. La línea es larga, así que cópiala entera con el botón de la derecha:
 
 ```text
 /plan una app de una sola página, en la carpeta app/, que recomienda un disco: una lista corta de álbumes como datos (título, artista, año y color de carátula), un botón que elige uno al azar, una tarjeta que lo enseña con una animación corta y un botón de favorito que se guarda en localStorage. HTML, CSS y JavaScript, sin dependencias ni compilación. Pregúntame lo que no esté claro. Cuando apruebe el plan, guárdalo como lista de requisitos en docs/specs/discos.md antes de escribir código
