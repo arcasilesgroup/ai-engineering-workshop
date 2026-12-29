@@ -56,10 +56,17 @@ Si estás en el repositorio de práctica, salta este paso: todavía no hay códi
 
 Resultado esperado: el agente avanza por fases, enseña cada cambio y espera tu sí antes de escribir. Los ajustes de `.ai-engineering/` no los toca: si propone alguno, lo deja en `.ai-engineering/config-proposal.html` para que lo apliques tú.
 
-Guarda lo que apruebes en un commit:
+Guarda en un commit lo que aprobaste, y solo eso. Mira primero qué cambió:
 
 ```bash
-git add -A && git commit -m "docs: adaptar AGENTS.md al proyecto"
+git status --short
+```
+
+Si solo cambió `AGENTS.md`, sigue con estas dos líneas. Si aprobaste más archivos, añade también sus nombres a la primera:
+
+```bash
+git add AGENTS.md
+git commit -m "docs: adaptar AGENTS.md al proyecto"
 ```
 
 ## Siguiente paso

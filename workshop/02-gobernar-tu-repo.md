@@ -16,7 +16,7 @@ Resultado esperado: `pwd` imprime la carpeta donde está tu código y `git statu
 
 Si esa carpeta todavía no es un repositorio de git, `ai-eng init` te ofrece crearlo en el paso siguiente. Acepta, porque sin repositorio no hay hooks de git y los commits se quedan sin comprobar.
 
-Si llegaste sin proyecto propio, la sección siguiente lo crea en dos comandos y sigues desde dentro.
+Si llegaste sin proyecto propio, la sección siguiente lo crea en tres comandos y sigues desde dentro.
 
 ## Si llegas sin repositorio
 
@@ -24,10 +24,11 @@ Crea el repositorio de práctica antes del paso 2, en lugar del `cd` del paso 1.
 
 ```bash
 mkdir taller-practica
-cd taller-practica && git init
+cd taller-practica
+git init
 ```
 
-Resultado esperado: el segundo comando imprime `Initialized empty Git repository in .../taller-practica/.git/`.
+Resultado esperado: el último comando imprime `Initialized empty Git repository in .../taller-practica/.git/`.
 
 Desde ahí esta misma página vale igual. El paso [05](./05-crea-el-proyecto.md) construye el proyecto del taller dentro de `taller-practica`.
 
@@ -97,11 +98,17 @@ Resultado esperado: `git status --short` muestra esos archivos como nuevos y `ls
 `init` no hace ningún commit. Hazlo tú, para que las reglas viajen con el repositorio:
 
 ```bash
-git add AGENTS.md DECISIONS.md .gitignore .ai-engineering .github
+git add AGENTS.md DECISIONS.md .gitignore .ai-engineering
+git add .github
 git commit -m "chore: gobierno de ai-eng"
 ```
 
-Si elegiste Cursor, añade también `.cursor`. Si elegiste Azure Pipelines, cambia `.github` por `.azure-pipelines`.
+La segunda línea depende de lo que elegiste en `init`:
+
+- GitHub Actions o GitHub Copilot: déjala como está.
+- Azure Pipelines: escribe `git add .azure-pipelines`.
+- Ninguna integración continua: quítala, porque no hay carpeta que añadir.
+- Cursor: añade además `git add .cursor`.
 
 Resultado esperado: `git log --oneline -1` muestra `chore: gobierno de ai-eng`. Ese commit es tu botón de deshacer: `git revert` quita los archivos que añadió, y `ai-eng uninstall` quita lo que instaló `ai-eng` y conserva tus tres archivos.
 

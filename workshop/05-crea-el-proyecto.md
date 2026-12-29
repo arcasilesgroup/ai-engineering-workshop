@@ -46,6 +46,8 @@ cd app
 python3 -m http.server 8765
 ```
 
+Si tu máquina no tiene Python, cambia la segunda línea por `bun x serve -l 8765`. Usa el Bun que instalaste en el paso 01 y descarga un servidor pequeño la primera vez.
+
 Abre `http://localhost:8765` en el navegador, pulsa el botón y sale un disco. Ábrela así y no con doble clic: desde un archivo suelto, el navegador puede no cargar el código o no guardar los favoritos. Para parar el servidor, pulsa `Ctrl+C` en esa terminal y vuelve a la raíz del repositorio con `cd ..`.
 
 ## Paso 3: las pruebas con `/ai-test-planner`
@@ -78,6 +80,8 @@ La skill informa y se detiene. Si algo no está cumplido, decide si cambias la a
 
 ## Paso 5: el commit
 
+Mira la lista de archivos con `git status --short`. Si en tu repositorio tenías otro trabajo a medias, nombra los archivos de la app en lugar de escribir `-A`, que los añade todos.
+
 ```bash
 git add -A
 git commit -m "feat: app de discos"
@@ -100,7 +104,7 @@ Resultado esperado: las cuatro se cumplen. Si falla alguna, descríbesela al age
 
 ## Paso 7: adapta las reglas al código nuevo
 
-Ahora el repositorio de práctica tiene código, así que la skill que saltaste en el [paso 04](./04-abre-tu-ade.md) ya tiene algo que leer:
+Tu repositorio tiene ahora una app que las reglas no conocen. Llama a la skill del [paso 04](./04-abre-tu-ade.md#paso-4-adaptar-las-reglas-a-tu-código-con-ai-refresh-project), tanto si allí la saltaste como si ya la usaste:
 
 ```text
 /ai-refresh-project
@@ -108,7 +112,7 @@ Ahora el repositorio de práctica tiene código, así que la skill que saltaste 
 
 Resultado esperado: avanza por fases y espera tu sí en cada una. Propone poner en `AGENTS.md` el comando de pruebas y las rutas de la app, y quitar lo que aquí sobra. Las fases sin cambios lo dicen y siguen.
 
-Guarda lo que apruebes en otro commit:
+Guarda lo que apruebes en otro commit. Vale lo mismo que en el paso 5: mira antes la lista.
 
 ```bash
 git add -A

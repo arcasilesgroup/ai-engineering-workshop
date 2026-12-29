@@ -58,7 +58,7 @@ Esta línea prueba que `ai-eng` responde bien cuando le preguntan. No prueba que
 
 Vuelve a ejecutar `ai-eng doctor` después de cambiar los agentes gobernados, después de `ai-eng update` y cuando algo se comporte raro.
 
-La integración continua no lo repite. En cada push y pull request, `ai-eng-check.yml` instala `ai-eng`, ejecuta las comprobaciones que tu proyecto declare en su `package.json` (`typecheck`, `lint`, `test` y `arch`) y busca secretos y fallos de seguridad.
+La integración continua no lo repite. Si al ejecutar `init` elegiste GitHub Actions o Azure Pipelines, tienes un archivo `ai-eng-check.yml` que hace otra cosa: en cada push instala `ai-eng`, ejecuta las comprobaciones que tu proyecto declare en su `package.json` (`typecheck`, `lint`, `test` y `arch`) y busca secretos y fallos de seguridad.
 
 ## Siguiente paso
 
